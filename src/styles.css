@@ -5,20 +5,45 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * WCPI design system.
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * Brand tokens are defined in hex on :root, because the contrast ratios in
+ * the design brief were measured against these exact values. Do not add new
+ * colours: every surface, rule and text colour on the site comes from the
+ * seven tokens below.
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ *   navy         #1B3A5C  headlines, header, primary fields, primary UI
+ *   orange       #D9633B  colour blocks, rules, menu panel, graphic accents
+ *                         (never text under 24px; text ON orange is ink)
+ *   orange-deep  #B24A26  orange text on light backgrounds
+ *   paper        #F7F5F0  page background (warm; never swap for white)
+ *   ink          #1A1A1A  body text, the primary pill
+ *   white        #FFFFFF  card and form-field surfaces
+ *   navy-tint    #E8ECF0  empty ward tiles, quiet fills
  *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * The shadcn/ui semantic tokens (background, primary, …) are mapped onto the
+ * brand tokens so any ui/ primitive matches the site.
  */
 
 @theme inline {
+  --color-navy: var(--navy);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-white: var(--white);
+  --color-navy-tint: var(--navy-tint);
+
+  /* Five-step sequential ward scale, navy-tint to navy. */
+  --color-scale-0: var(--scale-0);
+  --color-scale-1: var(--scale-1);
+  --color-scale-2: var(--scale-2);
+  --color-scale-3: var(--scale-3);
+  --color-scale-4: var(--scale-4);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -62,74 +87,56 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --navy: #1b3a5c;
+  --orange: #d9633b;
+  --orange-deep: #b24a26;
+  --paper: #f7f5f0;
+  --ink: #1a1a1a;
+  --white: #ffffff;
+  --navy-tint: #e8ecf0;
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --scale-0: #e8ecf0;
+  --scale-1: #b5c0cb;
+  --scale-2: #8293a6;
+  --scale-3: #4e6681;
+  --scale-4: #1b3a5c;
+
+  /* Square corners everywhere; pills are the only rounded elements. */
+  --radius: 0rem;
+  --header-height: 68px;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: var(--paper);
+  --secondary: var(--navy-tint);
+  --secondary-foreground: var(--navy);
+  --muted: var(--navy-tint);
+  --muted-foreground: var(--navy);
+  --accent: var(--navy-tint);
+  --accent-foreground: var(--navy);
+  --destructive: var(--orange-deep);
+  --destructive-foreground: var(--white);
+  --border: var(--navy);
+  --input: var(--navy);
+  --ring: var(--orange-deep);
+  --chart-1: var(--scale-1);
+  --chart-2: var(--scale-2);
+  --chart-3: var(--scale-3);
+  --chart-4: var(--scale-4);
+  --chart-5: var(--orange);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--navy-tint);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: var(--navy);
+  --sidebar-ring: var(--orange-deep);
 }
 
 @layer base {
@@ -137,8 +144,454 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--navy);
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Visible focus everywhere: 2px orange-deep outline with 2px offset. */
+  :focus-visible {
+    outline: 2px solid var(--orange-deep);
+    outline-offset: 2px;
+  }
+
+  /* On navy fields orange-deep is too dark to see; use orange (3.21:1). */
+  .on-navy :focus-visible {
+    outline-color: var(--orange);
+  }
+
+  /* On orange fields use ink (4.81:1). */
+  .on-orange :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--navy);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  /* Condensed uppercase display type. Keep runs under about six words. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+
+  /* Longer headings: same family, sentence case. */
+  .display-sentence {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+
+  /* Small tracked labels: eyebrows, button labels, footer headings. */
+  .label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .measure {
+    max-width: 66ch;
+  }
+
+  .container-site {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 48px;
+    }
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 96px;
+    }
+  }
+
+  /* 40px orange rule under section labels. */
+  .section-rule {
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--orange);
+  }
+
+  /* Full-bleed hero blocks whose text lines up with the page container. */
+  .hero-pad,
+  .hero-pad-right {
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-pad,
+    .hero-pad-right {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-pad {
+      padding-right: 48px;
+    }
+
+    .hero-pad-right {
+      padding-left: 40px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-pad {
+      padding-left: max(48px, calc((100vw - 1280px) / 2 + 48px));
+    }
+
+    .hero-pad-right {
+      padding-right: max(48px, calc((100vw - 1280px) / 2 + 48px));
+    }
+  }
+
+  /* Hero headline: as large as its block allows. */
+  .hero-block {
+    container-type: inline-size;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.75rem, 13.5cqi, 7.5rem);
+  }
+
+  /* "No data" hatch: 45° navy lines at low strength over navy-tint. */
+  .hatch {
+    background-color: var(--navy-tint);
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgb(27 58 92 / 0.09) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  /* A faint fragment of the ward grid, for navy fields. */
+  .grid-fragment {
+    background-image:
+      repeating-linear-gradient(45deg, rgb(247 245 240 / 0.07) 0 1px, transparent 1px 8px),
+      linear-gradient(to right, rgb(247 245 240 / 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(247 245 240 / 0.14) 1px, transparent 1px);
+    background-size:
+      auto,
+      72px 72px,
+      72px 72px;
+  }
+
+  /* Inner-page header wedge with a strong diagonal right edge. */
+  .wedge {
+    container-type: inline-size;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 72px) 100%, 0 100%);
+  }
+
+  /* Title text lines up with the page container, clear of the diagonal. */
+  .page-header-inner {
+    padding-left: 16px;
+    padding-right: 56px;
+  }
+
+  .page-title {
+    font-size: clamp(1.75rem, 12cqi, 4.5rem);
+  }
+
+  @media (min-width: 768px) {
+    .wedge {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 140px) 100%, 0 100%);
+    }
+
+    .page-header-inner {
+      padding-left: 32px;
+      padding-right: 120px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .page-header-inner {
+      padding-left: max(48px, calc((100vw - 1280px) / 2 + 48px));
+    }
+  }
+
+  /* Pill buttons. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.625rem 1.375rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  .pill-arrow {
+    display: inline-block;
+    font-size: 1.05em;
+    line-height: 1;
+    transition: transform 150ms ease-out;
+  }
+
+  .pill:hover .pill-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .pill-arrow-right.pill-arrow {
+    transform: none;
+  }
+
+  .pill:hover .pill-arrow-right {
+    transform: translateX(2px);
+  }
+
+  .pill-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .pill-primary:hover {
+    background: var(--navy);
+  }
+
+  .pill-secondary {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .pill-secondary:hover {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  .pill-secondary-inverse {
+    border-color: var(--paper);
+    color: var(--paper);
+  }
+
+  .pill-secondary-inverse:hover {
+    background: var(--paper);
+    color: var(--navy);
+  }
+
+  /* Disabled / Coming soon: dashed, readable, never a link. */
+  .pill-disabled {
+    border: 1px dashed var(--navy);
+    color: var(--navy);
+    background: transparent;
+    cursor: default;
+  }
+
+  .on-navy .pill-disabled {
+    border-color: var(--paper);
+    color: var(--paper);
+  }
+
+  .text-link {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms ease-out;
+  }
+
+  .text-link:hover {
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Form primitives. */
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.875rem;
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .field-input:focus,
+  .field-input:focus-visible {
+    outline: none;
+    border-color: var(--orange-deep);
+    box-shadow: 0 0 0 1px var(--orange-deep);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-color: var(--orange-deep);
+  }
+
+  select.field-input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231B3A5C' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+
+  textarea.field-input {
+    min-height: 160px;
+    resize: vertical;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Motion. Everything here is opt-in via html.motion-ready, which is added by
+ * JavaScript after hydration and never under prefers-reduced-motion. With
+ * JavaScript off, or before hydration, all content is fully visible.
+ * ---------------------------------------------------------------------- */
+
+.motion-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.motion-ready [data-reveal] {
+  transition:
+    opacity 360ms ease-out,
+    transform 360ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-ready .page-enter {
+  animation: page-in 150ms ease-out both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero: tiles fill in one by one. Names stay visible; only the fill animates. */
+.motion-ready .hero-cascade .ward-tile {
+  animation: tile-fill 240ms ease-out both;
+  animation-delay: calc(var(--tile-index, 0) * 20ms + 200ms);
+}
+
+@keyframes tile-fill {
+  from {
+    background-color: var(--paper);
+    background-image: none;
+  }
+}
+
+.motion-ready .hero-intro > * {
+  animation: rise-in 320ms ease-out both;
+}
+
+.motion-ready .hero-intro > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.motion-ready .hero-intro > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* The hero intro only animates on client-side navigation to Home. On first
+ * load it is painted by the server and must not blink out at hydration. */
+.motion-ready .hero-intro.no-intro-motion > * {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

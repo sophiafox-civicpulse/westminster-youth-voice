@@ -1,0 +1,114 @@
+import type { CSSProperties } from "react";
+import type { Ward } from "@/data/wards";
+import { cn } from "@/lib/utils";
+import { SCORE_MAX, scoreStep, type WardTileState } from "@/lib/scale";
+
+// Five-step sequential scale, navy-tint to navy. Text switches to paper on
+// the two darkest steps (paper on scale-3 is 5.44:1, on scale-4 10.67:1; ink
+// on scale-0..2 is 14.66, 9.42 and 5.53:1).
+const STEP_CLASSES = [
+  "bg-scale-0 text-ink",
+  "bg-scale-1 text-ink",
+  "bg-scale-2 text-ink",
+  "bg-scale-3 text-paper",
+  "bg-scale-4 text-paper",
+] as const;
+
+/**
+ * The 18 wards as one modular block. Presentational: pass the ward list, an
+ * optional selected dimension, and an optional state per ward. With no
+ * state, every tile shows the hatched "no data" state.
+ */
+export function WardGrid({
+  wards,
+  dimensionName,
+  states,
+  columns = "responsive",
+  cascade = false,
+  className,
+  label,
+}: {
+  wards: readonly Ward[];
+  /** Name of the selected dimension, used in screen-reader text. */
+  dimensionName?: string;
+  states?: Readonly<Record<string, WardTileState | undefined>>;
+  /** "responsive": 3 columns on mobile, 6 from 768px. "three": always 3. */
+  columns?: "responsive" | "three";
+  /** Fill the tiles in one by one (hero only). */
+  cascade?: boolean;
+  className?: string;
+  /** Accessible name for the list. */
+  label: string;
+}) {
+  return (
+    <ul
+      role="list"
+      aria-label={label}
+      className={cn(
+        "grid grid-cols-3 border-t border-l border-navy",
+        columns === "responsive" && "md:grid-cols-6",
+        cascade && "hero-cascade",
+        className,
+      )}
+    >
+      {wards.map((ward, index) => {
+        const state = states?.[ward.id] ?? { kind: "empty" };
+        const hasData = state.kind === "score";
+        const step = hasData ? scoreStep(state.score) : 0;
+        return (
+          <li
+            key={ward.id}
+            style={{ "--tile-index": index } as CSSProperties}
+            tabIndex={hasData ? 0 : undefined}
+            className={cn(
+              "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-shadow duration-150 md:min-h-[96px] md:p-3",
+              "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
+              hasData ? STEP_CLASSES[step] : "hatch text-navy",
+            )}
+          >
+            <span className="ward-name font-display text-[0.8125rem] font-semibold uppercase leading-[1.1] tracking-[0.06em] hyphens-auto [overflow-wrap:anywhere]">
+              {ward.name}
+            </span>
+            {state.kind === "score" ? (
+              <span className="tabular font-display text-2xl font-semibold leading-none">
+                <span aria-hidden="true">{Math.round(state.score)}</span>
+                <span className="sr-only">
+                  : {Math.round(state.score)} out of {SCORE_MAX}
+                  {dimensionName ? ` for ${dimensionName.toLowerCase()}` : ""}
+                </span>
+              </span>
+            ) : state.kind === "insufficient" ? (
+              <span className="text-[0.75rem] leading-tight">
+                <span className="sr-only">: </span>
+                {state.label}
+              </span>
+            ) : (
+              <span className="font-display text-xl leading-none">
+                <span aria-hidden="true">—</span>
+                <span className="sr-only">: no data yet</span>
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** The five-step legend, shown only when there is data. */
+export function WardScaleLegend({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex items-center gap-3", className)}>
+      <span className="label text-navy tabular">0</span>
+      <span className="flex" aria-hidden="true">
+        {STEP_CLASSES.map((c) => (
+          <span key={c} className={cn("h-3 w-8 border border-navy -ml-px first:ml-0", c)} />
+        ))}
+      </span>
+      <span className="label text-navy tabular">{SCORE_MAX}</span>
+      <span className="sr-only">
+        Scale from 0 to {SCORE_MAX}; darker tiles mean a higher score.
+      </span>
+    </div>
+  );
+}

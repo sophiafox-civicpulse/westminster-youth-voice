@@ -1,64 +1,78 @@
+import { innerPageHead } from "@/lib/seo";
+import { seo } from "@/content/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import { methodology } from "@/content/methodology";
-import { site } from "@/data/site";
 import { ComingSoon } from "@/components/ComingSoon";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Section, SectionIntro } from "@/components/Section";
+import { SurveySections } from "@/components/SurveySections";
 
 export const Route = createFileRoute("/methodology")({
-  head: () => ({ meta: [{ title: `${methodology.title} — ${site.siteName}` }] }),
+  head: () => innerPageHead(seo.methodology.page, seo.methodology.description, "/methodology"),
   component: MethodologyPage,
 });
 
 function MethodologyPage() {
   const m = methodology;
   return (
-    <main id="main">
-      <h1>{m.title}</h1>
+    <main id="main" tabIndex={-1}>
+      <PageHeader title={m.title} />
 
-      <section>
-        <h2>{m.build.label}</h2>
+      <Section labelledBy="build-title">
+        <SectionIntro label={m.build.label} headingId="build-title" />
         <ComingSoon>{m.build.comingSoon}</ComingSoon>
-      </section>
+      </Section>
 
-      <section>
-        <h2>{m.survey.label}</h2>
-        <ol>
-          {m.survey.sections.map((s) => (
-            <li key={s.name}>
-              <h3>{s.name}</h3>
-              <p>{s.summary}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Section tone="white" className="border-y border-navy" labelledBy="survey-title">
+        <SectionIntro label={m.survey.label} heading={m.survey.heading} headingId="survey-title" />
+        <SurveySections />
+      </Section>
 
-      <section>
-        <h2>{m.ethics.label}</h2>
-        <ul>
-          {m.ethics.stated.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        {m.ethics.pending.map((p) => (
-          <div key={p.label}>
-            <h3>{p.label}</h3>
-            <ComingSoon>{p.comingSoon}</ComingSoon>
+      <Section labelledBy="ethics-title">
+        <SectionIntro label={m.ethics.label} headingId="ethics-title" />
+        <div className="grid gap-12 lg:grid-cols-2">
+          <ul role="list" className="flex flex-col gap-3" data-reveal>
+            {m.ethics.stated.map((s) => (
+              <li key={s} className="flex items-start gap-3 text-lg">
+                <Check
+                  aria-hidden="true"
+                  size={22}
+                  strokeWidth={1.5}
+                  className="mt-1 shrink-0 text-navy"
+                />
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-8">
+            {m.ethics.pending.map((p) => (
+              <div key={p.label} data-reveal>
+                <h3 className="font-sans text-lg font-semibold text-navy">{p.label}</h3>
+                <ComingSoon className="mt-3">{p.comingSoon}</ComingSoon>
+              </div>
+            ))}
           </div>
-        ))}
-      </section>
+        </div>
+      </Section>
 
-      <section>
-        <h2>{m.limitations.label}</h2>
+      <Section className="border-t border-navy" labelledBy="limitations-title">
+        <SectionIntro label={m.limitations.label} headingId="limitations-title" />
         <ComingSoon>{m.limitations.comingSoon}</ComingSoon>
-      </section>
+      </Section>
 
-      <section>
-        <h2>{m.scope.label}</h2>
+      <Section tone="white" className="border-t border-navy" labelledBy="scope-title">
+        <SectionIntro label={m.scope.label} headingId="scope-title" />
         {m.scope.paragraphs.length > 0 ? (
-          m.scope.paragraphs.map((p) => <p key={p}>{p}</p>)
+          <div className="flex max-w-[66ch] flex-col gap-5 text-lg leading-relaxed">
+            {m.scope.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         ) : (
           <ComingSoon>{m.scope.comingSoon}</ComingSoon>
         )}
-      </section>
+      </Section>
     </main>
   );
 }

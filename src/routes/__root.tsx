@@ -7,22 +7,32 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { useMotion } from "@/components/layout/Motion";
+import { PillLink } from "@/components/Pill";
 import { notFound } from "@/content/shared";
 import { site } from "@/data/site";
 
 function NotFoundComponent() {
   return (
-    <main id="main">
-      <p>404</p>
-      <h1>{notFound.title}</h1>
-      <p>{notFound.body}</p>
-      <Link to="/">{notFound.action}</Link>
+    <main id="main" tabIndex={-1}>
+      <PageHeader title={notFound.title} />
+      <div className="section">
+        <div className="container-site">
+          <p className="label text-orange-deep tabular">Error 404</p>
+          <p className="measure mt-4 text-lg">{notFound.body}</p>
+          <div className="mt-8">
+            <PillLink to="/">{notFound.action}</PillLink>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
@@ -49,14 +59,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="pill pill-primary"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className="pill pill-secondary">
             Go home
           </a>
         </div>
@@ -71,13 +78,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: site.siteName },
+      { name: "theme-color", content: "#1B3A5C" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap",
+      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
@@ -102,12 +118,27 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useMotion();
+  // Cross-fade only after the first client-side page change, so the server
+  // paint never fades or blinks at hydration.
+  const firstPath = useRef(pathname);
+  const navigated = useRef(false);
+  if (pathname !== firstPath.current) navigated.current = true;
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#main"
+        className="label sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div key={pathname} className={navigated.current ? "page-enter" : undefined}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </div>
       <SiteFooter />
     </QueryClientProvider>
   );

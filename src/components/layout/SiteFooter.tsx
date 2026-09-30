@@ -1,30 +1,132 @@
 import { Link } from "@tanstack/react-router";
-import { footer, navigation, nonAffiliation } from "@/content/shared";
-import { site } from "@/data/site";
+import { Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
+import { buttons, footer, navigation, nonAffiliation } from "@/content/shared";
+import { hasValue, site, type SocialLinks } from "@/data/site";
+import { ICON_STROKE } from "../icons";
+import { PillLink } from "../Pill";
 
+const socialIcons: Record<keyof SocialLinks, { icon: LucideIcon | null; name: string }> = {
+  instagram: { icon: Instagram, name: "Instagram" },
+  linkedin: { icon: Linkedin, name: "LinkedIn" },
+  x: { icon: Twitter, name: "X" },
+  tiktok: { icon: null, name: "TikTok" },
+};
+
+/** The foot of every page as stacked full-width colour bands. */
 export function SiteFooter() {
+  const socials = (Object.entries(site.socialLinks) as [keyof SocialLinks, string][]).filter(
+    ([, url]) => hasValue(url),
+  );
   return (
     <footer>
-      <p>
-        {footer.contactLabel}: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-      </p>
-      <p>
-        {footer.workWithUsLine} <Link to="/partners">{footer.workWithUsAction}</Link>
-      </p>
-      <nav aria-label="Footer">
-        <ul>
-          {navigation.map((item) => (
-            <li key={item.to}>
-              <Link to={item.to}>{item.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <p>{nonAffiliation}</p>
-      <Link to="/privacy">{footer.privacyLink}</Link>
-      <p>
-        © {new Date().getFullYear()} {site.siteName}
-      </p>
+      {/* Band 1: navy — get in touch */}
+      <div className="on-navy bg-navy text-paper">
+        <div className="container-site flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between lg:py-20">
+          <div>
+            <h2 className="label text-paper">{footer.contactLabel}</h2>
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <Mail aria-hidden="true" size={56} strokeWidth={ICON_STROKE} className="shrink-0" />
+              <a
+                href={`mailto:${site.contactEmail}`}
+                className="inline-flex min-h-11 items-center break-all text-xl text-paper underline decoration-1 underline-offset-4 hover:decoration-orange"
+              >
+                {site.contactEmail}
+              </a>
+            </div>
+          </div>
+          <PillLink
+            to="/contact"
+            variant="inverse"
+            arrow="right"
+            className="self-start md:self-auto"
+          >
+            {buttons.contactForm}
+          </PillLink>
+        </div>
+      </div>
+
+      {/* Band 2: orange — work with us */}
+      <div className="on-orange bg-orange text-ink">
+        <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
+          <div className="max-w-[60ch]">
+            <h2 className="display text-[2.5rem] text-ink md:text-[3rem]">
+              {footer.workWithUsLabel}
+            </h2>
+            <p className="mt-3 text-ink">{footer.workWithUsLine}</p>
+          </div>
+          <div className="flex flex-col items-start gap-6">
+            <PillLink to="/partners">{footer.workWithUsAction}</PillLink>
+            {socials.length > 0 && (
+              <div>
+                <p className="label text-ink">{footer.followLabel}</p>
+                <ul className="mt-3 flex gap-2">
+                  {socials.map(([key, url]) => {
+                    const { icon: Icon, name } = socialIcons[key];
+                    return (
+                      <li key={key}>
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="label inline-flex min-h-11 min-w-11 items-center justify-center text-ink"
+                        >
+                          {Icon ? (
+                            <Icon aria-hidden="true" size={32} strokeWidth={ICON_STROKE} />
+                          ) : (
+                            <span aria-hidden="true">{name}</span>
+                          )}
+                          <span className="sr-only">{name} (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Band 3: paper — mark, links, independence statement */}
+      <div className="bg-paper">
+        <div className="container-site py-12 lg:py-16">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+            <Link to="/" className="inline-flex shrink-0 items-center gap-3 self-start">
+              <img src="/brand/wcpi-mark.svg" alt="" width={48} height={48} />
+              <span className="display text-[2rem] text-navy">{site.shortName}</span>
+              <span className="sr-only">home</span>
+            </Link>
+            <nav aria-label="Footer">
+              <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:flex lg:gap-x-6">
+                {navigation.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="label inline-flex min-h-11 items-center text-navy hover:underline"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    to="/privacy"
+                    className="label inline-flex min-h-11 items-center text-navy hover:underline"
+                  >
+                    {footer.privacyLink}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <p className="mt-10 max-w-[72ch] border-t border-navy pt-6 text-sm leading-relaxed text-ink">
+            {nonAffiliation}
+          </p>
+          <p className="mt-4 text-sm text-ink tabular">
+            © {new Date().getFullYear()} {site.siteName}
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -16,13 +16,19 @@ export const privacy = {
     contactForm: {
       heading: "The contact form",
       paragraphs: [
-        "The contact form is not open yet. When it opens, this section will explain what it collects, why, where it is stored, who can read it and how long it is kept.",
+        "The contact form is for adults and organisations. It collects your name, your email address, the type of organisation you're getting in touch from, your message and, if you choose to give them, your organisation and role.",
+        "We use these details only to read and reply to your message.",
+        "Messages are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. Only the project lead can read them, through a passkey-protected page.",
+        "Messages are deleted automatically 12 months after they are sent.",
+        "To help block spam, the server briefly keeps a scrambled (hashed) form of your IP address to limit how many messages can be sent in an hour. It is deleted within two days and is not linked to your message.",
+        "To ask for your message to be deleted sooner, email info@westminster-cpi.org.",
       ],
     },
     cookies: {
       heading: "Cookies and analytics",
       paragraphs: [
         "This website does not set cookies of its own and does not use analytics or advertising trackers.",
+        "Your browser's session storage is used to remember your scroll position as you move between pages. It stays on your device, is not sent to us, and is cleared when you close the tab.",
       ],
     },
     providers: {
@@ -30,6 +36,7 @@ export const privacy = {
       paragraphs: [
         "The website is built and hosted with Lovable (lovable.dev). Like any web host, it processes technical information such as your IP address and the pages you request in order to deliver the site.",
         "Fonts are loaded from Google Fonts. When a page loads, your browser requests the font files from Google's servers, which receive your IP address.",
+        "When partner organisations are listed, their logos are loaded from the project's file storage on Lovable Cloud (built on Supabase), which also receives your IP address when your browser fetches them.",
       ],
     },
     contact: {

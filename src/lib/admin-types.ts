@@ -1,0 +1,49 @@
+// Shapes shared by the admin server functions and the /admin screens.
+
+export type MessageStatus = "new" | "handled";
+
+export type ContactMessage = {
+  id: string;
+  created_at: string;
+  name: string;
+  organisation: string | null;
+  role: string | null;
+  email: string;
+  sender_type: string;
+  message: string;
+  status: MessageStatus;
+  handled_at: string | null;
+};
+
+export type Partner = {
+  id: string;
+  name: string;
+  logo_path: string | null;
+  logoUrl: string | null;
+  website_url: string | null;
+  description: string | null;
+  published: boolean;
+  sort_order: number;
+};
+
+export type PublicPartner = Pick<
+  Partner,
+  "id" | "name" | "logoUrl" | "website_url" | "description"
+>;
+
+export type LatestUpdate = {
+  body: string;
+  update_date: string;
+  published: boolean;
+};
+
+export const UPDATE_MAX = 280;
+export const PARTNER_DESCRIPTION_MAX = 200;
+export const LOGO_MAX_BYTES = 1024 * 1024;
+export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+
+export type AdminErrorCode =
+  "unauthorised" | "rate-limited" | "forbidden" | "invalid" | "unavailable" | "error";
+
+export type AdminResult<T> =
+  { ok: true; data: T } | { ok: false; code: AdminErrorCode; message?: string };
