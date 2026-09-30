@@ -1,24 +1,55 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { home } from "@/content/home";
+import { isLineShown } from "@/content/types";
+import { DimensionList } from "@/components/DimensionList";
+import { WardList } from "@/components/WardList";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
+  const [label, headline] = home.headline.split(": ");
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main id="main">
+      <section>
+        <p>{label}</p>
+        <h1>{headline}</h1>
+        <WardList />
+        <p>{home.wardLegend}</p>
+        <p>{home.subheading}</p>
+        <Link to={home.actions.primary.to}>{home.actions.primary.label}</Link>{" "}
+        <Link to={home.actions.secondary.to}>{home.actions.secondary.label}</Link>
+      </section>
+
+      <section>
+        <p>{home.measure.label}</p>
+        <h2>{home.measure.heading}</h2>
+        <DimensionList comingSoon={home.measure.comingSoon} />
+        <Link to="/about">{home.measure.linkLabel}</Link>
+      </section>
+
+      <section>
+        <p>{home.question.label}</p>
+        <h2>{home.question.text}</h2>
+      </section>
+
+      <section>
+        <p>{home.workWithUs.label}</p>
+        <h2>{home.workWithUs.heading}</h2>
+        <ul>
+          {home.workWithUs.audiences.map((a) => (
+            <li key={a.id}>
+              <h3>{a.name}</h3>
+              <p>{a.ask}</p>
+            </li>
+          ))}
+        </ul>
+        {isLineShown(home.workWithUs.partnerBenefit) && (
+          <p>{home.workWithUs.partnerBenefit.text}</p>
+        )}
+        <Link to={home.workWithUs.linkTo}>{home.workWithUs.linkLabel}</Link>
+      </section>
+    </main>
   );
 }

@@ -1,0 +1,72 @@
+// Copy used on more than one page. Edit it here and it changes everywhere.
+
+import type { ConfirmableLine } from "./types";
+
+/**
+ * Mandatory. Appears in the footer, on /about and in the Home meta
+ * description. Do not shorten or soften it.
+ */
+export const nonAffiliation =
+  "The Westminster Civic Participation Index is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
+
+/** Sophia's core question, in her framing. */
+export const coreQuestion =
+  "Does living at the heart of political activity in the UK actually translate into a voice for young residents?";
+
+/**
+ * needsConfirmation: a promise Sophia has not made yet. Shown on Home
+ * ("Work with us") and on /partners, under this one switch.
+ */
+export const partnerBenefit: ConfirmableLine = {
+  needsConfirmation: true,
+  show: false,
+  text: "Partners receive early access to the ward-level findings for their area.",
+};
+
+/** The four sections of the survey, used on /survey and /methodology. */
+export const surveySections = [
+  { name: "About local government", summary: "Your knowledge of local politics." },
+  { name: "Taking action", summary: "Your past engagement in civic activity." },
+  { name: "Your voice and influence", summary: "How much influence you feel you have." },
+  {
+    name: "Opportunities to get involved",
+    summary: "Whether you have had the chance to get involved.",
+  },
+] as const;
+
+export const navigation = [
+  { label: "About", to: "/about" },
+  { label: "Survey", to: "/survey" },
+  { label: "Methodology", to: "/methodology" },
+  { label: "Findings", to: "/findings" },
+  { label: "Partners", to: "/partners" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
+export const buttons = {
+  takeSurvey: "Take the survey",
+  surveyOpeningSoon: "Survey opening soon",
+  surveyLinkNote: "The survey link will be published here.",
+  downloadBrief: "Download the project brief",
+  briefComingSoon: "Project brief coming soon",
+  getInTouch: "Get in touch",
+  contactForm: "Contact form",
+};
+
+export const footer = {
+  contactLabel: "Get in touch",
+  workWithUsLabel: "Work with us",
+  workWithUsLine:
+    "WCPI is looking for schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
+  workWithUsAction: "Partner with us",
+  privacyLink: "Privacy",
+  followLabel: "Follow",
+};
+
+export const comingSoonLabel = "Coming soon";
+
+export const notFound = {
+  title: "Page not found",
+  body: "The page you're looking for doesn't exist or has been moved.",
+  action: "Go to the home page",
+};
