@@ -1,16 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { buttons, navigation } from "@/content/shared";
 import { cn } from "@/lib/utils";
 import { PillLink } from "../Pill";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
 /**
- * Full-screen orange menu below 1024px, sliding in from the right. Escape
- * closes it, focus is trapped while open and returns to the menu button on
- * close, and the page behind it doesn't scroll.
+ * The orange menu below 1024px. On phones it fills the screen; from 640px it
+ * is a side sheet over a dimmed page. The panel slides in from the right and
+ * the links follow one by one (motion lives in styles.css, "Menu").
+ *
+ * Escape or the dimmed area closes it, focus is trapped while open and
+ * returns to the menu button on close, and the page behind doesn't scroll.
  */
 export function MobileMenu({
   open,
@@ -57,57 +62,63 @@ export function MobileMenu({
   }, [open, onClose]);
 
   return (
-    <div
-      id="mobile-menu"
-      ref={panel}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu"
-      className={cn(
-        "on-orange fixed inset-0 z-50 flex flex-col overflow-y-auto bg-orange text-ink lg:hidden",
-        "duration-[250ms] ease-out",
-        // Visibility flips at once on open (so focus can move in), and only
-        // after the slide on close.
-        open
-          ? "visible translate-x-0 transition-transform"
-          : "invisible translate-x-full transition-[transform,visibility]",
-      )}
-    >
-      <div className="container-site flex h-[68px] shrink-0 items-center justify-end border-b border-ink/30">
-        <button
-          ref={closeButton}
-          type="button"
-          onClick={onClose}
-          className="label inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-ink"
-        >
-          <span>Close</span>
-          <X aria-hidden="true" size={28} strokeWidth={1.25} />
-        </button>
-      </div>
-      <nav aria-label="Menu" className="container-site flex-1 py-8">
-        <ul className="flex flex-col">
-          {navigation.map((item) => (
-            <li key={item.to}>
-              <Link
-                to={item.to}
-                onClick={onNavigate}
-                className="display flex min-h-11 items-center justify-between py-3 text-[2.5rem] text-ink no-underline"
-                activeProps={{
-                  "aria-current": "page",
-                  className: "underline decoration-2 underline-offset-8",
-                }}
-              >
-                <span>{item.label}</span>
-                <ArrowRight aria-hidden="true" size={28} strokeWidth={1.25} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="container-site shrink-0 pb-10">
-        <PillLink to="/survey" onClick={onNavigate} className="w-full">
-          {buttons.takeSurvey}
-        </PillLink>
+    <div className={cn("fixed inset-0 z-50 lg:hidden", open ? "menu-open" : "pointer-events-none")}>
+      <div className="menu-scrim absolute inset-0 bg-ink/40" aria-hidden="true" onClick={onClose} />
+      <div
+        id="mobile-menu"
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className="menu-panel on-orange absolute inset-y-0 right-0 flex w-full flex-col overflow-y-auto bg-orange text-ink sm:max-w-[440px]"
+      >
+        <div className="relative flex h-[68px] shrink-0 items-center justify-end px-4 md:px-8">
+          <button
+            ref={closeButton}
+            type="button"
+            onClick={onClose}
+            className="menu-close label inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-ink"
+          >
+            <span>Close</span>
+            <X aria-hidden="true" size={28} strokeWidth={1.25} />
+          </button>
+          <span
+            className="menu-rule absolute inset-x-0 bottom-0 h-px bg-ink/30"
+            aria-hidden="true"
+          />
+        </div>
+        <nav aria-label="Menu" className="flex-1 px-4 py-8 md:px-8">
+          <ul className="menu-stagger flex flex-col">
+            {navigation.map((item, i) => (
+              <li key={item.to} style={order(i)}>
+                <Link
+                  to={item.to}
+                  onClick={onNavigate}
+                  className="menu-link display flex min-h-11 items-center justify-between py-3 text-[2.5rem] text-ink no-underline"
+                  activeProps={{
+                    "aria-current": "page",
+                    className: "underline decoration-2 underline-offset-8",
+                  }}
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={28}
+                    strokeWidth={1.25}
+                    className="menu-arrow"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="menu-stagger shrink-0 px-4 pb-10 md:px-8">
+          <div style={order(navigation.length + 1)}>
+            <PillLink to="/survey" onClick={onNavigate} className="w-full">
+              {buttons.takeSurvey}
+            </PillLink>
+          </div>
+        </div>
       </div>
     </div>
   );

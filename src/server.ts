@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { site } from "./data/site";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,8 +45,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// One public address for search engines: www.westminster-cpi.org (or any
+// www. variant of siteUrl) permanently redirects to the bare domain.
+const canonicalHost = new URL(site.siteUrl).host;
+
+function wwwRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  if (url.host !== `www.${canonicalHost}`) return null;
+  url.host = canonicalHost;
+  url.protocol = "https:";
+  return Response.redirect(url.toString(), 301);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = wwwRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

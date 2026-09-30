@@ -41,7 +41,7 @@ export function DimensionTiles({
                 "group relative flex flex-col gap-4 border-r border-b border-navy bg-white p-6 transition-colors duration-150",
                 i < 2 ? "md:col-span-3" : "md:col-span-2",
                 "lg:col-span-1",
-                linkTo && "hover:bg-navy-tint focus-within:bg-navy-tint",
+                linkTo && "card-accent hover:bg-navy-tint focus-within:bg-navy-tint",
               )}
             >
               <div className="flex items-start justify-between">
@@ -53,7 +53,7 @@ export function DimensionTiles({
                 </span>
                 <Icon
                   aria-hidden="true"
-                  className="text-navy"
+                  className="card-icon text-navy"
                   size={32}
                   strokeWidth={ICON_STROKE}
                 />

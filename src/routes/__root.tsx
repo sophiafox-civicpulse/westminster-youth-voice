@@ -18,11 +18,13 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useMotion } from "@/components/layout/Motion";
 import { PillLink } from "@/components/Pill";
 import { notFound } from "@/content/shared";
-import { site } from "@/data/site";
+import { hasValue, site } from "@/data/site";
 
 function NotFoundComponent() {
   return (
     <main id="main" tabIndex={-1}>
+      {/* React hoists this into <head>; search engines apply the strictest robots tag. */}
+      <meta name="robots" content="noindex" />
       <PageHeader title={notFound.title} />
       <div className="section">
         <div className="container-site">
@@ -79,6 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: site.siteName },
       { name: "theme-color", content: "#1B3A5C" },
+      // Let search engines show full snippets and large image previews. Pages
+      // that must stay out of search (/admin) override this with noindex.
+      {
+        name: "robots",
+        content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      },
+      ...(hasValue(site.verification.google)
+        ? [{ name: "google-site-verification", content: site.verification.google }]
+        : []),
+      ...(hasValue(site.verification.bing)
+        ? [{ name: "msvalidate.01", content: site.verification.bing }]
+        : []),
     ],
     links: [
       {
@@ -94,6 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,

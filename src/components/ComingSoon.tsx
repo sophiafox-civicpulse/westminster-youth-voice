@@ -10,13 +10,17 @@ export function ComingSoon({
   children,
   className,
   tone = "light",
+  reveal = true,
 }: {
   children: string;
   className?: string;
   tone?: "light" | "navy";
+  /** Rise in on scroll. Turn off when a parent already reveals. */
+  reveal?: boolean;
 }) {
   return (
     <div
+      data-reveal={reveal || undefined}
       className={cn(
         "border-t border-dashed pt-5 pb-6",
         tone === "navy" ? "border-paper" : "border-navy",

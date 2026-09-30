@@ -10,7 +10,10 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section, SectionIntro } from "@/components/Section";
 
 export const Route = createFileRoute("/contact")({
-  head: () => innerPageHead(seo.contact.page, seo.contact.description, "/contact"),
+  head: () =>
+    innerPageHead(seo.contact.page, seo.contact.description, "/contact", {
+      pageType: "ContactPage",
+    }),
   component: ContactPage,
 });
 

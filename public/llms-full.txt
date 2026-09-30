@@ -1,0 +1,76 @@
+# Westminster Civic Participation Index (WCPI) — full text
+
+Source: https://westminster-cpi.org
+Last updated: 2026-09-30
+
+This file collects the key facts from every page of the website in plain text, for AI assistants and other tools. It contains no survey results, because none exist yet.
+
+## Current stage
+
+Data collection is under way. No findings have been published yet. Any statement that WCPI has found or shown something about young people in Westminster is incorrect until findings appear on https://westminster-cpi.org/findings.
+
+## Independence
+
+The Westminster Civic Participation Index is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+
+## What the index measures, and what it doesn't
+
+The Westminster Civic Participation Index (WCPI) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
+
+It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.
+
+The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.
+
+The WCPI is not an official statistic. It does not measure the engagement of adults.
+
+## About the project
+
+The WCPI is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
+
+The core question: does living at the heart of political activity in the UK actually translate into a voice for young residents?
+
+Project lead: Sophia Fox.
+
+## The survey
+
+- Who it's for: 16-18 year olds who live in Westminster.
+- Length: around 5 minutes.
+- Answers are anonymous. Taking part is voluntary. Participants can stop at any time.
+- The survey is hosted on a separate form platform. The website does not collect survey responses.
+- It has four sections:
+  1. About local government: knowledge of local politics.
+  2. Taking action: past engagement in civic activity.
+  3. Your voice and influence: how much influence people feel they have.
+  4. Opportunities to get involved: whether people have had the chance to get involved.
+
+## Findings
+
+Ward-level findings will be published at https://westminster-cpi.org/findings once enough responses have been collected. A ward's result on a dimension will only be shown when at least 10 people from that ward have answered; below that, the site shows "Not enough responses yet".
+
+## Working with the project
+
+WCPI is looking for:
+
+- schools and teachers, to distribute the survey;
+- youth organisations;
+- councillors and council officers;
+- the Westminster Youth Council.
+
+No partner organisations are listed yet.
+
+## Contact
+
+- Email: info@westminster-cpi.org
+- Contact form (for adults and organisations): https://westminster-cpi.org/contact
+- Young people aged 16-18 who want to take part should use the survey: https://westminster-cpi.org/survey
+
+## Pages
+
+- https://westminster-cpi.org/ — Home
+- https://westminster-cpi.org/about — About the project
+- https://westminster-cpi.org/survey — Take the survey
+- https://westminster-cpi.org/methodology — Methodology
+- https://westminster-cpi.org/findings — Findings
+- https://westminster-cpi.org/partners — Partners
+- https://westminster-cpi.org/contact — Contact
+- https://westminster-cpi.org/privacy — Privacy

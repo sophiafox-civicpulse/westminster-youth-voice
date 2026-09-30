@@ -38,4 +38,4 @@ User-agent: CCBot
 Allow: /
 Disallow: /admin
 
-Sitemap: https://westminster-youth-voice.lovable.app/sitemap.xml
+Sitemap: https://westminster-cpi.org/sitemap.xml

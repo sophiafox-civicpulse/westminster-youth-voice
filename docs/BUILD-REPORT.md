@@ -549,24 +549,24 @@ description. To change this, edit `src/content/seo.ts`.
   "@graph": [
     {
       "@type": "ResearchProject",
-      "@id": "https://westminster-youth-voice.lovable.app/#project",
+      "@id": "https://westminster-cpi.org/#project",
       "name": "Westminster Civic Participation Index",
       "alternateName": "WCPI",
-      "url": "https://westminster-youth-voice.lovable.app/",
-      "logo": "https://westminster-youth-voice.lovable.app/brand/wcpi-mark-512.png",
+      "url": "https://westminster-cpi.org/",
+      "logo": "https://westminster-cpi.org/brand/wcpi-mark-512.png",
       "email": "info@westminster-cpi.org",
       "areaServed": "City of Westminster, London",
       "description": "Independent research measuring how 16-18 year olds across Westminster's 18 wards engage with local democracy. The Westminster Civic Participation Index is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body."
     },
     {
       "@type": "WebSite",
-      "@id": "https://westminster-youth-voice.lovable.app/#website",
+      "@id": "https://westminster-cpi.org/#website",
       "name": "Westminster Civic Participation Index",
       "alternateName": "WCPI",
-      "url": "https://westminster-youth-voice.lovable.app/",
+      "url": "https://westminster-cpi.org/",
       "inLanguage": "en-GB",
       "publisher": {
-        "@id": "https://westminster-youth-voice.lovable.app/#project"
+        "@id": "https://westminster-cpi.org/#project"
       }
     }
   ]
@@ -671,9 +671,9 @@ visibility hidden) inside `<main>` on all 8 public routes.
   - logo upload to Storage;
   - the DB-backed contact rate limit;
   - `pg_cron` availability.
-- **`siteUrl`** is `https://westminster-youth-voice.lovable.app`, a best guess
-  at the published Lovable subdomain. It returns 404 today because the site
-  isn't published. Confirm it, or switch to the real domain.
+- **`siteUrl`** is now the final domain, `https://westminster-cpi.org`. The
+  domain isn't connected yet, so live canonical, sitemap and redirect checks
+  wait on DNS.
 - **JSON-LD:** not run through an external validator.
 - **Lighthouse (mobile, local production build):**
 
@@ -735,5 +735,62 @@ The audit itself is in `docs/HANDOVER.md`.
   - `briefUrl`
   - `socialLinks`
 
-  All render deliberate empty states. `siteUrl` is the guessed Lovable URL,
-  not the real domain.
+  All render deliberate empty states. `siteUrl` is the real domain,
+  `https://westminster-cpi.org`. Search engine verification codes
+  (`verification.google` and `verification.bing`) are empty until Search
+  Console is set up.
+
+---
+
+# Later additions
+
+## Final domain and SEO/GEO
+
+- **Domain:** `siteUrl` is `https://westminster-cpi.org`. `robots.txt`,
+  `sitemap.xml` and `llms.txt` use it.
+- **New files:**
+  - `public/llms-full.txt`: every page's key facts in one plain-text file;
+  - `public/site.webmanifest`, linked in the head.
+- **Redirect:** `www.westminster-cpi.org` redirects to the apex with a 301
+  (in `src/server.ts`). Tested locally: `Host: www.westminster-cpi.org` on
+  `/about` returns 301 to `https://westminster-cpi.org/about`.
+- **Structured data:** every page now has a `WebPage` node (`AboutPage` on
+  /about, `ContactPage` on /contact). Each has `isPartOf` → WebSite,
+  `about` → project, `dateModified` and `primaryImageOfPage`.
+  `ResearchProject` gained `contactPoint`, `knowsAbout` (the five dimensions)
+  and an `ImageObject` logo.
+- **Robots meta:**
+  - site-wide default: `index, follow, max-snippet:-1, max-image-preview:large`;
+  - `/admin` is still only `noindex, nofollow`;
+  - the 404 page adds `noindex`.
+- **Verification slots:** `site.verification.google` and
+  `site.verification.bing` emit the Search Console and Bing meta tags when
+  filled in.
+
+## Motion pass
+
+- **Easing:** one soft curve (`--ease-out-soft`) for entrances and a quick one
+  for exits.
+- **Menu:** now a side sheet from 640px, with a dimmed scrim. The panel slides
+  in, links stagger in 45ms apart, the top rule draws in, the close icon
+  rotates into place, and the arrows nudge on hover. Closing is faster.
+- **Header:**
+  - nav underlines draw in from the left;
+  - the current page keeps an orange rule;
+  - the menu button's lines stagger on hover.
+- **Cards:** interactive cards (Work with us, dimension tiles on Home, linked
+  partners) draw an orange top rule and lift their icon on hover and focus.
+- **Pills:** a small press effect (scale 0.98). Text-link arrows nudge on
+  hover.
+- **Page changes (client-side only):** the header wedge sweeps in, then the
+  title and subtitle rise.
+- **Other transitions:**
+  - ward tiles fade between colours when the dimension changes;
+  - form errors and the success message slide in;
+  - admin sections cross-fade;
+  - "Coming soon" blocks and footer bands rise in on scroll.
+- **Re-checked:**
+  - keyboard: menu focus lands on Close, Tab is trapped, and Escape returns
+    focus to the menu button;
+  - with JS off, nothing is hidden;
+  - with reduced motion, no animations run.

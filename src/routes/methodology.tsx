@@ -49,7 +49,9 @@ function MethodologyPage() {
             {m.ethics.pending.map((p) => (
               <div key={p.label} data-reveal>
                 <h3 className="font-sans text-lg font-semibold text-navy">{p.label}</h3>
-                <ComingSoon className="mt-3">{p.comingSoon}</ComingSoon>
+                <ComingSoon className="mt-3" reveal={false}>
+                  {p.comingSoon}
+                </ComingSoon>
               </div>
             ))}
           </div>

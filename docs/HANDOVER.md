@@ -185,8 +185,8 @@ Full guide: `docs/FINDINGS-UPDATE.md`.
 Don't change DNS until you're ready. When you are:
 
 1. In Lovable, open the project → **Settings → Domains → Connect domain**, and
-   enter `westminster-cpi.org`. Add `www.westminster-cpi.org` as well if you
-   want it.
+   enter `westminster-cpi.org`. Add `www.westminster-cpi.org` as well: the
+   site redirects it to the bare domain.
 2. Lovable will show the DNS records to add at your domain registrar. These
    are typically an **A record** for the root domain (`@`) pointing to
    Lovable's IP address, an A record or CNAME for `www`, and a **TXT record**
@@ -194,11 +194,11 @@ Don't change DNS until you're ready. When you are:
    values from anywhere else.
 3. Add those records at your registrar and wait for Lovable to show the domain
    as verified. This can take from a few minutes to 48 hours.
-4. Update the site's own address: in `src/data/site.ts`, set `siteUrl` to
-   `https://westminster-cpi.org`. Then replace the old address in
-   `public/robots.txt`, `public/sitemap.xml` and `public/llms.txt`.
-5. Follow `docs/SEO.md` to register with Google Search Console and Bing, and
-   submit the sitemap.
+4. Nothing to change in the code: the site is already set to
+   `https://westminster-cpi.org` (canonical addresses, sitemap, robots.txt,
+   llms files and social previews).
+5. Follow `docs/SEO.md` → "What's left for you" to register with Google Search
+   Console and Bing, and submit the sitemap.
 
 ---
 
@@ -241,7 +241,7 @@ Don't change DNS until you're ready. When you are:
 | Approval of the drafted "Work with us" lines and the logo recolour              | Sophia                |
 | Social links, if any                                                            | Sophia                |
 | Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                 | Sophia / developer    |
-| Connect westminster-cpi.org and update `siteUrl` and the three static files     | Sophia / developer    |
+| Connect westminster-cpi.org in Lovable (DNS), then Google Search Console        | Sophia / developer    |
 | Live-site privacy check (see 9)                                                 | Developer             |
 
 **Flagged items, all currently OFF:** the local-election turnout figure, the
@@ -269,10 +269,10 @@ General Election turnout figure, and the partner-benefit line.
   can't read, change or delete messages, and only published partners and
   updates are visible.
 
-- **The site address.** `siteUrl` is set to
-  `https://westminster-youth-voice.lovable.app`. That is the likely published
-  Lovable address, but the site isn't published there yet. If Lovable gives a
-  different address, update it (section 6, step 4).
+- **The domain.** The site is set to `https://westminster-cpi.org`. Until the
+  domain is connected in Lovable, canonical addresses and the sitemap point to
+  an address that doesn't load yet. That is expected, and it resolves itself
+  once DNS is live.
 - **The nightly clean-up job.** Whether Lovable Cloud allows it (`pg_cron`) is
   unknown. If it doesn't, the inbox still deletes messages over 12 months old
   every time it opens, and `docs/ADMIN.md` has the SQL to run by hand.

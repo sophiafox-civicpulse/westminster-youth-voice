@@ -105,6 +105,10 @@
   --radius: 0rem;
   --header-height: 68px;
 
+  /* Motion: one soft deceleration curve for entrances, a quick one for exits. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-soft: cubic-bezier(0.4, 0, 1, 1);
+
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--white);
@@ -389,16 +393,21 @@
     text-decoration: none;
     white-space: nowrap;
     transition:
-      background-color 150ms ease-out,
-      border-color 150ms ease-out,
-      color 150ms ease-out;
+      background-color 200ms var(--ease-out-soft),
+      border-color 200ms var(--ease-out-soft),
+      color 200ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .pill:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   .pill-arrow {
     display: inline-block;
     font-size: 1.05em;
     line-height: 1;
-    transition: transform 150ms ease-out;
+    transition: transform 250ms var(--ease-out-soft);
   }
 
   .pill:hover .pill-arrow {
@@ -461,12 +470,129 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition: text-decoration-color 150ms ease-out;
+    transition:
+      text-decoration-color 200ms var(--ease-out-soft),
+      text-underline-offset 200ms var(--ease-out-soft);
   }
 
   .text-link:hover {
     text-decoration-color: var(--orange);
     text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .link-arrow {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+
+  .text-link:hover .link-arrow,
+  .text-link:focus-visible .link-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Header nav: the underline draws in from the left; the current page
+   * keeps a 2px orange rule. */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: var(--navy);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition:
+      transform 300ms var(--ease-out-soft),
+      background-color 200ms var(--ease-out-soft);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    background: var(--orange);
+  }
+
+  /* Interactive cards: an orange rule draws across the top, the icon lifts. */
+  .card-accent {
+    position: relative;
+  }
+
+  .card-accent::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms var(--ease-out-soft);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card-accent:hover::before,
+  .card-accent:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  .card-icon {
+    transition: transform 400ms var(--ease-out-soft);
+  }
+
+  .card-accent:hover .card-icon,
+  .card-accent:focus-within .card-icon {
+    transform: translateY(-3px);
+  }
+
+  /* Menu button: three lines that settle into a staggered shape on hover. */
+  .hamburger {
+    position: relative;
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+  }
+
+  .hamburger > span {
+    position: absolute;
+    right: 0;
+    height: 1.5px;
+    width: 100%;
+    background: currentColor;
+    transition: width 300ms var(--ease-out-soft);
+  }
+
+  .hamburger > span:nth-child(1) {
+    top: 0;
+  }
+
+  .hamburger > span:nth-child(2) {
+    top: 6px;
+  }
+
+  .hamburger > span:nth-child(3) {
+    top: 12px;
+  }
+
+  button:hover > .hamburger > span:nth-child(2),
+  button:focus-visible > .hamburger > span:nth-child(2) {
+    width: 70%;
+  }
+
+  button:hover > .hamburger > span:nth-child(3),
+  button:focus-visible > .hamburger > span:nth-child(3) {
+    width: 45%;
   }
 
   /* Form primitives. */
@@ -482,6 +608,9 @@
     font: inherit;
     font-size: 16px;
     line-height: 1.4;
+    transition:
+      border-color 200ms var(--ease-out-soft),
+      box-shadow 200ms var(--ease-out-soft);
   }
 
   .field-input:focus,
@@ -522,13 +651,38 @@
 
 .motion-ready [data-reveal] {
   transition:
-    opacity 360ms ease-out,
-    transform 360ms ease-out;
+    opacity 400ms var(--ease-out-soft),
+    transform 400ms var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .motion-ready .page-enter {
   animation: page-in 150ms ease-out both;
+}
+
+/* Client-side page changes: the header wedge sweeps in from the left, then
+ * the title and subtitle rise. Never on the first, server-rendered paint. */
+.motion-ready .page-enter .wedge {
+  animation: wedge-in 600ms var(--ease-out-soft) both;
+}
+
+.motion-ready .page-enter .page-header-inner > * {
+  animation: rise-in 450ms var(--ease-out-soft) both;
+  animation-delay: 180ms;
+}
+
+.motion-ready .page-enter .page-header-inner > :nth-child(2) {
+  animation-delay: 250ms;
+}
+
+.motion-ready .page-enter .grid-fragment {
+  animation: page-in 700ms var(--ease-out-soft) both;
+}
+
+@keyframes wedge-in {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
 }
 
 @keyframes page-in {
@@ -554,7 +708,7 @@
 }
 
 .motion-ready .hero-intro > * {
-  animation: rise-in 320ms ease-out both;
+  animation: rise-in 450ms var(--ease-out-soft) both;
 }
 
 .motion-ready .hero-intro > :nth-child(2) {
@@ -576,6 +730,94 @@
  * load it is painted by the server and must not blink out at hydration. */
 .motion-ready .hero-intro.no-intro-motion > * {
   animation: none;
+}
+
+/* ------------------------------------------------------------------------
+ * Menu: the page dims behind a scrim while the panel slides in, then the
+ * links follow one after another. Closing is quicker and all at once. The
+ * menu is invisible until opened, so none of this affects the server render.
+ * ---------------------------------------------------------------------- */
+
+.menu-scrim {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms var(--ease-in-soft),
+    visibility 0s linear 250ms;
+}
+
+.menu-open .menu-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 350ms var(--ease-out-soft);
+}
+
+.menu-panel {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 250ms var(--ease-in-soft),
+    visibility 0s linear 250ms;
+}
+
+/* Visibility flips at once on open, so focus can move straight in. */
+.menu-open .menu-panel {
+  transform: none;
+  visibility: visible;
+  transition: transform 400ms var(--ease-out-soft);
+}
+
+.menu-stagger > * {
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity 120ms var(--ease-in-soft),
+    transform 120ms var(--ease-in-soft);
+}
+
+.menu-open .menu-stagger > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 350ms var(--ease-out-soft),
+    transform 450ms var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 45ms + 140ms);
+}
+
+.menu-rule {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms var(--ease-in-soft);
+}
+
+.menu-open .menu-rule {
+  transform: scaleX(1);
+  transition: transform 600ms var(--ease-out-soft) 100ms;
+}
+
+.menu-close svg {
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition:
+    transform 200ms var(--ease-in-soft),
+    opacity 150ms var(--ease-in-soft);
+}
+
+.menu-open .menu-close svg {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 450ms var(--ease-out-soft) 150ms,
+    opacity 300ms var(--ease-out-soft) 150ms;
+}
+
+.menu-link .menu-arrow {
+  transition: transform 300ms var(--ease-out-soft);
+}
+
+.menu-link:hover .menu-arrow,
+.menu-link:focus-visible .menu-arrow {
+  transform: translateX(6px);
 }
 
 @media (prefers-reduced-motion: reduce) {

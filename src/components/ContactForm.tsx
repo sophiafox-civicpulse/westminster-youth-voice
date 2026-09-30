@@ -131,7 +131,10 @@ export function ContactForm() {
 
   if (status.kind === "success") {
     return (
-      <div className="border border-navy bg-white p-6 md:p-8" role="status">
+      <div
+        className="border border-navy bg-white p-6 animate-in fade-in slide-in-from-bottom-2 duration-500 md:p-8"
+        role="status"
+      >
         <Check aria-hidden="true" size={36} strokeWidth={1.25} className="text-navy" />
         <h3
           ref={successHeading}
@@ -169,7 +172,7 @@ export function ContactForm() {
           ref={errorBox}
           tabIndex={-1}
           role="alert"
-          className="mb-8 max-w-[560px] border-2 border-orange-deep bg-white p-5 focus:outline-none"
+          className="mb-8 max-w-[560px] border-2 border-orange-deep bg-white p-5 animate-in fade-in slide-in-from-bottom-2 duration-300 focus:outline-none"
         >
           <p className="font-semibold text-orange-deep">{copy.errorHeading}</p>
           <p className="mt-1">{status.message}</p>

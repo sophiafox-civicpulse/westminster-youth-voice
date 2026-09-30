@@ -109,7 +109,12 @@ function HomePage() {
                   className="text-link inline-flex min-h-11 items-center gap-2"
                 >
                   {home.actions.secondary.label}
-                  <ArrowRight aria-hidden="true" size={18} strokeWidth={1.5} />
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={18}
+                    strokeWidth={1.5}
+                    className="link-arrow"
+                  />
                 </Link>
               </div>
             </div>
@@ -173,13 +178,13 @@ function HomePage() {
                 key={a.id}
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
-                className="flex flex-col gap-4 border border-navy bg-white p-6 lg:p-8"
+                className="card-accent flex flex-col gap-4 border border-navy bg-white p-6 lg:p-8"
               >
                 <Icon
                   aria-hidden="true"
                   size={36}
                   strokeWidth={ICON_STROKE}
-                  className="text-navy"
+                  className="card-icon text-navy"
                 />
                 <h3 className="font-sans text-xl font-semibold leading-snug text-navy">{a.name}</h3>
                 <p className="text-ink">{a.ask}</p>
@@ -189,7 +194,12 @@ function HomePage() {
                 >
                   {buttons.getInTouch}
                   <span className="sr-only">: {a.name}</span>
-                  <ArrowRight aria-hidden="true" size={18} strokeWidth={1.5} />
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={18}
+                    strokeWidth={1.5}
+                    className="link-arrow"
+                  />
                 </Link>
               </li>
             );

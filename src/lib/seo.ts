@@ -1,8 +1,13 @@
 // Per-route <head>: title, description, canonical, Open Graph, Twitter card
-// and JSON-LD. Every absolute URL is built from site.siteUrl, so switching to
-// the real domain is a one-line change in src/data/site.ts (plus the three
-// static files listed in docs/SEO.md).
+// and JSON-LD. Every absolute URL is built from site.siteUrl.
+//
+// Structured data describes only facts already on the site. Every page gets a
+// WebPage node linked to the WebSite and the project, so search engines and
+// AI assistants can connect each page to who publishes it. Do not add
+// Dataset markup until findings are published, or FAQPage markup until real
+// questions and answers exist.
 
+import { dimensions } from "@/data/dimensions";
 import { nonAffiliation } from "@/content/shared";
 import { site } from "@/data/site";
 
@@ -23,20 +28,38 @@ export function pageTitle(page: string): string {
 }
 
 type JsonLd = Record<string, unknown>;
+type PageType = "WebPage" | "AboutPage" | "ContactPage";
 
-const ORG_ID = absoluteUrl("/#project");
+const PROJECT_ID = absoluteUrl("/#project");
+const WEBSITE_ID = absoluteUrl("/#website");
 
 /** The project itself. ResearchProject is a schema.org Organization subtype. */
 export function researchProjectLd(): JsonLd {
   return {
     "@type": "ResearchProject",
-    "@id": ORG_ID,
+    "@id": PROJECT_ID,
     name: site.siteName,
     alternateName: site.shortName,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/wcpi-mark-512.png"),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/brand/wcpi-mark-512.png"),
+      width: 512,
+      height: 512,
+    },
+    image: absoluteUrl(OG_IMAGE.path),
     email: site.contactEmail,
-    areaServed: "City of Westminster, London",
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: site.contactEmail,
+      contactType: "general enquiries",
+      availableLanguage: "en-GB",
+    },
+    areaServed: {
+      "@type": "AdministrativeArea",
+      name: "City of Westminster, London",
+    },
+    knowsAbout: ["Youth civic engagement", ...dimensions.map((d) => d.name)],
     description: `Independent research measuring how 16-18 year olds across Westminster's 18 wards engage with local democracy. ${nonAffiliation}`,
   };
 }
@@ -44,12 +67,12 @@ export function researchProjectLd(): JsonLd {
 export function webSiteLd(): JsonLd {
   return {
     "@type": "WebSite",
-    "@id": absoluteUrl("/#website"),
+    "@id": WEBSITE_ID,
     name: site.siteName,
     alternateName: site.shortName,
     url: absoluteUrl("/"),
     inLanguage: "en-GB",
-    publisher: { "@id": ORG_ID },
+    publisher: { "@id": PROJECT_ID },
   };
 }
 
@@ -60,10 +83,41 @@ export function personLd(name: string, role: string): JsonLd {
 export function breadcrumbLd(name: string, path: string): JsonLd {
   return {
     "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(path)}#breadcrumb`,
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
       { "@type": "ListItem", position: 2, name, item: absoluteUrl(path) },
     ],
+  };
+}
+
+function webPageLd({
+  type,
+  title,
+  description,
+  path,
+  hasBreadcrumb,
+}: {
+  type: PageType;
+  title: string;
+  description: string;
+  path: string;
+  hasBreadcrumb: boolean;
+}): JsonLd {
+  const url = absoluteUrl(path);
+  return {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PROJECT_ID },
+    publisher: { "@id": PROJECT_ID },
+    dateModified: site.lastUpdated,
+    primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(OG_IMAGE.path) },
+    ...(hasBreadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
   };
 }
 
@@ -72,6 +126,7 @@ export function pageHead({
   description,
   path,
   ogDescription,
+  pageType = "WebPage",
   jsonLd = [],
   noindex = false,
 }: {
@@ -81,6 +136,7 @@ export function pageHead({
   path: string;
   /** Social-card description, if it should differ from the meta description. */
   ogDescription?: string;
+  pageType?: PageType;
   jsonLd?: JsonLd[];
   noindex?: boolean;
 }) {
@@ -98,6 +154,7 @@ export function pageHead({
     { property: "og:description", content: social },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
+    { property: "og:image:type", content: "image/png" },
     { property: "og:image:width", content: String(OG_IMAGE.width) },
     { property: "og:image:height", content: String(OG_IMAGE.height) },
     { property: "og:image:alt", content: OG_IMAGE.alt },
@@ -107,29 +164,34 @@ export function pageHead({
     { name: "twitter:image", content: image },
     { name: "twitter:image:alt", content: OG_IMAGE.alt },
   ];
+  const hasBreadcrumb = jsonLd.some((node) => node["@type"] === "BreadcrumbList");
+  const graph = noindex
+    ? []
+    : [webPageLd({ type: pageType, title, description, path, hasBreadcrumb }), ...jsonLd];
   const scripts =
-    jsonLd.length > 0
+    graph.length > 0
       ? [
           {
             type: "application/ld+json",
-            children: JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }),
+            children: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
           },
         ]
       : [];
   return { meta, links: [{ rel: "canonical", href: url }], scripts };
 }
 
-/** Standard head for an inner page: title pattern, canonical and breadcrumb. */
+/** Standard head for an inner page: title pattern, canonical, WebPage and breadcrumb. */
 export function innerPageHead(
   page: string,
   description: string,
   path: string,
-  extra: JsonLd[] = [],
+  { extra = [], pageType = "WebPage" }: { extra?: JsonLd[]; pageType?: PageType } = {},
 ) {
   return pageHead({
     title: pageTitle(page),
     description,
     path,
+    pageType,
     jsonLd: [breadcrumbLd(page, path), ...extra],
   });
 }

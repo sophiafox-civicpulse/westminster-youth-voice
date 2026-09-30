@@ -1,0 +1,16 @@
+{
+  "name": "Westminster Civic Participation Index",
+  "short_name": "WCPI",
+  "description": "Independent research on how 16-18 year olds across Westminster's 18 wards engage with local democracy.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1B3A5C",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

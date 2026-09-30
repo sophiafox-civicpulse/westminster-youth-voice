@@ -9,10 +9,11 @@ export type SocialLinks = Partial<Record<"instagram" | "linkedin" | "x" | "tikto
 export const site = {
   siteName: "Westminster Civic Participation Index",
   shortName: "WCPI",
-  // The Lovable address for now. Switch to "https://westminster-cpi.org" once
-  // the domain is connected: canonical URLs, the sitemap links and social
-  // previews all follow this one value.
-  siteUrl: "https://westminster-youth-voice.lovable.app",
+  // The one public address of the site. Canonical URLs, social previews and
+  // structured data all follow this value, and www.westminster-cpi.org
+  // redirects here. If it ever changes, also update public/robots.txt,
+  // public/sitemap.xml, public/llms.txt and public/llms-full.txt.
+  siteUrl: "https://westminster-cpi.org",
   contactEmail: "info@westminster-cpi.org",
   // Paste the Google Form share link here when the survey is ready.
   surveyUrl: "",
@@ -20,7 +21,16 @@ export const site = {
   // referenced as "/wcpi-brief.pdf".
   briefUrl: "",
   socialLinks: {} as SocialLinks,
-  // ISO date of the last content update.
+  // Search engine ownership codes. Paste only the code (the part inside
+  // content="…"), not the whole tag. Leave empty if you verify by DNS instead.
+  verification: {
+    // Google Search Console → Add property → URL prefix → HTML tag.
+    google: "",
+    // Bing Webmaster Tools → Add site → HTML meta tag.
+    bing: "",
+  },
+  // ISO date of the last content update. Shown on /privacy and used as the
+  // "last modified" date in structured data.
   lastUpdated: "2026-09-30",
 } as const;
 

@@ -78,7 +78,7 @@ function PartnersPage() {
             {listed.map((p) => (
               <li
                 key={p.id}
-                className="flex flex-col gap-4 border-r border-b border-navy bg-white p-6"
+                className={`flex flex-col gap-4 border-r border-b border-navy bg-white p-6 ${p.website_url ? "card-accent" : ""}`}
               >
                 {p.logoUrl && (
                   <img

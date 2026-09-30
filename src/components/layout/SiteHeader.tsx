@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { buttons, navigation } from "@/content/shared";
 import { site } from "@/data/site";
@@ -40,7 +39,7 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 border-b border-navy bg-paper transition-transform duration-200 ease-out",
+          "sticky top-0 z-40 border-b border-navy bg-paper transition-transform duration-300 ease-[var(--ease-out-soft)]",
           hidden && !menuOpen && "-translate-y-full",
         )}
         // Keep the header reachable: a keyboard user tabbing into it brings it back.
@@ -68,8 +67,8 @@ export function SiteHeader() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="label inline-flex min-h-11 items-center border-b-2 border-transparent text-[0.75rem] text-navy no-underline transition-colors duration-150 hover:border-navy"
-                    activeProps={{ className: "!border-orange", "aria-current": "page" }}
+                    className="nav-link label inline-flex min-h-11 items-center text-[0.75rem] text-navy no-underline"
+                    activeProps={{ "aria-current": "page" }}
                   >
                     {item.label}
                   </Link>
@@ -91,7 +90,11 @@ export function SiteHeader() {
               onClick={() => setMenuOpen(true)}
             >
               <span>Menu</span>
-              <Menu aria-hidden="true" size={24} strokeWidth={1.5} />
+              <span className="hamburger" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>

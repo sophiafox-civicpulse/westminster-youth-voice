@@ -61,7 +61,7 @@ export function WardGrid({
             style={{ "--tile-index": index } as CSSProperties}
             tabIndex={hasData ? 0 : undefined}
             className={cn(
-              "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-shadow duration-150 md:min-h-[96px] md:p-3",
+              "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-[background-color,color,box-shadow] duration-300 ease-[var(--ease-out-soft)] md:min-h-[96px] md:p-3",
               "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
               hasData ? STEP_CLASSES[step] : "hatch text-navy",
             )}

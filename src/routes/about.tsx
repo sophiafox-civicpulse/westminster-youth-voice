@@ -12,9 +12,10 @@ import { Section, SectionIntro } from "@/components/Section";
 
 export const Route = createFileRoute("/about")({
   head: () =>
-    innerPageHead(seo.about.page, seo.about.description, "/about", [
-      personLd(about.team.name, about.team.role),
-    ]),
+    innerPageHead(seo.about.page, seo.about.description, "/about", {
+      pageType: "AboutPage",
+      extra: [personLd(about.team.name, about.team.role)],
+    }),
   component: AboutPage,
 });
 

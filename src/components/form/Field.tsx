@@ -51,7 +51,10 @@ export function Field({
 
 export function FieldError({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} className="flex items-start gap-2 text-sm font-semibold text-orange-deep">
+    <p
+      id={id}
+      className="flex items-start gap-2 text-sm font-semibold text-orange-deep animate-in fade-in slide-in-from-top-1 duration-200"
+    >
       <CircleAlert aria-hidden="true" className="mt-0.5 shrink-0" size={16} strokeWidth={1.5} />
       <span>{children}</span>
     </p>

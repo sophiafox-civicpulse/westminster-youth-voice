@@ -96,7 +96,7 @@ export function AdminApp() {
           Sign out
         </button>
       </div>
-      <div className="pt-10">
+      <div key={tab} className="pt-10 animate-in fade-in slide-in-from-bottom-1 duration-300">
         {tab === "inbox" && <Inbox />}
         {tab === "partners" && <PartnersEditor />}
         {tab === "update" && <LatestUpdateEditor />}

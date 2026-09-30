@@ -27,11 +27,16 @@ Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde 
 
 ## Pages
 
-- [Home](https://westminster-youth-voice.lovable.app/): What the index is, the five dimensions, and how schools, youth organisations and councillors can work with the project.
-- [About the project](https://westminster-youth-voice.lovable.app/about): The project's aims, its core question, the five dimensions, who is behind it, and its independence.
-- [Take the survey](https://westminster-youth-voice.lovable.app/survey): Who the anonymous survey is for (16-18 year olds living in Westminster), what it covers, and how answers are handled.
-- [Methodology](https://westminster-youth-voice.lovable.app/methodology): The four survey sections, ethics and safeguarding, and a plain statement of what the index measures and what it doesn't.
-- [Findings](https://westminster-youth-voice.lovable.app/findings): Where ward-level findings will be published. None have been published yet.
-- [Partners](https://westminster-youth-voice.lovable.app/partners): Who the project is looking to work with. No partners are listed yet.
-- [Contact](https://westminster-youth-voice.lovable.app/contact): The contact email and a contact form for adults and organisations.
-- [Privacy](https://westminster-youth-voice.lovable.app/privacy): How the website handles data.
+- [Home](https://westminster-cpi.org/): What the index is, the five dimensions, and how schools, youth organisations and councillors can work with the project.
+- [About the project](https://westminster-cpi.org/about): The project's aims, its core question, the five dimensions, who is behind it, and its independence.
+- [Take the survey](https://westminster-cpi.org/survey): Who the anonymous survey is for (16-18 year olds living in Westminster), what it covers, and how answers are handled.
+- [Methodology](https://westminster-cpi.org/methodology): The four survey sections, ethics and safeguarding, and a plain statement of what the index measures and what it doesn't.
+- [Findings](https://westminster-cpi.org/findings): Where ward-level findings will be published. None have been published yet.
+- [Partners](https://westminster-cpi.org/partners): Who the project is looking to work with. No partners are listed yet.
+- [Contact](https://westminster-cpi.org/contact): The contact email and a contact form for adults and organisations.
+- [Privacy](https://westminster-cpi.org/privacy): How the website handles data.
+
+## Optional
+
+- [Full text for AI assistants](https://westminster-cpi.org/llms-full.txt): The key facts from every page in one plain-text file.
+- [Sitemap](https://westminster-cpi.org/sitemap.xml): Every public page.
