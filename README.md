@@ -1,14 +1,56 @@
-# Welcome to your Lovable project
+# Westminster Youth Voice
+
+CONTEXT
+
+You are working in a clone of the GitHub repo behind a Lovable project:
+
+the Westminster Civic Participation Index (WCPI), an independent student
+
+research project on how 16-18 year olds across Westminster's 18 wards
+
+engage with local democracy. Lovable syncs from main. Live preview:
+
+[PASTE LOVABLE URL]. Planned domain: westminster-cpi.org.
+
+REPO RULES
+
+- Keep the existing stack (React, TypeScript, Vite, Tailwind, shadcn/ui,
+
+  React Router, Lovable Cloud). No new frameworks. Add a dependency only
+
+  if it is needed, and say why in your report.
+
+- Small, descriptive commits to main. Push when done. Never force-push or
+
+  rewrite history.
+
+- You cannot set Lovable Cloud secrets or run migrations against the live
+
+  database. Write SQL to supabase/migrations/ AND paste it in full in your
+
+  report so I can apply it in Lovable. Refer to secrets by name only.
+
+- Edge functions go in supabase/functions/<name>/.
+
+- Stay inside the files this prompt owns. If you must touch anything else,
+
+  say which file and why.
+
+- Never invent copy, figures, sources, partners, endorsements or dates.
+
+- Never delete or move a /google*.html verification file.
+
+- Build, type check and lint must pass before you push.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/543c3e4f-f21a-40b4-8ddc-468d0f13d782).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +62,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
