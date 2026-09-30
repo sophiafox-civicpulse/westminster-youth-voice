@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 307 307" role="img" aria-label="WCPI">
+  <circle cx="153.5" cy="153.5" r="150.5" fill="#E5F1FB" stroke="#195FA4" stroke-width="2.5"/>
+  <g fill="#E5F1FB" stroke="#195FA4" stroke-width="1.5">
+    <rect x="90.5" y="166" width="32.5" height="75" rx="4"/>
+    <rect x="137" y="128" width="32" height="113" rx="4"/>
+    <rect x="183" y="84" width="33" height="157" rx="4"/>
+  </g>
+  <circle cx="199.5" cy="59" r="12.5" fill="#FBECE6" stroke="#A14E33" stroke-width="1.5"/>
+</svg>
