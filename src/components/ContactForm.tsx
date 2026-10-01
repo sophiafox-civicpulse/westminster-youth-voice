@@ -42,6 +42,8 @@ type Status =
   | { kind: "success"; email: string }
   | { kind: "error"; message: string; focusBox: boolean };
 
+type TokenStatus = "loading" | "ready" | "error";
+
 function errorMessage(result: Exclude<ContactResult, { ok: true }>): string {
   switch (result.code) {
     case "invalid":
@@ -65,14 +67,24 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [token, setToken] = useState<string | null>(null);
+  const [tokenStatus, setTokenStatus] = useState<TokenStatus>("loading");
   const honeypot = useRef<HTMLInputElement>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const errorBox = useRef<HTMLDivElement>(null);
 
-  const loadToken = () =>
-    getContactFormToken()
-      .then((r) => setToken(r.token))
-      .catch(() => setToken(null));
+  const loadToken = () => {
+    setTokenStatus("loading");
+    setToken(null);
+    return getContactFormToken()
+      .then((r) => {
+        setToken(r.token);
+        setTokenStatus("ready");
+      })
+      .catch(() => {
+        setToken(null);
+        setTokenStatus("error");
+      });
+  };
 
   useEffect(() => {
     void loadToken();
@@ -183,6 +195,30 @@ export function ContactForm() {
             </a>
             .
           </p>
+        </div>
+      )}
+
+      {tokenStatus === "error" && status.kind !== "error" && (
+        <div
+          role="alert"
+          className="mb-8 max-w-[560px] border-2 border-orange-deep bg-white p-5 animate-in fade-in slide-in-from-bottom-2 duration-300"
+        >
+          <p className="font-semibold text-orange-deep">{copy.errorHeading}</p>
+          <p className="mt-1">{copy.errors.general}</p>
+          <p className="mt-2">
+            {copy.errors.emailFallback}{" "}
+            <a href={`mailto:${site.contactEmail}`} className="text-link">
+              {site.contactEmail}
+            </a>
+            .
+          </p>
+          <button
+            type="button"
+            className="text-link mt-3 min-h-11"
+            onClick={() => void loadToken()}
+          >
+            Try again
+          </button>
         </div>
       )}
 
@@ -326,7 +362,7 @@ export function ContactForm() {
         <div>
           <PillButton
             type="submit"
-            disabled={submitting || token === null}
+            disabled={submitting || tokenStatus !== "ready" || token === null}
             className="disabled:cursor-default disabled:bg-navy"
           >
             {submitting ? (

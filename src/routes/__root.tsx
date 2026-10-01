@@ -15,7 +15,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { useMotion } from "@/components/layout/Motion";
 import { PillLink } from "@/components/Pill";
 import { notFound } from "@/content/shared";
 import { hasValue, site } from "@/data/site";
@@ -134,7 +133,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useMotion();
   // Cross-fade only after the first client-side page change, so the server
   // paint never fades or blinks at hydration.
   const firstPath = useRef(pathname);

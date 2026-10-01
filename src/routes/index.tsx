@@ -2,14 +2,11 @@ import { pageHead, researchProjectLd, webSiteLd } from "@/lib/seo";
 import { seo } from "@/content/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, School, Users } from "lucide-react";
-import { useState } from "react";
 import { home } from "@/content/home";
 import { buttons } from "@/content/shared";
 import { isLineShown } from "@/content/types";
-import { cn } from "@/lib/utils";
 import { DimensionTiles } from "@/components/DimensionTiles";
 import { ICON_STROKE, LocationPin } from "@/components/icons";
-import { hasHydrated } from "@/components/layout/Motion";
 import { PillLink } from "@/components/Pill";
 import { Section, SectionIntro } from "@/components/Section";
 import { WardGrid, WardScaleLegend } from "@/components/WardGrid";
@@ -35,8 +32,6 @@ const audienceIcons = { schools: School, "youth-organisations": Users, councillo
 function HomePage() {
   // Sophia's headline, split at the colon: the label above, the display line below.
   const [label = "", headline = ""] = home.headline.split(": ");
-  // The intro only animates when Home is reached by client-side navigation.
-  const [introMotion] = useState(() => hasHydrated());
   const update = Route.useLoaderData();
   // When findings exist, the hero grid becomes the heatmap for the first
   // dimension with data. Nothing about the layout changes.
@@ -48,10 +43,7 @@ function HomePage() {
         <div className="grid lg:grid-cols-12">
           {/* Navy block: label, display headline, orange rule. */}
           <div className="hero-block hero-pad on-navy order-1 flex flex-col justify-center bg-navy py-12 text-paper md:py-16 lg:col-span-7 lg:py-20">
-            <h1
-              id="hero-title"
-              className={cn("hero-intro flex flex-col", !introMotion && "no-intro-motion")}
-            >
+            <h1 id="hero-title" className="hero-intro flex flex-col">
               <span className="label text-paper">
                 {label}
                 <span className="sr-only">:</span>

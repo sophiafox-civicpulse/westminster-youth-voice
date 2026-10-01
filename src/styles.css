@@ -639,43 +639,30 @@
 }
 
 /* ------------------------------------------------------------------------
- * Motion. Everything here is opt-in via html.motion-ready, which is added by
- * JavaScript after hydration and never under prefers-reduced-motion. With
- * JavaScript off, or before hydration, all content is fully visible.
+ * Motion. Page transitions are attached only after client-side navigation,
+ * so the server render and hydration pass always contain identical markup.
  * ---------------------------------------------------------------------- */
 
-.motion-ready [data-reveal]:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-.motion-ready [data-reveal] {
-  transition:
-    opacity 400ms var(--ease-out-soft),
-    transform 400ms var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.motion-ready .page-enter {
+.page-enter {
   animation: page-in 150ms ease-out both;
 }
 
 /* Client-side page changes: the header wedge sweeps in from the left, then
  * the title and subtitle rise. Never on the first, server-rendered paint. */
-.motion-ready .page-enter .wedge {
+.page-enter .wedge {
   animation: wedge-in 600ms var(--ease-out-soft) both;
 }
 
-.motion-ready .page-enter .page-header-inner > * {
+.page-enter .page-header-inner > * {
   animation: rise-in 450ms var(--ease-out-soft) both;
   animation-delay: 180ms;
 }
 
-.motion-ready .page-enter .page-header-inner > :nth-child(2) {
+.page-enter .page-header-inner > :nth-child(2) {
   animation-delay: 250ms;
 }
 
-.motion-ready .page-enter .grid-fragment {
+.page-enter .grid-fragment {
   animation: page-in 700ms var(--ease-out-soft) both;
 }
 
@@ -695,7 +682,7 @@
 }
 
 /* Hero: tiles fill in one by one. Names stay visible; only the fill animates. */
-.motion-ready .hero-cascade .ward-tile {
+.page-enter .hero-cascade .ward-tile {
   animation: tile-fill 240ms ease-out both;
   animation-delay: calc(var(--tile-index, 0) * 20ms + 200ms);
 }
@@ -707,15 +694,15 @@
   }
 }
 
-.motion-ready .hero-intro > * {
+.page-enter .hero-intro > * {
   animation: rise-in 450ms var(--ease-out-soft) both;
 }
 
-.motion-ready .hero-intro > :nth-child(2) {
+.page-enter .hero-intro > :nth-child(2) {
   animation-delay: 80ms;
 }
 
-.motion-ready .hero-intro > :nth-child(3) {
+.page-enter .hero-intro > :nth-child(3) {
   animation-delay: 160ms;
 }
 
@@ -724,12 +711,6 @@
     opacity: 0;
     transform: translateY(12px);
   }
-}
-
-/* The hero intro only animates on client-side navigation to Home. On first
- * load it is painted by the server and must not blink out at hydration. */
-.motion-ready .hero-intro.no-intro-motion > * {
-  animation: none;
 }
 
 /* ------------------------------------------------------------------------
