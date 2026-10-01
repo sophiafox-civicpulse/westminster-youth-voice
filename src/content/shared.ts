@@ -1,6 +1,17 @@
 // Copy used on more than one page. Edit it here and it changes everywhere.
 
+import { hasValue, site } from "@/data/site";
 import type { ConfirmableLine } from "./types";
+
+/**
+ * The project's current stage, in one sentence. It follows site.surveyUrl:
+ * data collection is only described as under way once the survey link is
+ * live. public/llms.txt and public/llms-full.txt are static files and must be
+ * updated by hand when the survey opens.
+ */
+export const dataCollectionStage = hasValue(site.surveyUrl)
+  ? "Data collection is under way."
+  : "Data collection begins when the survey opens.";
 
 /**
  * Mandatory. Appears in the footer, on /about and in the Home meta

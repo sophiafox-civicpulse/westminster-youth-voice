@@ -118,7 +118,8 @@ info@westminster-cpi.org.
 - **Methodology:** how the index works, the survey's four sections, ethics and
   safeguarding, and a plain summary of what it measures and doesn't.
 - **Findings:** where ward-by-ward results will appear. It says clearly that
-  data collection is under way.
+  data collection begins when the survey opens (it switches to "under way"
+  automatically once the survey link is added).
 - **Partners:** who you want to work with; published partners appear here.
 - **Contact:** your email address and a contact form for adults and
   organisations.

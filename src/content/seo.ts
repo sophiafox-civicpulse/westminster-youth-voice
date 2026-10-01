@@ -2,7 +2,7 @@
 // under 160 characters except Home's, which carries the full non-affiliation
 // statement (see docs/SEO.md).
 
-import { nonAffiliation } from "./shared";
+import { dataCollectionStage, nonAffiliation } from "./shared";
 
 export const seo = {
   home: {
@@ -28,8 +28,7 @@ export const seo = {
   },
   findings: {
     page: "Findings",
-    description:
-      "Ward-level findings for Westminster's 18 wards will be published here once enough survey responses have been collected. Data collection is under way.",
+    description: `Ward-level findings for Westminster's 18 wards will appear here once enough survey responses are in. ${dataCollectionStage}`,
   },
   partners: {
     page: "Partners",

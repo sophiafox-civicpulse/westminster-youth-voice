@@ -3,7 +3,7 @@
 // Sections marked `comingSoon` are decisions Sophia has to make. Do not write
 // them on her behalf.
 
-import { surveySections } from "./shared";
+import { dataCollectionStage, surveySections } from "./shared";
 
 export const methodology = {
   title: "Methodology",
@@ -48,7 +48,7 @@ export const methodology = {
       "The Westminster Civic Participation Index (WCPI) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
       "It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.",
       "The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.",
-      "Data collection is under way. No findings have been published yet.",
+      `${dataCollectionStage} No findings have been published yet.`,
       "The WCPI is not an official statistic. It is an independent research project and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
     ] as string[],
     comingSoon: "A plain summary of what the index covers is coming soon.",

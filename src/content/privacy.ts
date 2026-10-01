@@ -18,7 +18,7 @@ export const privacy = {
       paragraphs: [
         "The contact form is for adults and organisations. It collects your name, your email address, the type of organisation you're getting in touch from, your message and, if you choose to give them, your organisation and role.",
         "We use these details only to read and reply to your message.",
-        "Messages are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. Only the project lead can read them, through a passkey-protected page.",
+        "Messages are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. They can be read through a passkey-protected admin page used by the project lead, and by anyone with access to the project's Lovable account.",
         "Messages are deleted automatically 12 months after they are sent.",
         "To help block spam, the server briefly keeps a scrambled (hashed) form of your IP address to limit how many messages can be sent in an hour. It is deleted within two days and is not linked to your message.",
         "To ask for your message to be deleted sooner, email info@westminster-cpi.org.",

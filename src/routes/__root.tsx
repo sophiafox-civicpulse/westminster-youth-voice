@@ -78,7 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: site.siteName },
+      // Fallback for pages without their own title, such as the 404.
+      { title: `${site.siteName} — independent youth research` },
       { name: "theme-color", content: "#1B3A5C" },
       // Let search engines show full snippets and large image previews. Pages
       // that must stay out of search (/admin) override this with noindex.

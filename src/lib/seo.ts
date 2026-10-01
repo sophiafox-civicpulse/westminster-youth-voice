@@ -22,9 +22,13 @@ export function absoluteUrl(path: string): string {
   return `${site.siteUrl.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** "[Page] — Westminster Civic Participation Index" */
+/**
+ * "[Page] — WCPI, independent youth research in Westminster". Every title
+ * says "independent"; the full name is carried by og:site_name and the
+ * structured data.
+ */
 export function pageTitle(page: string): string {
-  return `${page} — ${site.siteName}`;
+  return `${page} — ${site.shortName}, independent youth research in Westminster`;
 }
 
 type JsonLd = Record<string, unknown>;

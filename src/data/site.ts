@@ -15,7 +15,9 @@ export const site = {
   // public/sitemap.xml, public/llms.txt and public/llms-full.txt.
   siteUrl: "https://westminster-cpi.org",
   contactEmail: "info@westminster-cpi.org",
-  // Paste the Google Form share link here when the survey is ready.
+  // Paste the Google Form share link here when the survey is ready. Pages then
+  // say "Data collection is under way"; also update the "Current stage" lines
+  // in public/llms.txt and public/llms-full.txt to match.
   surveyUrl: "",
   // Link to the one-page project brief (PDF). A file placed in public/ can be
   // referenced as "/wcpi-brief.pdf".
@@ -31,7 +33,7 @@ export const site = {
   },
   // ISO date of the last content update. Shown on /privacy and used as the
   // "last modified" date in structured data.
-  lastUpdated: "2026-09-30",
+  lastUpdated: "2026-10-01",
 } as const;
 
 export function hasValue(value: string | undefined | null): value is string {

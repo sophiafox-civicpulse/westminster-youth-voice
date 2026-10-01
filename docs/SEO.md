@@ -9,8 +9,8 @@ of this file).
 
 **Every page has:**
 
-- its own title, in the pattern "Page — Westminster Civic Participation
-  Index". Home's title is "Westminster Civic Participation Index —
+- its own title, in the pattern "Page — WCPI, independent youth research in
+  Westminster", so every title says the project is independent. Home's title is "Westminster Civic Participation Index —
   independent youth research";
 - a short description of the page. Titles and descriptions are in
   `src/content/seo.ts`;
@@ -53,7 +53,7 @@ of this file).
 
 - `/methodology` has a plain section, "What this index measures, and what it
   doesn't". It covers what WCPI measures, who, where, how, the current stage
-  (data collection under way, no findings yet) and what it is not. It's
+  (no findings yet; data collection begins when the survey opens) and what it is not. It's
   written so an assistant can quote it directly.
 - `llms.txt` is a short summary for AI tools, following the llmstxt.org
   format.

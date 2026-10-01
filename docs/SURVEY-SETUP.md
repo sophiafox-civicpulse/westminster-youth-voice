@@ -92,6 +92,10 @@ In the form, open **Settings** (the gear or "Settings" tab):
 3. Save and publish. Every "Take the survey" button on the site now opens the
    form in a new tab. While `surveyUrl` is empty, the buttons show "Survey
    opening soon" and can't be clicked.
+4. The Findings and Methodology pages now say "Data collection is under way"
+   automatically. Ask Lovable to make the same change to the "Current stage"
+   lines in `public/llms.txt` and `public/llms-full.txt`, which don't update
+   on their own.
 
 ## Before you share it
 

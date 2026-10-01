@@ -3,11 +3,12 @@
 // No data exists yet. Do not add sample numbers, example charts or an
 // illustrative heatmap.
 
+import { dataCollectionStage } from "./shared";
+
 export const findings = {
   title: "Findings",
-  subtitle: "Data collection is under way.",
-  status:
-    "Data collection is under way. Ward-level findings will be published here once enough responses have been collected.",
+  subtitle: dataCollectionStage,
+  status: `${dataCollectionStage} Ward-level findings will be published here once enough responses have been collected.`,
   wards: {
     label: "The 18 wards",
     heading: "Ward by ward",
