@@ -22,6 +22,9 @@ Never send the `/admin` address and the passkey in the same message.
 Until all three are done, the contact form shows an error with the email
 address, and /admin won't sign in.
 
+The complete production acceptance, monitoring and backup checklist is in
+`docs/OPERATIONS.md`.
+
 ## Changing the passkey
 
 In Lovable → Cloud → Secrets, edit `ADMIN_PASSKEY` and save a new value. The

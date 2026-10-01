@@ -62,3 +62,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+Useful production checks:
+
+```sh
+npm run preview       # builds and runs the production Node preview
+npm run test:smoke    # checks routes, headers, crawl files and redirects
+npm run check:env     # validates required environment variable names
+```
+
+See `docs/OPERATIONS.md` for the launch, live-backend, monitoring and backup checklist.

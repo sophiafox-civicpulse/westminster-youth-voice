@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* The generated shadcn catalogue is not imported by this site. Excluding it
+ * prevents thousands of unused utility candidates entering the critical CSS. */
+@source not "../src/components/ui";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

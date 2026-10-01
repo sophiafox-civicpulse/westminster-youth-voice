@@ -1,0 +1,44 @@
+name: Production uptime and Lighthouse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    if: ${{ vars.PRODUCTION_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Route and header checks
+        env:
+          SMOKE_BASE_URL: ${{ vars.PRODUCTION_URL }}
+        run: bun run test:smoke
+      - name: Lighthouse audit
+        run: >-
+          npx --yes lighthouse@13.5.0 "${{ vars.PRODUCTION_URL }}"
+          --chrome-flags="--headless --no-sandbox"
+          --output=json
+          --output-path=lighthouse-report.json
+          --quiet
+      - name: Enforce Lighthouse budget
+        run: bun run check:lighthouse lighthouse-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-report
+          path: lighthouse-report.json
+          if-no-files-found: ignore
+          retention-days: 30

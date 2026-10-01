@@ -216,6 +216,11 @@ function toPartner(row: Omit<Partner, "logoUrl">): Partner {
   return { ...row, logoUrl: logoUrl(row.logo_path) };
 }
 
+async function removeLogo(db: SupabaseClient, path: string, context: string): Promise<void> {
+  const { error } = await db.storage.from(LOGO_BUCKET).remove([path]);
+  if (error) console.error(`[wcpi] ${context}:`, error.message);
+}
+
 export const adminListPartners = createServerFn({ method: "POST" })
   .validator(asObject)
   .handler(async ({ data }) =>
@@ -288,7 +293,7 @@ export const adminDeletePartner = createServerFn({ method: "POST" })
         .maybeSingle();
       const { error } = await db.from("partners").delete().eq("id", id.data);
       if (!error && existing?.logo_path) {
-        await db.storage.from(LOGO_BUCKET).remove([existing.logo_path]);
+        await removeLogo(db, existing.logo_path, "deleted partner logo cleanup failed");
       }
       return dbError<true>(error) ?? { ok: true, data: true };
     }),
@@ -346,8 +351,13 @@ export const adminUploadLogo = createServerFn({ method: "POST" })
         .eq("id", id.data)
         .select("id, name, logo_path, website_url, description, published, sort_order")
         .single();
-      if (!error && existing.logo_path)
-        await db.storage.from(LOGO_BUCKET).remove([existing.logo_path]);
+      if (error) {
+        // The upload completed but the database did not. Remove the new file
+        // immediately so a transient query failure cannot leave it orphaned.
+        await removeLogo(db, path, "failed upload rollback cleanup failed");
+      } else if (existing.logo_path) {
+        await removeLogo(db, existing.logo_path, "replaced partner logo cleanup failed");
+      }
       return (
         dbError<Partner>(error) ?? { ok: true, data: toPartner(saved as Omit<Partner, "logoUrl">) }
       );

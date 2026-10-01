@@ -49,6 +49,63 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // www. variant of siteUrl) permanently redirects to the bare domain.
 const canonicalHost = new URL(site.siteUrl).host;
 
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "connect-src 'self'",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "img-src 'self' data: https:",
+  "object-src 'none'",
+  // TanStack Start currently emits a small inline hydration script. Keep this
+  // narrowly scoped exception until the framework exposes a response nonce.
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "upgrade-insecure-requests",
+].join("; ");
+
+function withResponseHeaders(
+  response: Response,
+  request: Request,
+  requestId: string,
+  durationMs: number,
+): Response {
+  const headers = new Headers(response.headers);
+  headers.set("content-security-policy", contentSecurityPolicy);
+  headers.set("cross-origin-opener-policy", "same-origin");
+  headers.set("permissions-policy", "camera=(), geolocation=(), microphone=(), payment=(), usb=()");
+  headers.set("referrer-policy", "strict-origin-when-cross-origin");
+  headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
+  headers.set("x-content-type-options", "nosniff");
+  headers.set("x-frame-options", "DENY");
+  headers.set("x-request-id", requestId);
+  headers.set("server-timing", `app;dur=${durationMs}`);
+
+  const pathname = new URL(request.url).pathname;
+  if (pathname === "/healthz" || pathname.startsWith("/admin")) {
+    headers.set("cache-control", "no-store");
+    headers.set("x-robots-tag", "noindex, nofollow, noarchive");
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+function healthResponse(): Response {
+  return Response.json(
+    {
+      status: "ok",
+      service: "wcpi-web",
+      checkedAt: new Date().toISOString(),
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
+}
+
 function wwwRedirect(request: Request): Response | null {
   const url = new URL(request.url);
   if (url.host !== `www.${canonicalHost}`) return null;
@@ -59,18 +116,32 @@ function wwwRedirect(request: Request): Response | null {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const startedAt = Date.now();
+    const requestId = request.headers.get("cf-ray") ?? crypto.randomUUID();
+    const finish = (response: Response) =>
+      withResponseHeaders(response, request, requestId, Date.now() - startedAt);
+
+    const url = new URL(request.url);
     const redirect = wwwRedirect(request);
-    if (redirect) return redirect;
+    if (redirect) return finish(redirect);
+    if (url.pathname === "/healthz") return finish(healthResponse());
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return finish(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
-      console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      console.error(
+        "[wcpi] request failed",
+        JSON.stringify({ requestId, method: request.method, pathname: url.pathname }),
+        error,
+      );
+      return finish(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };
