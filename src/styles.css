@@ -815,9 +815,4 @@
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }

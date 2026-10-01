@@ -33,9 +33,7 @@ function FindingsPage() {
       <PageHeader title={findings.title} subtitle={findings.subtitle} />
 
       <Section labelledBy="wards-title">
-        <p className="mb-12 max-w-[60ch] text-lg leading-relaxed md:text-xl" data-reveal>
-          {findings.status}
-        </p>
+        <p className="mb-12 max-w-[60ch] text-lg leading-relaxed md:text-xl">{findings.status}</p>
         <SectionIntro
           label={findings.wards.label}
           heading={findings.wards.heading}

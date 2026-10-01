@@ -21,10 +21,7 @@ export function SiteFooter() {
     <footer>
       {/* Band 1: navy — get in touch */}
       <div className="on-navy bg-navy text-paper">
-        <div
-          className="container-site flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between lg:py-20"
-          data-reveal
-        >
+        <div className="container-site flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between lg:py-20">
           <div>
             <h2 className="label text-paper">{footer.contactLabel}</h2>
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -50,10 +47,7 @@ export function SiteFooter() {
 
       {/* Band 2: orange — work with us */}
       <div className="on-orange bg-orange text-ink">
-        <div
-          className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between lg:py-20"
-          data-reveal
-        >
+        <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
           <div className="max-w-[60ch]">
             <h2 className="display text-[2.5rem] text-ink md:text-[3rem]">
               {footer.workWithUsLabel}

@@ -32,7 +32,7 @@ function MethodologyPage() {
       <Section labelledBy="ethics-title">
         <SectionIntro label={m.ethics.label} headingId="ethics-title" />
         <div className="grid gap-12 lg:grid-cols-2">
-          <ul role="list" className="flex flex-col gap-3" data-reveal>
+          <ul role="list" className="flex flex-col gap-3">
             {m.ethics.stated.map((s) => (
               <li key={s} className="flex items-start gap-3 text-lg">
                 <Check
@@ -47,11 +47,9 @@ function MethodologyPage() {
           </ul>
           <div className="flex flex-col gap-8">
             {m.ethics.pending.map((p) => (
-              <div key={p.label} data-reveal>
+              <div key={p.label}>
                 <h3 className="font-sans text-lg font-semibold text-navy">{p.label}</h3>
-                <ComingSoon className="mt-3" reveal={false}>
-                  {p.comingSoon}
-                </ComingSoon>
+                <ComingSoon className="mt-3">{p.comingSoon}</ComingSoon>
               </div>
             ))}
           </div>

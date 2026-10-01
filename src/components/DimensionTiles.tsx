@@ -35,8 +35,6 @@ export function DimensionTiles({
           return (
             <li
               key={d.id}
-              data-reveal
-              style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
               className={cn(
                 "group relative flex flex-col gap-4 border-r border-b border-navy bg-white p-6 transition-colors duration-150",
                 i < 2 ? "md:col-span-3" : "md:col-span-2",

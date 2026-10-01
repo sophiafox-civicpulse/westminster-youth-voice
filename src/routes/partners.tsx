@@ -30,6 +30,7 @@ function PartnersPage() {
           heading={partners.lookingFor.heading}
           headingId="looking-title"
         />
+        <p className="measure mb-8 text-lg">{partners.lookingFor.intro}</p>
         <ul
           role="list"
           className="grid border-t border-l border-navy sm:grid-cols-2 lg:grid-cols-4"
@@ -37,8 +38,6 @@ function PartnersPage() {
           {partners.lookingFor.groups.map((g, i) => (
             <li
               key={g}
-              data-reveal
-              style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
               className="flex min-h-[140px] flex-col justify-between gap-6 border-r border-b border-navy bg-white p-6"
             >
               <span className="display tabular text-4xl text-navy" aria-hidden="true">

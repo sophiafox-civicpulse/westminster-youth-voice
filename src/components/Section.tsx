@@ -64,7 +64,7 @@ export function SectionIntro({
   // Uppercase runs stay under about six words; longer headings go sentence case.
   const long = text.split(/\s+/).length > 6;
   return (
-    <div className={cn("mb-8 lg:mb-12", className)} data-reveal>
+    <div className={cn("mb-8 lg:mb-12", className)}>
       {heading && <p className={cn("label mb-3", labelColour)}>{label}</p>}
       <span className={cn("section-rule", tone === "orange" && "bg-ink")} aria-hidden="true" />
       <Heading

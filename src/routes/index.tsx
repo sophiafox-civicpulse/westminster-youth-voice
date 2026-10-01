@@ -91,10 +91,8 @@ function HomePage() {
           {/* Subheading and actions, full width on paper. */}
           <div className="order-2 bg-paper lg:order-3 lg:col-span-12 lg:border-t lg:border-navy">
             <div className="container-site py-10 md:py-14">
-              <p className="max-w-[60ch] text-lg leading-relaxed md:text-xl" data-reveal>
-                {home.subheading}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal>
+              <p className="max-w-[60ch] text-lg leading-relaxed md:text-xl">{home.subheading}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <PillLink to={home.actions.primary.to}>{home.actions.primary.label}</PillLink>
                 <Link
                   to={home.actions.secondary.to}
@@ -150,7 +148,6 @@ function HomePage() {
         <h2
           id="question-title"
           className="display-sentence mt-6 max-w-[20ch] text-[2.5rem] text-ink md:text-[3rem] lg:text-[3.5rem]"
-          data-reveal
         >
           {home.question.text}
         </h2>
@@ -168,8 +165,6 @@ function HomePage() {
             return (
               <li
                 key={a.id}
-                data-reveal
-                style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
                 className="card-accent flex flex-col gap-4 border border-navy bg-white p-6 lg:p-8"
               >
                 <Icon

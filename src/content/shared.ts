@@ -68,7 +68,7 @@ export const footer = {
   contactLabel: "Get in touch",
   workWithUsLabel: "Work with us",
   workWithUsLine:
-    "WCPI is looking for schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
+    "WCPI would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
   workWithUsAction: "Partner with us",
   privacyLink: "Privacy",
   followLabel: "Follow",

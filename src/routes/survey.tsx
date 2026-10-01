@@ -35,10 +35,8 @@ function SurveyPage() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
-          <p className="text-lg leading-relaxed md:text-xl lg:col-span-7" data-reveal>
-            {survey.intro}
-          </p>
-          <div className="lg:col-span-4 lg:col-start-9" data-reveal>
+          <p className="text-lg leading-relaxed md:text-xl lg:col-span-7">{survey.intro}</p>
+          <div className="lg:col-span-4 lg:col-start-9">
             <SurveyAction />
           </div>
         </div>
@@ -57,13 +55,11 @@ function SurveyPage() {
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <SectionIntro label={survey.whoFor.label} headingId="who-title" />
-            <p className="text-lg" data-reveal>
-              {survey.whoFor.text}
-            </p>
+            <p className="text-lg">{survey.whoFor.text}</p>
           </div>
           <div>
             <SectionIntro label={survey.answers.label} headingId="answers-title" />
-            <ul role="list" className="flex flex-col gap-3" data-reveal>
+            <ul role="list" className="flex flex-col gap-3">
               {survey.answers.points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-lg">
                   <Check

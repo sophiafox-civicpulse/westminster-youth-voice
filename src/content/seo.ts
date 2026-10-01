@@ -33,7 +33,7 @@ export const seo = {
   partners: {
     page: "Partners",
     description:
-      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council can work with the index.",
+      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council could work with the index.",
   },
   contact: {
     page: "Contact",

@@ -28,7 +28,7 @@ function PrivacyPage() {
         </p>
         <div className="mt-10 flex max-w-[68ch] flex-col gap-12">
           {[survey, contactForm, cookies, providers].map((s) => (
-            <section key={s.heading} data-reveal>
+            <section key={s.heading}>
               <h2 className="display text-[2rem] md:text-[2.5rem]">{s.heading}</h2>
               <div className="mt-4 flex flex-col gap-4">
                 {s.paragraphs.map((p) => (
@@ -37,7 +37,7 @@ function PrivacyPage() {
               </div>
             </section>
           ))}
-          <section data-reveal>
+          <section>
             <h2 className="display text-[2rem] md:text-[2.5rem]">{contact.heading}</h2>
             <p className="mt-4">
               {contact.paragraphs[0]}{" "}

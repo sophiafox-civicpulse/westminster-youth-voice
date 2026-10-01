@@ -25,7 +25,7 @@ function AboutPage() {
       <PageHeader title={about.title} subtitle={about.subtitle} />
 
       <Section>
-        <p className="max-w-[64ch] text-lg leading-relaxed md:text-xl" data-reveal>
+        <p className="max-w-[64ch] text-lg leading-relaxed md:text-xl">
           {aboutIntro().map((part, i) => (
             <span key={i}>
               {part.text}
@@ -57,7 +57,6 @@ function AboutPage() {
         <h2
           id="question-title"
           className="display-sentence mt-6 max-w-[20ch] text-[2.25rem] text-paper md:text-[3rem]"
-          data-reveal
         >
           {about.question.text}
         </h2>
@@ -99,7 +98,7 @@ function AboutPage() {
 
       <Section labelledBy="independence-title">
         <SectionIntro label={about.independence.label} headingId="independence-title" />
-        <p className="max-w-[64ch] border-l-4 border-navy pl-6 text-lg leading-relaxed" data-reveal>
+        <p className="max-w-[64ch] border-l-4 border-navy pl-6 text-lg leading-relaxed">
           {about.independence.text}
         </p>
       </Section>
