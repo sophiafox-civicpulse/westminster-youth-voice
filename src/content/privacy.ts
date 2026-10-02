@@ -21,7 +21,7 @@ export const privacy = {
         "Messages are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. They can be read through a passkey-protected admin page used by the project lead, and by anyone with access to the project's Lovable account.",
         "Messages are deleted automatically 12 months after they are sent.",
         "To help block spam, the server briefly keeps a scrambled (hashed) form of your IP address to limit how many messages can be sent in an hour. It is deleted within two days and is not linked to your message.",
-        "To ask for your message to be deleted sooner, email info@westminster-cpi.org.",
+        "To ask for your message to be deleted sooner, email contact@civicpulse.org.uk.",
       ],
     },
     cookies: {

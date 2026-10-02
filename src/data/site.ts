@@ -14,7 +14,7 @@ export const site = {
   // redirects here. If it ever changes, also update public/robots.txt,
   // public/sitemap.xml, public/llms.txt and public/llms-full.txt.
   siteUrl: "https://westminster-cpi.org",
-  contactEmail: "info@westminster-cpi.org",
+  contactEmail: "contact@civicpulse.org.uk",
   // Paste the Google Form share link here when the survey is ready. Pages then
   // say "Data collection is under way"; also update the "Current stage" lines
   // in public/llms.txt and public/llms-full.txt to match.

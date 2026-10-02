@@ -102,7 +102,7 @@ marked "Coming soon" on /methodology, and only you can answer them:
   email collection off; "limit to one response" off.
 
 A named contact already exists: you (as project lead) and
-info@westminster-cpi.org.
+contact@civicpulse.org.uk.
 
 ---
 
