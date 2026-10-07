@@ -39,38 +39,45 @@ function HomePage() {
 
   return (
     <main id="main" tabIndex={-1}>
-      <section aria-labelledby="hero-title" className="border-b border-navy">
-        <div className="grid lg:grid-cols-12">
+      <section
+        aria-labelledby="hero-title"
+        className="hero-fit border-b border-navy lg:flex lg:flex-col"
+      >
+        <div className="grid lg:flex-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto]">
           {/* Navy block: label, display headline, orange rule. */}
-          <div className="hero-block hero-pad on-navy order-1 flex flex-col justify-center bg-navy py-12 text-paper md:py-16 lg:col-span-7 lg:py-20">
+          <div className="hero-block hero-pad on-navy order-1 flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-6 lg:pt-6 lg:pb-10">
             <h1 id="hero-title" className="hero-intro flex flex-col">
               <span className="label text-paper">
                 {label}
                 <span className="sr-only">:</span>
               </span>
               <span className="display hero-headline mt-6 text-paper">{headline}</span>
-              <span className="mt-8 block h-[6px] w-20 bg-orange" aria-hidden="true" />
+              <span className="mt-8 block h-[6px] w-20 bg-orange lg:mt-6" aria-hidden="true" />
             </h1>
           </div>
 
           {/* The 18 wards, not yet measured. When scores arrive, these tiles fill. */}
-          <div className="hero-pad-right order-3 bg-paper py-10 lg:order-2 lg:col-span-5 lg:py-12">
-            <div className="grid grid-cols-3 border-t border-l border-navy" aria-hidden="true">
-              <div className="flex min-h-[84px] items-center justify-center border-r border-b border-navy text-navy md:min-h-[96px]">
+          <div className="hero-pad-right order-3 bg-paper py-10 lg:order-2 lg:col-span-6 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:py-6">
+            {/* Mobile only: from 768px the pin sits in the grid's last row. */}
+            <div
+              className="grid grid-cols-3 border-t border-l border-navy md:hidden"
+              aria-hidden="true"
+            >
+              <div className="flex min-h-[84px] items-center justify-center border-r border-b border-navy text-navy">
                 <LocationPin />
               </div>
               <div className="col-span-2 border-r border-b border-navy" />
             </div>
             <WardGrid
               wards={findingsData.wards}
-              columns="three"
+              columns="four"
               cascade
               label={
                 heroDimension
                   ? `Westminster's 18 wards: ${heroDimension.name}`
                   : "Westminster's 18 wards"
               }
-              className="border-t-0"
+              className="hero-wards border-t-0 md:border-t"
               {...(heroDimension
                 ? {
                     states: tileStates(findingsData, heroDimension.id),
@@ -90,9 +97,11 @@ function HomePage() {
 
           {/* Subheading and actions, full width on paper. */}
           <div className="order-2 bg-paper lg:order-3 lg:col-span-12 lg:border-t lg:border-navy">
-            <div className="container-site py-10 md:py-14">
-              <p className="max-w-[60ch] text-lg leading-relaxed md:text-xl">{home.subheading}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="container-site py-10 md:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-6">
+              <p className="max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl lg:max-w-[68ch] lg:text-base">
+                {home.subheading}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-0 lg:shrink-0">
                 <PillLink to={home.actions.primary.to}>{home.actions.primary.label}</PillLink>
                 <Link
                   to={home.actions.secondary.to}

@@ -304,12 +304,14 @@
   }
 
   @media (min-width: 1280px) {
+    /* cqw is the hero's width without the scrollbar, so these edges line up
+       exactly with .container-site (the header logo and button). */
     .hero-pad {
-      padding-left: max(48px, calc((100vw - 1280px) / 2 + 48px));
+      padding-left: max(48px, calc((100cqw - 1280px) / 2 + 48px));
     }
 
     .hero-pad-right {
-      padding-right: max(48px, calc((100vw - 1280px) / 2 + 48px));
+      padding-right: max(48px, calc((100cqw - 1280px) / 2 + 48px));
     }
   }
 
@@ -320,6 +322,53 @@
 
   .hero-headline {
     font-size: clamp(2.75rem, 13.5cqi, 7.5rem);
+  }
+
+  /*
+   * From 1024px the navy block is half the width, so cqi would shrink the
+   * headline. Size it as if the block were still 7/12 wide (58.333vw minus
+   * the .hero-pad padding), which keeps the original headline size.
+   */
+  @media (min-width: 1024px) {
+    .hero-headline {
+      font-size: clamp(2.75rem, min(calc((58.333vw - 80px) * 0.135), 12svh), 6rem);
+    }
+  }
+
+  /* Capped at 6rem (any larger breaks onto a fifth line) and at 12svh, so a
+     short laptop window still fits the whole hero. */
+  @media (min-width: 1280px) {
+    .hero-headline {
+      font-size: clamp(
+        2.75rem,
+        min(calc((58.333vw - max(48px, 50vw - 592px) - 48px) * 0.135), 12svh),
+        6rem
+      );
+    }
+  }
+
+  /*
+   * From 1024px the hero fills the first screen under the sticky header
+   * (68px + 1px border); on a screen too short for its content it grows
+   * instead of overflowing. The ward tiles share the height that is left,
+   * up to 128px a row.
+   */
+  .hero-fit {
+    container-type: inline-size;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-fit {
+      height: calc(100svh - 69px);
+      min-height: min-content;
+    }
+
+    .hero-wards {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 640px;
+      grid-auto-rows: 1fr;
+    }
   }
 
   /* "No data" hatch: 45° navy lines at low strength over navy-tint. */
@@ -371,9 +420,12 @@
     }
   }
 
+  /* The wedge is 55% of the page here, so 100cqw / 0.55 is the page width
+     without the scrollbar (100vw includes it): the title lines up exactly
+     with .container-site. */
   @media (min-width: 1280px) {
     .page-header-inner {
-      padding-left: max(48px, calc((100vw - 1280px) / 2 + 48px));
+      padding-left: max(48px, calc((100cqw / 0.55 - 1280px) / 2 + 48px));
     }
   }
 
@@ -814,5 +866,15 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Unlayered so it beats the tiles' utilities: hero rows share the height,
+   and tighter padding lets them shrink on short screens. */
+@media (min-width: 1024px) {
+  .hero-wards > li {
+    min-height: 0;
+    padding: 8px 10px;
+    gap: 4px;
   }
 }

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Ward } from "@/data/wards";
+import { LocationPin } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { SCORE_MAX, scoreStep, type WardTileState } from "@/lib/scale";
 
@@ -32,8 +33,12 @@ export function WardGrid({
   /** Name of the selected dimension, used in screen-reader text. */
   dimensionName?: string;
   states?: Readonly<Record<string, WardTileState | undefined>>;
-  /** "responsive": 3 columns on mobile, 6 from 768px. "three": always 3. */
-  columns?: "responsive" | "three";
+  /**
+   * "responsive": 3 columns on mobile, 6 from 768px. "three": always 3.
+   * "four": 3 on mobile, 4 from 768px; the two spare cells in the last row
+   * become the location pin and a blank.
+   */
+  columns?: "responsive" | "three" | "four";
   /** Fill the tiles in one by one (hero only). */
   cascade?: boolean;
   className?: string;
@@ -47,6 +52,7 @@ export function WardGrid({
       className={cn(
         "grid grid-cols-3 border-t border-l border-navy",
         columns === "responsive" && "md:grid-cols-6",
+        columns === "four" && "md:grid-cols-4",
         cascade && "hero-cascade",
         className,
       )}
@@ -91,6 +97,18 @@ export function WardGrid({
           </li>
         );
       })}
+      {columns === "four" && (
+        <>
+          <li
+            aria-hidden="true"
+            className="relative hidden min-h-[96px] border-r border-b border-navy text-navy md:block"
+          >
+            {/* Positioned so the pin never sets the row height; it shrinks with short rows. */}
+            <LocationPin className="absolute inset-0 m-auto size-[min(64px,70%)]" />
+          </li>
+          <li aria-hidden="true" className="hidden border-r border-b border-navy md:block" />
+        </>
+      )}
     </ul>
   );
 }
