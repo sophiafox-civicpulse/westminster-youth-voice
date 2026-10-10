@@ -18,6 +18,11 @@ const senderValues = SENDER_TYPES.map((s) => s.value) as [SenderType, ...SenderT
 export const MESSAGE_MIN = 20;
 export const MESSAGE_MAX = 2000;
 
+/** Characters as people (and Postgres char_length) count them. */
+export function characterCount(text: string): number {
+  return Array.from(text).length;
+}
+
 const optionalText = (max: number, label: string) =>
   z
     .string()
@@ -45,8 +50,13 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(MESSAGE_MIN, `Please write at least ${MESSAGE_MIN} characters.`)
-    .max(MESSAGE_MAX, `Please keep your message under ${MESSAGE_MAX} characters.`),
+    .max(MESSAGE_MAX, `Please keep your message under ${MESSAGE_MAX} characters.`)
+    // Counted in characters, as the database counts them: an emoji is one
+    // character here but two in .length.
+    .refine(
+      (v) => characterCount(v) >= MESSAGE_MIN,
+      `Please write at least ${MESSAGE_MIN} characters.`,
+    ),
 });
 
 export type ContactInput = z.input<typeof contactSchema>;

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contact } from "@/content/contact";
 import { site } from "@/data/site";
 import {
+  characterCount,
   contactSchema,
   fieldErrors,
   MESSAGE_MAX,
@@ -339,7 +340,7 @@ export function ContactForm() {
                 invalid={invalid}
               />
               <p className="tabular text-right text-sm text-navy" aria-hidden="true">
-                {values.message.trim().length} / {MESSAGE_MAX}
+                {characterCount(values.message.trim())} / {MESSAGE_MAX}
               </p>
             </>
           )}

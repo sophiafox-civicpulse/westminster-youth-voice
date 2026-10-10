@@ -45,7 +45,7 @@ function HomePage() {
       >
         <div className="grid lg:flex-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto]">
           {/* Navy block: label, display headline, orange rule. */}
-          <div className="hero-block hero-pad on-navy order-1 flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-6 lg:pt-6 lg:pb-10">
+          <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-6 lg:row-start-1 lg:pt-6 lg:pb-10">
             <h1 id="hero-title" className="hero-intro flex flex-col">
               <span className="label text-paper">
                 {label}
@@ -56,8 +56,34 @@ function HomePage() {
             </h1>
           </div>
 
+          {/* Subheading and actions. They come before the wards in the page so
+              keyboard and screen-reader order matches phones, where they show
+              first; from 1024px the grid places them full width below. */}
+          <div className="bg-paper lg:col-span-12 lg:row-start-2 lg:border-t lg:border-navy">
+            <div className="container-site py-10 md:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-6">
+              <p className="max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl lg:max-w-[68ch] lg:text-base">
+                {home.subheading}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-0 lg:shrink-0">
+                <PillLink to={home.actions.primary.to}>{home.actions.primary.label}</PillLink>
+                <Link
+                  to={home.actions.secondary.to}
+                  className="text-link inline-flex min-h-11 items-center gap-2"
+                >
+                  {home.actions.secondary.label}
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={18}
+                    strokeWidth={1.5}
+                    className="link-arrow"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+
           {/* The 18 wards, not yet measured. When scores arrive, these tiles fill. */}
-          <div className="hero-pad-right order-3 bg-paper py-10 lg:order-2 lg:col-span-6 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:py-6">
+          <div className="hero-pad-right bg-paper py-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:py-6">
             {/* Mobile only: from 768px the pin sits in the grid's last row. */}
             <div
               className="grid grid-cols-3 border-t border-l border-navy md:hidden"
@@ -72,6 +98,7 @@ function HomePage() {
               wards={findingsData.wards}
               columns="four"
               cascade
+              interactive={false}
               label={
                 heroDimension
                   ? `Westminster's 18 wards: ${heroDimension.name}`
@@ -93,30 +120,6 @@ function HomePage() {
             ) : (
               <p className="label mt-4 text-navy">{home.wardLegend}</p>
             )}
-          </div>
-
-          {/* Subheading and actions, full width on paper. */}
-          <div className="order-2 bg-paper lg:order-3 lg:col-span-12 lg:border-t lg:border-navy">
-            <div className="container-site py-10 md:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-6">
-              <p className="max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl lg:max-w-[68ch] lg:text-base">
-                {home.subheading}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-0 lg:shrink-0">
-                <PillLink to={home.actions.primary.to}>{home.actions.primary.label}</PillLink>
-                <Link
-                  to={home.actions.secondary.to}
-                  className="text-link inline-flex min-h-11 items-center gap-2"
-                >
-                  {home.actions.secondary.label}
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={18}
-                    strokeWidth={1.5}
-                    className="link-arrow"
-                  />
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>

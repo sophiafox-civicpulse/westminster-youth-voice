@@ -26,6 +26,7 @@ export function WardGrid({
   states,
   columns = "responsive",
   cascade = false,
+  interactive = true,
   className,
   label,
 }: {
@@ -41,6 +42,12 @@ export function WardGrid({
   columns?: "responsive" | "three" | "four";
   /** Fill the tiles in one by one (hero only). */
   cascade?: boolean;
+  /**
+   * Scored tiles are keyboard stops so their score can be inspected. The
+   * hero turns this off: its grid is a preview, and 18 stops there would sit
+   * between the visitor and the page's main actions.
+   */
+  interactive?: boolean;
   className?: string;
   /** Accessible name for the list. */
   label: string;
@@ -65,7 +72,7 @@ export function WardGrid({
           <li
             key={ward.id}
             style={{ "--tile-index": index } as CSSProperties}
-            tabIndex={hasData ? 0 : undefined}
+            tabIndex={hasData && interactive ? 0 : undefined}
             className={cn(
               "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-[background-color,color,box-shadow] duration-300 ease-[var(--ease-out-soft)] md:min-h-[96px] md:p-3",
               "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
@@ -84,7 +91,7 @@ export function WardGrid({
                 </span>
               </span>
             ) : state.kind === "insufficient" ? (
-              <span className="text-[0.75rem] leading-tight">
+              <span className="ward-note text-[0.75rem] leading-tight">
                 <span className="sr-only">: </span>
                 {state.label}
               </span>

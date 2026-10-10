@@ -65,14 +65,20 @@ export async function hmacHex(value: string): Promise<string> {
   return toHex(await crypto.subtle.sign("HMAC", await getSigningKey(), encoder.encode(value)));
 }
 
-/** The client's IP address, as reported by the edge. */
+/**
+ * The client's IP address, read only from a header the host itself sets. A
+ * header a visitor can send (the first X-Forwarded-For hop, or
+ * cf-connecting-ip when not behind Cloudflare) would let every request pose
+ * as a new client and skip the rate limits.
+ */
 export function clientIp(): string {
-  return (
-    getRequestHeader("cf-connecting-ip") ||
-    getRequestIP({ xForwardedFor: true }) ||
-    getRequestHeader("x-real-ip") ||
-    "unknown"
-  );
+  // Vercel overwrites these with the real client IP.
+  if (process.env["VERCEL"]) {
+    return getRequestHeader("x-vercel-forwarded-for") || getRequestHeader("x-real-ip") || "unknown";
+  }
+  // Cloudflare (Lovable's host) overwrites cf-connecting-ip; elsewhere, such
+  // as local development, the socket address is used.
+  return getRequestHeader("cf-connecting-ip") || getRequestIP() || "unknown";
 }
 
 /** A salted hash of the client IP for one purpose. The raw IP is never stored. */
