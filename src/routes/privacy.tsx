@@ -17,7 +17,7 @@ function formatDate(iso: string) {
 }
 
 function PrivacyPage() {
-  const { survey, contactForm, cookies, providers, contact } = privacy.sections;
+  const { survey, contactForm, emailUpdates, cookies, providers, contact } = privacy.sections;
   return (
     <main id="main" tabIndex={-1}>
       <PageHeader title={privacy.title} />
@@ -27,7 +27,7 @@ function PrivacyPage() {
           <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time>
         </p>
         <div className="mt-10 flex max-w-[68ch] flex-col gap-12">
-          {[survey, contactForm, cookies, providers].map((s) => (
+          {[survey, contactForm, emailUpdates, cookies, providers].map((s) => (
             <section key={s.heading}>
               <h2 className="display text-[2rem] md:text-[2.5rem]">{s.heading}</h2>
               <div className="mt-4 flex flex-col gap-4">

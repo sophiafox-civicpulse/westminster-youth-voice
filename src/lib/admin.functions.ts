@@ -12,6 +12,7 @@ import {
   type ContactMessage,
   type LatestUpdate,
   type Partner,
+  type Subscriber,
 } from "./admin-types";
 import {
   clientKey,
@@ -205,6 +206,66 @@ export const adminExportMessages = createServerFn({ method: "POST" })
           .join(","),
       );
       return { ok: true, data: [header.join(","), ...lines].join("\r\n") };
+    }),
+  );
+
+// --------------------------------------------------------------------------
+// Email updates (newsletter_subscribers)
+// --------------------------------------------------------------------------
+
+// The database returns at most 1,000 rows per request, so the list is read
+// in pages: a mailing list must never be cut short without anyone noticing.
+const SUBSCRIBER_PAGE = 1000;
+const SUBSCRIBER_MAX_PAGES = 50;
+
+async function fetchSubscribers(
+  db: SupabaseClient,
+): Promise<{ rows: Subscriber[]; error: { message: string } | null }> {
+  const rows: Subscriber[] = [];
+  for (let page = 0; page < SUBSCRIBER_MAX_PAGES; page++) {
+    const from = page * SUBSCRIBER_PAGE;
+    const { data, error } = await db
+      .from("newsletter_subscribers")
+      .select("id, created_at, email")
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(from, from + SUBSCRIBER_PAGE - 1);
+    if (error) return { rows: [], error };
+    rows.push(...((data ?? []) as Subscriber[]));
+    if ((data ?? []).length < SUBSCRIBER_PAGE) break;
+  }
+  return { rows, error: null };
+}
+
+export const adminListSubscribers = createServerFn({ method: "POST" })
+  .validator(asObject)
+  .handler(async ({ data }) =>
+    withAdmin<Subscriber[]>(data, async (db) => {
+      const { rows, error } = await fetchSubscribers(db);
+      return dbError<Subscriber[]>(error) ?? { ok: true, data: rows };
+    }),
+  );
+
+export const adminDeleteSubscriber = createServerFn({ method: "POST" })
+  .validator(asObject)
+  .handler(async ({ data }) =>
+    withAdmin<true>(data, async (db) => {
+      const id = idSchema.safeParse(data.id);
+      if (!id.success) return fail(400, "invalid");
+      const { error } = await db.from("newsletter_subscribers").delete().eq("id", id.data);
+      return dbError<true>(error) ?? { ok: true, data: true };
+    }),
+  );
+
+export const adminExportSubscribers = createServerFn({ method: "POST" })
+  .validator(asObject)
+  .handler(async ({ data }) =>
+    withAdmin<string>(data, async (db) => {
+      const { rows, error } = await fetchSubscribers(db);
+      const failed = dbError<string>(error);
+      if (failed) return failed;
+      const lines = rows.map((r) => [r.email, r.created_at].map(csvCell).join(","));
+      return { ok: true, data: [["email", "signed_up_at"].join(","), ...lines].join("\r\n") };
     }),
   );
 

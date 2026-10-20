@@ -15,9 +15,11 @@ import { AdminContext, errorText, type AdminCall } from "./context";
 import { Inbox } from "./Inbox";
 import { LatestUpdateEditor } from "./LatestUpdateEditor";
 import { PartnersEditor } from "./PartnersEditor";
+import { Subscribers } from "./Subscribers";
 
 const TABS = [
   { id: "inbox", label: "Inbox" },
+  { id: "subscribers", label: "Subscribers" },
   { id: "partners", label: "Partners" },
   { id: "update", label: "Latest update" },
 ] as const;
@@ -98,6 +100,7 @@ export function AdminApp() {
       </div>
       <div key={tab} className="pt-10 animate-in fade-in slide-in-from-bottom-1 duration-300">
         {tab === "inbox" && <Inbox />}
+        {tab === "subscribers" && <Subscribers />}
         {tab === "partners" && <PartnersEditor />}
         {tab === "update" && <LatestUpdateEditor />}
       </div>

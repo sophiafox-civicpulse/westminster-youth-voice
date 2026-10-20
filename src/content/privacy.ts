@@ -1,6 +1,8 @@
 // Privacy (/privacy). Short, plain English, and it must describe what the site
 // actually does, not what we intend it to do.
 
+import { site } from "@/data/site";
+
 export type PrivacySection = { heading: string; paragraphs: string[] };
 
 export const privacy = {
@@ -21,7 +23,18 @@ export const privacy = {
         "Messages are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. They can be read through a passkey-protected admin page used by the project lead, and by anyone with access to the project's Lovable account.",
         "Messages are deleted automatically 12 months after they are sent.",
         "To help block spam, the server briefly keeps a scrambled (hashed) form of your IP address to limit how many messages can be sent in an hour. It is deleted within two days and is not linked to your message.",
-        "To ask for your message to be deleted sooner, email contact@civicpulse.org.uk.",
+        `To ask for your message to be deleted sooner, email ${site.contactEmail}.`,
+      ],
+    },
+    emailUpdates: {
+      heading: "Email updates",
+      paragraphs: [
+        "The project updates sign-up at the foot of every page is for adults and organisations. It collects only your email address, and asks you to confirm that you're 18 or over. If you're under 18, please don't sign up: the findings will be published on the Findings page.",
+        "We use your address only to send occasional updates about the project. Signing up is separate from the survey and is not linked to any survey answers.",
+        "Addresses are stored in the project's database on Lovable Cloud, which is built on Supabase. They are not visible on the website. They can be read through the passkey-protected admin page used by the project lead, and by anyone with access to the project's Lovable account.",
+        `Updates are sent from ${site.contactEmail}, with every address in BCC, so subscribers can't see each other's addresses.`,
+        `We keep your address until you unsubscribe. To unsubscribe, reply to any update or email ${site.contactEmail}, and your address will be deleted from the list.`,
+        "As with the contact form, the server briefly keeps a scrambled (hashed) form of your IP address to limit how many sign-ups can come from one connection in an hour. It is deleted within two days and is not linked to your address.",
       ],
     },
     cookies: {

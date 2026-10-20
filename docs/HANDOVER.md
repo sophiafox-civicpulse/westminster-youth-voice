@@ -124,8 +124,11 @@ contact@civicpulse.org.uk.
 - **Contact:** your email address and a contact form for adults and
   organisations.
 - **Privacy:** how the website handles data.
-- **/admin (private):** your inbox of contact messages, the partner list and
-  the Home "Latest update".
+- **Project updates (foot of every page, added 20 October 2026):** an email
+  sign-up for adults and organisations. People confirm they're 18 or over;
+  under-18s are pointed to the Findings page. It isn't linked to the survey.
+- **/admin (private):** your inbox of contact messages, the email-updates
+  list, the partner list and the Home "Latest update".
 
 ---
 
@@ -134,8 +137,9 @@ contact@civicpulse.org.uk.
 - **Words on any page:** one file per page in `src/content/` (`home.ts`,
   `about.ts`, `survey.ts`, `methodology.ts`, `findings.ts`, `partners.ts`,
   `contact.ts`, `privacy.ts`). Shared text such as the independence statement
-  and your core question is in `shared.ts`. Search titles and descriptions are
-  in `seo.ts`. You can also ask Lovable to change them.
+  and your core question is in `shared.ts`, and the email-updates sign-up's
+  wording is in `newsletter.ts`. Search titles and descriptions are in
+  `seo.ts`. You can also ask Lovable to change them.
 - **Survey link, email, project brief PDF, social links:** `src/data/site.ts`.
   Anything left empty shows as "Coming soon", or is hidden, until filled in.
 - **Turning on the turnout figures,** once sourced: in
@@ -148,6 +152,10 @@ contact@civicpulse.org.uk.
 - **Partners and the latest update:** at /admin (see `docs/ADMIN.md`).
 - **Contact messages:** /admin → **Inbox**. Use **Mark as handled** after you
   reply, and **Export CSV** to download them.
+- **Sending an update:** /admin → **Subscribers** → **Copy all addresses**,
+  then paste them into the **BCC** field of an email from your project address
+  (never To or Cc). End it with "To stop getting these updates, reply to this
+  email", and **Remove** anyone who asks. Details in `docs/ADMIN.md`.
 
 ---
 
@@ -240,6 +248,8 @@ Don't change DNS until you're ready. When you are:
 | Written permission from any organisation before listing it as a partner         | Sophia / each partner |
 | Decision on the partner-benefit line                                            | Sophia                |
 | Approval of the drafted "Work with us" lines and the logo recolour              | Sophia                |
+| Approval of the drafted email-updates wording (`src/content/newsletter.ts`)     | Sophia                |
+| Apply the email-updates migration in Lovable, then test the sign-up             | Developer             |
 | Social links, if any                                                            | Sophia                |
 | Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                 | Sophia / developer    |
 | Connect westminster-cpi.org in Lovable (DNS), then Google Search Console        | Sophia / developer    |

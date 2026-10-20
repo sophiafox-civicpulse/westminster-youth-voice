@@ -15,6 +15,13 @@ export type ContactMessage = {
   handled_at: string | null;
 };
 
+/** Someone on the email-updates list (newsletter_subscribers). */
+export type Subscriber = {
+  id: string;
+  created_at: string;
+  email: string;
+};
+
 export type Partner = {
   id: string;
   name: string;

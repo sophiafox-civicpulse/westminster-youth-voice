@@ -1,0 +1,36 @@
+// "Project updates": the email sign-up at the foot of every page.
+//
+// Drafted wording for Sophia to approve (docs/HANDOVER.md → Still
+// outstanding). Promise only what the project does: there is no schedule,
+// and nothing is emailed automatically. Updates are sent by hand from the
+// contact address, using the list in /admin → Subscribers.
+
+export const newsletter = {
+  label: "Project updates",
+  lead: "Occasional emails with project news, including when ward-level findings are published.",
+  fields: {
+    email: "Email address",
+    adult: "I'm 18 or over",
+  },
+  /** Followed by a link to the Findings page. */
+  audience:
+    "This list is for adults and organisations. If you're under 18, the findings will be published on our",
+  audienceLink: "Findings page",
+  submit: "Sign up",
+  submitting: "Signing up…",
+  /** Followed by a link to the privacy page. */
+  note: "We'll use your address only for these updates, and you can unsubscribe at any time. Read more on our",
+  noteLink: "privacy page",
+  successHeading: "You're on the list",
+  /** {email} is replaced with the address the person entered; the contact email follows. */
+  success: "We'll send updates to {email}. To unsubscribe, reply to any of them or email",
+  errorHeading: "You're not signed up yet",
+  errors: {
+    invalid: "Please check the fields marked below.",
+    tooFast: "That was quicker than we expected. Please wait a few seconds and try again.",
+    rateLimited: "We've had a lot of sign-ups in the last hour. Please try again later.",
+    general: "Something went wrong on our side.",
+    emailFallback: "You can also ask to be added by emailing",
+  },
+  retry: "Try again",
+};

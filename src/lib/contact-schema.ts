@@ -30,6 +30,14 @@ const optionalText = (max: number, label: string) =>
     .max(max, `${label} must be ${max} characters or fewer.`)
     .transform((v) => (v === "" ? null : v));
 
+/** Also used by the email-updates sign-up (newsletter-schema.ts). */
+export const emailField = z
+  .string()
+  .trim()
+  .min(1, "Please enter your email address.")
+  .max(254, "Email address is too long.")
+  .email("Please enter a valid email address, like name@example.org.");
+
 export const contactSchema = z.object({
   name: z
     .string()
@@ -38,12 +46,7 @@ export const contactSchema = z.object({
     .max(100, "Name must be 100 characters or fewer."),
   organisation: optionalText(150, "Organisation"),
   role: optionalText(100, "Role"),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Please enter your email address.")
-    .max(254, "Email address is too long.")
-    .email("Please enter a valid email address, like name@example.org."),
+  email: emailField,
   senderType: z.enum(senderValues, {
     errorMap: () => ({ message: "Please choose who you're getting in touch as." }),
   }),
@@ -62,10 +65,13 @@ export const contactSchema = z.object({
 export type ContactInput = z.input<typeof contactSchema>;
 export type ContactFieldErrors = Partial<Record<keyof ContactInput, string>>;
 
-export function fieldErrors(error: z.ZodError): ContactFieldErrors {
-  const out: ContactFieldErrors = {};
+/** The first message for each field. Other forms pass their own field names as K. */
+export function fieldErrors<K extends string = keyof ContactInput>(
+  error: z.ZodError,
+): Partial<Record<K, string>> {
+  const out: Partial<Record<K, string>> = {};
   for (const issue of error.issues) {
-    const key = issue.path[0] as keyof ContactInput | undefined;
+    const key = issue.path[0] as K | undefined;
     if (key && !out[key]) out[key] = issue.message;
   }
   return out;

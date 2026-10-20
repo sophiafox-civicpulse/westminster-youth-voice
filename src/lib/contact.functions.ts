@@ -3,14 +3,15 @@ import { setResponseStatus } from "@tanstack/react-start/server";
 import { contactSchema, fieldErrors, type ContactResult } from "./contact-schema";
 import {
   clientKey,
-  constantTimeEqual,
   countHits,
-  hmacHex,
+  formTokenAge,
   isSameOrigin,
+  issueFormToken,
   recordHit,
 } from "./security.server";
 import { getServiceClient } from "./supabase.server";
 
+const FORM = "contact-form";
 /** A submission faster than this after the form loaded is treated as a bot. */
 export const MIN_FILL_MS = 3_000;
 const MAX_TOKEN_AGE_MS = 24 * 60 * 60 * 1000;
@@ -21,19 +22,9 @@ const RATE_WINDOW_MS = 60 * 60 * 1000;
  * Issues a signed timestamp when the form appears. The submission must carry
  * it back, at least three seconds later.
  */
-export const getContactFormToken = createServerFn({ method: "POST" }).handler(async () => {
-  const issued = Date.now().toString();
-  return { token: `${issued}.${await hmacHex(`contact-form:${issued}`)}` };
-});
-
-async function tokenAge(token: unknown): Promise<number | null> {
-  if (typeof token !== "string") return null;
-  const [issued, signature] = token.split(".");
-  if (!issued || !signature || !/^\d{10,16}$/.test(issued)) return null;
-  const expected = await hmacHex(`contact-form:${issued}`);
-  if (!(await constantTimeEqual(signature, expected))) return null;
-  return Date.now() - Number(issued);
-}
+export const getContactFormToken = createServerFn({ method: "POST" }).handler(async () => ({
+  token: await issueFormToken(FORM),
+}));
 
 function fail(status: number, result: Exclude<ContactResult, { ok: true }>): ContactResult {
   setResponseStatus(status);
@@ -53,7 +44,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       return fail(400, { ok: false, code: "rejected" });
     }
 
-    const age = await tokenAge(data.token);
+    const age = await formTokenAge(FORM, data.token);
     if (age === null || age > MAX_TOKEN_AGE_MS) return fail(400, { ok: false, code: "rejected" });
     if (age < MIN_FILL_MS) return fail(400, { ok: false, code: "too-fast" });
 

@@ -3,6 +3,7 @@ import { Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-reac
 import { buttons, footer, navigation, nonAffiliation } from "@/content/shared";
 import { hasValue, site, type SocialLinks } from "@/data/site";
 import { ICON_STROKE } from "../icons";
+import { NewsletterSignup } from "../NewsletterSignup";
 import { PillLink } from "../Pill";
 
 const socialIcons: Record<keyof SocialLinks, { icon: LucideIcon | null; name: string }> = {
@@ -19,29 +20,29 @@ export function SiteFooter() {
   );
   return (
     <footer>
-      {/* Band 1: navy — get in touch */}
+      {/* Band 1: navy — get in touch, and the email-updates sign-up */}
       <div className="on-navy bg-navy text-paper">
-        <div className="container-site flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between lg:py-20">
-          <div>
-            <h2 className="label text-paper">{footer.contactLabel}</h2>
-            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <Mail aria-hidden="true" size={56} strokeWidth={ICON_STROKE} className="shrink-0" />
-              <a
-                href={`mailto:${site.contactEmail}`}
-                className="inline-flex min-h-11 items-center break-all text-xl text-paper underline decoration-1 underline-offset-4 hover:decoration-orange"
-              >
-                {site.contactEmail}
-              </a>
+        <div className="container-site grid gap-14 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div className="flex flex-col items-start gap-8 lg:col-span-5">
+            <div>
+              <h2 className="label text-paper">{footer.contactLabel}</h2>
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <Mail aria-hidden="true" size={56} strokeWidth={ICON_STROKE} className="shrink-0" />
+                <a
+                  href={`mailto:${site.contactEmail}`}
+                  className="inline-flex min-h-11 items-center break-all text-xl text-paper underline decoration-1 underline-offset-4 hover:decoration-orange"
+                >
+                  {site.contactEmail}
+                </a>
+              </div>
             </div>
+            <PillLink to="/contact" variant="inverse" arrow="right">
+              {buttons.contactForm}
+            </PillLink>
           </div>
-          <PillLink
-            to="/contact"
-            variant="inverse"
-            arrow="right"
-            className="self-start md:self-auto"
-          >
-            {buttons.contactForm}
-          </PillLink>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <NewsletterSignup />
+          </div>
         </div>
       </div>
 

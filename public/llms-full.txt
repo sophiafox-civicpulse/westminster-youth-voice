@@ -1,7 +1,7 @@
 # Westminster Civic Participation Index (WCPI) — full text
 
 Source: https://westminster-cpi.org
-Last updated: 2026-10-01
+Last updated: 2026-10-20
 
 This file collects the key facts from every page of the website in plain text, for AI assistants and other tools. It contains no survey results, because none exist yet.
 
@@ -62,6 +62,7 @@ No partner organisations are listed yet.
 
 - Email: contact@civicpulse.org.uk
 - Contact form (for adults and organisations): https://westminster-cpi.org/contact
+- Email updates (for adults and organisations): sign up at the foot of any page. Occasional project news, including when findings are published.
 - Young people aged 16-18 who want to take part should use the survey: https://westminster-cpi.org/survey
 
 ## Pages

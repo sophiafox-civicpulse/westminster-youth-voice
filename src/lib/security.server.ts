@@ -66,6 +66,26 @@ export async function hmacHex(value: string): Promise<string> {
 }
 
 /**
+ * A signed timestamp issued when a public form appears. The submission must
+ * carry it back, so the server can refuse forged or instant (bot) posts
+ * without storing anything. `form` keeps one form's tokens out of another.
+ */
+export async function issueFormToken(form: string): Promise<string> {
+  const issued = Date.now().toString();
+  return `${issued}.${await hmacHex(`${form}:${issued}`)}`;
+}
+
+/** How long ago the token was issued, or null if it isn't one of this form's. */
+export async function formTokenAge(form: string, token: unknown): Promise<number | null> {
+  if (typeof token !== "string") return null;
+  const [issued, signature] = token.split(".");
+  if (!issued || !signature || !/^\d{10,16}$/.test(issued)) return null;
+  const expected = await hmacHex(`${form}:${issued}`);
+  if (!(await constantTimeEqual(signature, expected))) return null;
+  return Date.now() - Number(issued);
+}
+
+/**
  * The client's IP address, read only from a header the host itself sets. A
  * header a visitor can send (the first X-Forwarded-For hop, or
  * cf-connecting-ip when not behind Cloudflare) would let every request pose
@@ -107,7 +127,7 @@ export function isSameOrigin(): boolean {
 // still limits each instance.
 // ---------------------------------------------------------------------------
 
-export type RateBucket = "contact" | "admin-fail";
+export type RateBucket = "contact" | "admin-fail" | "newsletter";
 
 const memory = new Map<string, number[]>();
 

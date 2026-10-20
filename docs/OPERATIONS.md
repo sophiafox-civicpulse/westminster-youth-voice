@@ -16,6 +16,7 @@ Use test records and remove them when finished.
 
 - Submit the contact form after waiting at least three seconds. Confirm the success message and that the message appears in `/admin`.
 - Mark that message handled, export it, mark it new, then delete it.
+- In the footer's **Project updates**, sign up a test address after waiting at least two seconds, with "I'm 18 or over" ticked. Confirm the success message and that the address appears in `/admin` → **Subscribers**. Sign up the same address again in capitals: the same message appears and it is still listed once. Try once without the tick: the form refuses. Copy all addresses, export the CSV, then remove the test address.
 - Add an unpublished test partner. Upload a PNG, JPEG or WebP logo below 1MB, publish it and confirm it appears on `/partners`. Replace the logo, then delete the partner.
 - Publish a test latest update and confirm it appears on Home. Unpublish it when finished.
 - Try five incorrect admin passkeys from one connection and confirm the temporary lockout.
@@ -31,9 +32,10 @@ Use test records and remove them when finished.
 ## Database retention and backups
 
 - Contact messages are retained for 12 months. Rate-limit records are retained for two days. The migration schedules both jobs with `pg_cron`; `/admin` also removes expired messages when the inbox loads.
+- Email-update addresses are kept until the person unsubscribes; remove them in `/admin` → **Subscribers** as soon as someone asks.
 - Once a month, verify the scheduled jobs ran and record the check date. If `pg_cron` is unavailable, run the fallback SQL in `docs/ADMIN.md`.
 - Enable the backup or point-in-time recovery option offered by the production Supabase/Lovable plan. Record its retention window and the account owner in the private project register; do not commit account or recovery details here.
-- Once per quarter, restore the latest backup into a temporary non-production project and confirm the three application tables can be read. A backup is not verified until a restore succeeds.
+- Once per quarter, restore the latest backup into a temporary non-production project and confirm the application tables (`contact_messages`, `newsletter_subscribers`, `partners`, `site_updates`) can be read. A backup is not verified until a restore succeeds.
 - Review the `partner-logos` bucket after any failed upload. New uploads are rolled back when the database update fails, and cleanup failures are logged, but an interrupted external storage operation may still require manual removal.
 
 ## Dependency and release safety
