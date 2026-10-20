@@ -249,7 +249,7 @@ Don't change DNS until you're ready. When you are:
 | Decision on the partner-benefit line                                            | Sophia                |
 | Approval of the drafted "Work with us" lines and the logo recolour              | Sophia                |
 | Approval of the drafted email-updates wording (`src/content/newsletter.ts`)     | Sophia                |
-| Apply the email-updates migration in Lovable, then test the sign-up             | Developer             |
+| Republish in Lovable, then test the sign-up, contact form and /admin live       | Developer             |
 | Social links, if any                                                            | Sophia                |
 | Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                 | Sophia / developer    |
 | Connect westminster-cpi.org in Lovable (DNS), then Google Search Console        | Sophia / developer    |
