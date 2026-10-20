@@ -27,7 +27,8 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - name: Dependency audit
-        run: bun audit
+        # One documented exception: see "Dependency and release safety" in docs/OPERATIONS.md.
+        run: bun audit --ignore=GHSA-67mh-4wv8-2f99
       - run: bun run lint
       - run: bun run typecheck
       - name: Production smoke tests

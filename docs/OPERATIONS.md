@@ -43,6 +43,7 @@ Use test records and remove them when finished.
 - Every push and pull request runs the frozen Bun install, dependency audit, lint, typecheck, local production smoke suite and Cloudflare build.
 - Bun's 24-hour minimum release age remains enabled in `bunfig.toml` to reduce supply-chain risk.
 - Review and merge dependency upgrades in small groups. Do not disable a failed audit without documenting the advisory and mitigation.
+- Audit exception: CI runs `bun audit --ignore=GHSA-67mh-4wv8-2f99`. That moderate advisory affects only esbuild's development server, in versions up to 0.24.2. The affected copy, esbuild 0.18.20, is installed through `drizzle-kit` → `@esbuild-kit/esm-loader`, which drizzle-kit 0.31.11 still lists but never loads, and this site never runs esbuild's server. After any drizzle-kit upgrade, run plain `bun audit`; if it passes, remove the `--ignore` from `.github/workflows/ci.yml`.
 
 ## Incident basics
 
