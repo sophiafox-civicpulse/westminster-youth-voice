@@ -40,13 +40,15 @@ export function sleep(ms: number) {
 // derived from a server secret so it never needs its own setting; without one
 // (local development) a random per-process key is used.
 let signingKey: Promise<CryptoKey> | undefined;
-const fallbackSecret = crypto.randomUUID();
+// Created on first use, never while the module loads: Cloudflare Workers
+// refuse random values in global scope, and that broke every server function.
+let fallbackSecret: string | undefined;
 
 function secretMaterial(): string {
   return (
     process.env["SUPABASE_SERVICE_ROLE_KEY"] ||
     process.env["ADMIN_PASSKEY"] ||
-    fallbackSecret
+    (fallbackSecret ??= crypto.randomUUID())
   ).trim();
 }
 
