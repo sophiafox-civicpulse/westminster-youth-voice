@@ -53,6 +53,27 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_subscribers: {
+        Row: {
+          confirmed_adult: boolean
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          confirmed_adult: boolean
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          confirmed_adult?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       partners: {
         Row: {
           created_at: string
