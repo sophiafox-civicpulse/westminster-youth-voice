@@ -23,12 +23,12 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
- * "[Page] — WCPI, independent youth research in Westminster". Every title
- * says "independent"; the full name is carried by og:site_name and the
- * structured data.
+ * "[Page] — WCPI Westminster youth research", short enough to fit search
+ * results (60 characters). The full name is carried by og:site_name and the
+ * structured data, and independence by the descriptions and the footer.
  */
 export function pageTitle(page: string): string {
-  return `${page} — ${site.shortName}, independent youth research in Westminster`;
+  return `${page} — ${site.shortName} Westminster youth research`;
 }
 
 type JsonLd = Record<string, unknown>;
@@ -78,10 +78,6 @@ export function webSiteLd(): JsonLd {
     inLanguage: "en-GB",
     publisher: { "@id": PROJECT_ID },
   };
-}
-
-export function personLd(name: string, role: string): JsonLd {
-  return { "@type": "Person", name, jobTitle: role };
 }
 
 export function breadcrumbLd(name: string, path: string): JsonLd {

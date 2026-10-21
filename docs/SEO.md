@@ -1,20 +1,24 @@
 # Search, social previews and AI assistants
 
-The site is set up for its final address, **https://westminster-cpi.org**.
-Everything is done in the code. What's left is connecting the domain in
-Lovable and registering with Google Search Console and Bing (the last section
-of this file).
+The site's official address is currently its published Lovable address,
+**https://westminster-civic.lovable.app**, because the planned domain
+`westminster-cpi.org` isn't registered yet (checked 21 October 2026). Canonical
+addresses, the sitemap, robots.txt, the llms files and social previews all
+follow `siteUrl` in `src/data/site.ts`. Once the domain is registered and
+connected in Lovable, switch `siteUrl` back to `https://westminster-cpi.org`
+and update the files its comment lists (section 1 below). Then register with
+Google Search Console and Bing (the last sections of this file).
 
 ## What's been set up
 
 **Every page has:**
 
-- its own title, in the pattern "Page — WCPI, independent youth research in
-  Westminster", so every title says the project is independent. Home's title is "Westminster Civic Participation Index —
-  independent youth research";
+- its own title, in the pattern "Page — WCPI Westminster youth research",
+  short enough to fit search results (60 characters). Home's title is
+  "Westminster Civic Participation Index — independent youth research";
 - a short description of the page. Titles and descriptions are in
   `src/content/seo.ts`;
-- a canonical address on `https://westminster-cpi.org`, so search engines
+- a canonical address on the official address (`siteUrl`), so search engines
   treat that as the one true URL. This holds even if the site is also
   reachable on a Lovable address;
 - a social preview card (Open Graph and Twitter/X) using `public/og.png`, a
@@ -25,7 +29,9 @@ of this file).
     website and the project, with its last-updated date;
   - Home: the project, as a `ResearchProject`, with its contact email, area
     (City of Westminster) and the five dimensions it covers; and the website;
-  - About: Sophia Fox, as "Project lead" (name and role only);
+  - About: no person markup for the project lead. Her name and role show on
+    the page, but student leads who may be under 18 are never marked up as a
+    Person;
   - every other page: a breadcrumb trail.
 
   There is deliberately no Dataset, FAQ, Event, Review or rating markup. Add
@@ -37,8 +43,9 @@ of this file).
 - `lang="en-GB"`, British spelling throughout.
 - A robots tag letting search engines show full snippets and large image
   previews.
-- `www.westminster-cpi.org` permanently redirects (301) to
-  `westminster-cpi.org`, so search engines see one address.
+- The `www.` variant of the official address permanently redirects (301) to
+  the bare address, so search engines see one address (this matters once
+  `www.westminster-cpi.org` is connected).
 - `robots.txt` lets every search engine and AI crawler in (Googlebot, Bingbot,
   GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot),
   keeps them out of `/admin`, and points to the sitemap.
@@ -99,10 +106,17 @@ you'd rather keep every description under 160, shorten the Home one in
 
 ### 1. Connect the domain in Lovable
 
-Lovable → project → **Settings → Domains → Connect domain**. Add
-`westminster-cpi.org`, and `www.westminster-cpi.org` too, which the site
-redirects to the bare domain. Add the DNS records Lovable shows at your domain
-registrar, and wait for Lovable to mark the domain as verified.
+Register `westminster-cpi.org` first. Then Lovable → project → **Settings →
+Domains → Connect domain**. Add `westminster-cpi.org`, and
+`www.westminster-cpi.org` too, which the site redirects to the bare domain.
+Add the DNS records Lovable shows at your domain registrar, and wait for
+Lovable to mark the domain as verified. Then set `siteUrl` in
+`src/data/site.ts` to `https://westminster-cpi.org`, update the files its
+comment lists, and publish.
+
+Until then, Search Console can still be set up for the Lovable address: use a
+**URL-prefix property** for `https://westminster-civic.lovable.app/` with the
+HTML tag method below.
 
 ### 2. Google Search Console
 

@@ -7,7 +7,7 @@ This is the short launch and maintenance checklist for the WCPI website.
 1. Turn on Lovable Cloud and apply every file in `supabase/migrations/` in filename order.
 2. Add `ADMIN_PASSKEY` as a Lovable secret. Use a unique passphrase of at least 20 characters.
 3. Run `npm run check:env` in an environment containing the production variable names. It checks presence and minimum shape only; it never prints secret values.
-4. Connect the production domain and set the GitHub repository variable `PRODUCTION_URL` to its HTTPS origin, for example `https://westminster-cpi.org`.
+4. Connect the production domain and set the GitHub repository variable `PRODUCTION_URL` to its HTTPS origin, currently `https://westminster-civic.lovable.app` (`https://westminster-cpi.org` once that domain is connected).
 5. Run the **Production uptime and Lighthouse** workflow manually. It verifies every page, the 404 response, crawl files, security headers, health endpoint and performance budget.
 
 ## Backend acceptance test

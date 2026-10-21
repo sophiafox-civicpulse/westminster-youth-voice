@@ -10,10 +10,12 @@ export const site = {
   siteName: "Westminster Civic Participation Index",
   shortName: "WCPI",
   // The one public address of the site. Canonical URLs, social previews and
-  // structured data all follow this value, and www.westminster-cpi.org
-  // redirects here. If it ever changes, also update public/robots.txt,
-  // public/sitemap.xml, public/llms.txt and public/llms-full.txt.
-  siteUrl: "https://westminster-cpi.org",
+  // structured data all follow this value, and its www. variant redirects
+  // here. It is the published Lovable address until westminster-cpi.org is
+  // registered and connected (docs/HANDOVER.md §6). If it ever changes, also
+  // update public/robots.txt, public/sitemap.xml, public/llms.txt,
+  // public/llms-full.txt and the redirect check in scripts/smoke-test.mjs.
+  siteUrl: "https://westminster-civic.lovable.app",
   contactEmail: "contact@civicpulse.org.uk",
   // Paste the Google Form share link here when the survey is ready. Pages then
   // say "Data collection is under way"; also update the "Current stage" lines
@@ -33,7 +35,7 @@ export const site = {
   },
   // ISO date of the last content update. Shown on /privacy and used as the
   // "last modified" date in structured data.
-  lastUpdated: "2026-10-20",
+  lastUpdated: "2026-10-21",
 } as const;
 
 export function hasValue(value: string | undefined | null): value is string {

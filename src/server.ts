@@ -45,8 +45,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// One public address for search engines: www.westminster-cpi.org (or any
-// www. variant of siteUrl) permanently redirects to the bare domain.
+// One public address for search engines: the www. variant of siteUrl (for
+// www.westminster-cpi.org once that domain is connected) permanently
+// redirects to the bare host.
 const canonicalHost = new URL(site.siteUrl).host;
 
 const contentSecurityPolicy = [
@@ -86,6 +87,10 @@ function withResponseHeaders(
   if (pathname === "/healthz" || pathname.startsWith("/admin")) {
     headers.set("cache-control", "no-store");
     headers.set("x-robots-tag", "noindex, nofollow, noarchive");
+  } else if (response.status === 404) {
+    // The 404 page's own robots meta can land outside <head> when the page
+    // streams, so say it in a header too.
+    headers.set("x-robots-tag", "noindex");
   }
 
   return new Response(response.body, {

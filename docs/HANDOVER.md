@@ -203,9 +203,10 @@ Don't change DNS until you're ready. When you are:
    values from anywhere else.
 3. Add those records at your registrar and wait for Lovable to show the domain
    as verified. This can take from a few minutes to 48 hours.
-4. Nothing to change in the code: the site is already set to
-   `https://westminster-cpi.org` (canonical addresses, sitemap, robots.txt,
-   llms files and social previews).
+4. Switch the site's official address to the domain: in `src/data/site.ts`,
+   set `siteUrl` to `https://westminster-cpi.org` and update the files its
+   comment lists (or ask your developer or Lovable to), then publish. Until
+   then the site uses its Lovable address, `https://westminster-civic.lovable.app`.
 5. Follow `docs/SEO.md` → "What's left for you" to register with Google Search
    Console and Bing, and submit the sitemap.
 
@@ -280,10 +281,11 @@ General Election turnout figure, and the partner-benefit line.
   can't read, change or delete messages, and only published partners and
   updates are visible.
 
-- **The domain.** The site is set to `https://westminster-cpi.org`. Until the
-  domain is connected in Lovable, canonical addresses and the sitemap point to
-  an address that doesn't load yet. That is expected, and it resolves itself
-  once DNS is live.
+- **The domain.** `westminster-cpi.org` wasn't registered when we checked on
+  21 October 2026, so the site uses its published Lovable address,
+  `https://westminster-civic.lovable.app`, for canonical addresses, the
+  sitemap and social previews. Once you register and connect the domain,
+  follow section 6.
 - **The nightly clean-up job.** Whether Lovable Cloud allows it (`pg_cron`) is
   unknown. If it doesn't, the inbox still deletes messages over 12 months old
   every time it opens, and `docs/ADMIN.md` has the SQL to run by hand.

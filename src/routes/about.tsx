@@ -1,4 +1,4 @@
-import { innerPageHead, personLd } from "@/lib/seo";
+import { innerPageHead } from "@/lib/seo";
 import { seo } from "@/content/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { about, aboutIntro } from "@/content/about";
@@ -12,9 +12,10 @@ import { Section, SectionIntro } from "@/components/Section";
 
 export const Route = createFileRoute("/about")({
   head: () =>
+    // No Person node for Sophia: house rule for student project leads who may
+    // be under 18. Her name stays on the page itself.
     innerPageHead(seo.about.page, seo.about.description, "/about", {
       pageType: "AboutPage",
-      extra: [personLd(about.team.name, about.team.role)],
     }),
   component: AboutPage,
 });

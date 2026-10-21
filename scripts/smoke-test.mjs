@@ -130,11 +130,21 @@ async function verify() {
       "Hashed assets must use immutable caching.",
     );
 
-    const redirect = await localHostRequest("/about?source=smoke", "www.westminster-cpi.org");
+    // Follows site.siteUrl in src/data/site.ts.
+    const redirect = await localHostRequest(
+      "/about?source=smoke",
+      "www.westminster-civic.lovable.app",
+    );
     assert(redirect.statusCode === 301, `www redirect returned ${redirect.statusCode}.`);
     assert(
-      redirect.headers.location === "https://westminster-cpi.org/about?source=smoke",
+      redirect.headers.location === "https://westminster-civic.lovable.app/about?source=smoke",
       `www redirect location was ${redirect.headers.location}.`,
+    );
+
+    const missingPage = await request("/this-page-must-not-exist");
+    assert(
+      missingPage.headers.get("x-robots-tag")?.includes("noindex"),
+      "The 404 page must send X-Robots-Tag: noindex.",
     );
   }
 }

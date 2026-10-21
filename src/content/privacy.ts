@@ -40,7 +40,9 @@ export const privacy = {
     cookies: {
       heading: "Cookies and analytics",
       paragraphs: [
-        "This website does not set cookies of its own and does not use analytics or advertising trackers.",
+        "This website's own code sets no cookies and uses no advertising trackers. Lovable, which hosts the site, adds its own visit statistics, and Cloudflare, which delivers it, adds a bot check.",
+        "Lovable's analytics script (/~flock.js) records which pages are viewed, the site you came from and your browser type, using a session-id cookie that expires after 30 minutes. A second Lovable script (/__l5e/events.js) reports how quickly pages load, any errors, and moves between pages. Lovable also sets a __dpl cookie for one day so you keep seeing the same version of the site. These statistics appear as totals, such as visitors per page and country, in the project's Lovable account.",
+        "Cloudflare may set a short-lived __cf_bm cookie to tell people from bots.",
         "Your browser's session storage is used to remember your scroll position as you move between pages. It stays on your device, is not sent to us, and is cleared when you close the tab.",
       ],
     },
