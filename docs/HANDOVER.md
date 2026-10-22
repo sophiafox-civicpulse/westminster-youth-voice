@@ -1,4 +1,4 @@
-# WCPI website: audit and handover
+# WCP website: audit and handover
 
 _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
 
@@ -28,7 +28,7 @@ _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
   structured data, and `llms.txt`.
 - **Nothing says or implies official status.** The words "official",
   "endorsed", "commissioned", "in partnership with", "on behalf of" and "the
-  council's" appear only inside the statements saying WCPI is _not_ those
+  council's" appear only inside the statements saying WCP is _not_ those
   things. This covers titles, descriptions, social previews, image text,
   structured data and `llms.txt`.
 - **Both turnout figures are hidden.** Their switches are off, and the

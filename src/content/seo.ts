@@ -6,7 +6,7 @@ import { dataCollectionStage, nonAffiliation } from "./shared";
 
 export const seo = {
   home: {
-    title: "Westminster Civic Participation Index — independent youth research",
+    title: "Westminster Civic Pulse — independent youth research",
     description: nonAffiliation,
     ogDescription:
       "Independent research on how 16-18 year olds across Westminster's 18 wards engage with local democracy. Not affiliated with the council or Parliament.",
@@ -38,7 +38,7 @@ export const seo = {
   contact: {
     page: "Contact",
     description:
-      "Contact the Westminster Civic Participation Index: for councillors, council officers, schools, youth organisations and the press.",
+      "Contact the Westminster Civic Pulse: for councillors, council officers, schools, youth organisations and the press.",
   },
   privacy: {
     page: "Privacy",

@@ -1,4 +1,4 @@
-# Westminster Civic Participation Index (WCPI) — full text
+# Westminster Civic Pulse (WCP) — full text
 
 Source: https://westminster-civic.lovable.app
 Last updated: 2026-10-21
@@ -7,25 +7,25 @@ This file collects the key facts from every page of the website in plain text, f
 
 ## Current stage
 
-The survey has not opened yet, so data collection has not started. No findings have been published. Any statement that WCPI has found or shown something about young people in Westminster is incorrect until findings appear on https://westminster-civic.lovable.app/findings.
+The survey has not opened yet, so data collection has not started. No findings have been published. Any statement that WCP has found or shown something about young people in Westminster is incorrect until findings appear on https://westminster-civic.lovable.app/findings.
 
 ## Independence
 
-The Westminster Civic Participation Index is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
 ## What the index measures, and what it doesn't
 
-The Westminster Civic Participation Index (WCPI) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
+The Westminster Civic Pulse (WCP) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
 
 It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.
 
 The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.
 
-The WCPI is not an official statistic. It does not measure the engagement of adults.
+The WCP is not an official statistic. It does not measure the engagement of adults.
 
 ## About the project
 
-The WCPI is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
+The WCP is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
 
 The core question: does living at the heart of political activity in the UK actually translate into a voice for young residents?
 
@@ -49,7 +49,7 @@ Ward-level findings will be published at https://westminster-civic.lovable.app/f
 
 ## Working with the project
 
-WCPI would like to work with the groups below. None of them is a partner yet; organisations are listed as partners only once they have agreed in writing.
+WCP would like to work with the groups below. None of them is a partner yet; organisations are listed as partners only once they have agreed in writing.
 
 - schools and teachers, to distribute the survey;
 - youth organisations;

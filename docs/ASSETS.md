@@ -1,4 +1,4 @@
-# WCPI assets — where each file goes
+# WCP assets — where each file goes
 
 Commit these into the repo BEFORE sending Agent Prompt A.
 

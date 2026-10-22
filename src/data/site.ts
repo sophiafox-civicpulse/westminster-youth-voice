@@ -7,8 +7,8 @@
 export type SocialLinks = Partial<Record<"instagram" | "linkedin" | "x" | "tiktok", string>>;
 
 export const site = {
-  siteName: "Westminster Civic Participation Index",
-  shortName: "WCPI",
+  siteName: "Westminster Civic Pulse",
+  shortName: "WCP",
   // The one public address of the site. Canonical URLs, social previews and
   // structured data all follow this value, and its www. variant redirects
   // here. It is the published Lovable address until westminster-cpi.org is

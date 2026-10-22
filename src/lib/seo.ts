@@ -15,7 +15,7 @@ export const OG_IMAGE = {
   path: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Westminster Civic Participation Index: the WCPI mark on a navy background",
+  alt: "Westminster Civic Pulse: the WCP mark on a navy background",
 };
 
 export function absoluteUrl(path: string): string {
@@ -23,7 +23,7 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
- * "[Page] — WCPI Westminster youth research", short enough to fit search
+ * "[Page] — WCP Westminster youth research", short enough to fit search
  * results (60 characters). The full name is carried by og:site_name and the
  * structured data, and independence by the descriptions and the footer.
  */

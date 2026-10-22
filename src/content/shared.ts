@@ -18,7 +18,7 @@ export const dataCollectionStage = hasValue(site.surveyUrl)
  * description. Do not shorten or soften it.
  */
 export const nonAffiliation =
-  "The Westminster Civic Participation Index is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
+  "The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
 
 /** Sophia's core question, in her framing. */
 export const coreQuestion =
@@ -68,7 +68,7 @@ export const footer = {
   contactLabel: "Get in touch",
   workWithUsLabel: "Work with us",
   workWithUsLine:
-    "WCPI would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
+    "WCP would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
   workWithUsAction: "Partner with us",
   privacyLink: "Privacy",
   followLabel: "Follow",
