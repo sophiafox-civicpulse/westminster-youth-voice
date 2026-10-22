@@ -8,17 +8,21 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    // Scroll restoration, except on the pass that runs when the page hydrates: that
-    // pass sends a reader who scrolled while the scripts loaded back to the top.
-    // The server still adds TanStack's inline script, which restores a reload or a
-    // back/forward visit before the first paint.
+    // Scroll restoration, except on the pass that runs when a first visit hydrates:
+    // with nothing saved and no #target, that pass sends a reader who scrolled while
+    // the scripts loaded back to the top. A reload, a back/forward visit or a #link
+    // keeps the pass: TanStack's inline script restores before the footer is on the
+    // page, and this pass finishes the job.
     scrollRestoration: (() => {
       let firstRender = true;
       return () => {
         if (typeof window === "undefined") return true;
         if (firstRender) {
           firstRender = false;
-          return false;
+          const nav = performance.getEntriesByType?.("navigation")[0];
+          const type = (nav as PerformanceNavigationTiming | undefined)?.type;
+          const returning = type === "reload" || type === "back_forward";
+          return returning || window.location.hash.length > 1;
         }
         return true;
       };
