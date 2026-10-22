@@ -130,15 +130,13 @@ async function verify() {
       "Hashed assets must use immutable caching.",
     );
 
-    // Follows site.siteUrl in src/data/site.ts.
-    const redirect = await localHostRequest(
-      "/about?source=smoke",
-      "www.westminster-civic.lovable.app",
-    );
-    assert(redirect.statusCode === 301, `www redirect returned ${redirect.statusCode}.`);
+    // Follows site.siteUrl in src/data/site.ts. The official address is on www.,
+    // so the app must serve it, not redirect it (a redirect would loop with the
+    // host's bare-to-www redirect).
+    const canonical = await localHostRequest("/about?source=smoke", "www.civicpulse.org.uk");
     assert(
-      redirect.headers.location === "https://westminster-civic.lovable.app/about?source=smoke",
-      `www redirect location was ${redirect.headers.location}.`,
+      canonical.statusCode === 200,
+      `www.civicpulse.org.uk returned ${canonical.statusCode}; it must not redirect.`,
     );
 
     const missingPage = await request("/this-page-must-not-exist");

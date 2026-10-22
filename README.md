@@ -10,7 +10,7 @@ research project on how 16-18 year olds across Westminster's 18 wards
 
 engage with local democracy. Lovable syncs from main. Live preview:
 
-[PASTE LOVABLE URL]. Planned domain: westminster-cpi.org.
+https://www.civicpulse.org.uk.
 
 REPO RULES
 

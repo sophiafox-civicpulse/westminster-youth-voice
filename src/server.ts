@@ -45,9 +45,10 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// One public address for search engines: the www. variant of siteUrl (for
-// www.westminster-cpi.org once that domain is connected) permanently
-// redirects to the bare host.
+// One public address for search engines. When siteUrl is a bare domain, its
+// www. variant permanently redirects to it. siteUrl is on www.
+// (www.civicpulse.org.uk), so this never fires there: the host sends the
+// bare domain to www instead.
 const canonicalHost = new URL(site.siteUrl).host;
 
 const contentSecurityPolicy = [

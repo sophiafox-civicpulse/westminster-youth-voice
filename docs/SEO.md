@@ -1,13 +1,12 @@
 # Search, social previews and AI assistants
 
-The site's official address is currently its published Lovable address,
-**https://westminster-civic.lovable.app**, because the planned domain
-`westminster-cpi.org` isn't registered yet (checked 21 October 2026). Canonical
-addresses, the sitemap, robots.txt, the llms files and social previews all
-follow `siteUrl` in `src/data/site.ts`. Once the domain is registered and
-connected in Lovable, switch `siteUrl` back to `https://westminster-cpi.org`
-and update the files its comment lists (section 1 below). Then register with
-Google Search Console and Bing (the last sections of this file).
+The site's official address is **https://www.civicpulse.org.uk**, and
+`civicpulse.org.uk` redirects to it. Canonical addresses, the sitemap,
+robots.txt, the llms files and social previews all follow `siteUrl` in
+`src/data/site.ts`. Keep www as the primary address wherever the domain is
+connected: with a bare `siteUrl`, the site's own www redirect would loop with
+the host's. Register the site with Google Search Console and Bing (the last
+sections of this file).
 
 ## What's been set up
 
@@ -43,9 +42,9 @@ Google Search Console and Bing (the last sections of this file).
 - `lang="en-GB"`, British spelling throughout.
 - A robots tag letting search engines show full snippets and large image
   previews.
-- The `www.` variant of the official address permanently redirects (301) to
-  the bare address, so search engines see one address (this matters once
-  `www.westminster-cpi.org` is connected).
+- `civicpulse.org.uk` redirects to `https://www.civicpulse.org.uk`, so search
+  engines see one address. The host does this redirect; the site's own code
+  only redirects www when `siteUrl` is a bare domain.
 - `robots.txt` lets every search engine and AI crawler in (Googlebot, Bingbot,
   GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot),
   keeps them out of `/admin`, and points to the sitemap.
@@ -104,29 +103,24 @@ you'd rather keep every description under 160, shorten the Home one in
 
 ## What's left for you
 
-### 1. Connect the domain in Lovable
+### 1. The domain
 
-Register `westminster-cpi.org` first. Then Lovable → project → **Settings →
-Domains → Connect domain**. Add `westminster-cpi.org`, and
-`www.westminster-cpi.org` too, which the site redirects to the bare domain.
-Add the DNS records Lovable shows at your domain registrar, and wait for
-Lovable to mark the domain as verified. Then set `siteUrl` in
-`src/data/site.ts` to `https://westminster-cpi.org`, update the files its
-comment lists, and publish.
-
-Until then, Search Console can still be set up for the Lovable address: use a
-**URL-prefix property** for `https://westminster-civic.lovable.app/` with the
-HTML tag method below.
+`civicpulse.org.uk` is registered with GoDaddy, which holds its DNS. The site
+is served at `https://www.civicpulse.org.uk`. If the domain ever moves to
+another host (for example Lovable → Settings → Domains → Connect domain), add
+both `civicpulse.org.uk` and `www.civicpulse.org.uk`, make www the primary,
+copy the DNS records that host shows, and keep the email records (MX and the
+Microsoft TXT record) as they are.
 
 ### 2. Google Search Console
 
 Go to <https://search.google.com/search-console> and add a property. Choose
 **one** of these:
 
-- **Domain property (recommended).** Enter `westminster-cpi.org`. Google shows
-  a TXT record: add it at your registrar, then click Verify. This covers
+- **Domain property (recommended).** Enter `civicpulse.org.uk`. Google shows
+  a TXT record: add it in GoDaddy's DNS, then click Verify. This covers
   www and non-www together. No code change needed.
-- **URL-prefix property.** Enter `https://westminster-cpi.org/`, choose
+- **URL-prefix property.** Enter `https://www.civicpulse.org.uk/`, choose
   **HTML tag**, and copy only the code inside `content="…"`. Paste it into
   `src/data/site.ts`:
 
@@ -143,8 +137,8 @@ Go to <https://search.google.com/search-console> and add a property. Choose
 Then:
 
 1. **Sitemaps** → submit `sitemap.xml`. The full address is
-   `https://westminster-cpi.org/sitemap.xml`.
-2. **URL inspection** → paste `https://westminster-cpi.org/` → **Request
+   `https://www.civicpulse.org.uk/sitemap.xml`.
+2. **URL inspection** → paste `https://www.civicpulse.org.uk/` → **Request
    indexing**. Do the same for `/about` and `/survey`.
 3. After a few days, check **Pages** (indexing) for errors.
 
@@ -167,5 +161,5 @@ through **links**, not search:
 - your outreach emails and any social posts.
 
 Every one of those links also helps search engines trust the site sooner. When
-someone agrees to partner, ask them to link to `westminster-cpi.org`, or to
-`/survey` for schools.
+someone agrees to partner, ask them to link to `www.civicpulse.org.uk`, or
+to `/survey` for schools.

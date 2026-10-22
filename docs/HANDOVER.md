@@ -189,26 +189,18 @@ Full guide: `docs/FINDINGS-UPDATE.md`.
 
 ---
 
-## 6. Connecting westminster-cpi.org
+## 6. The domain: civicpulse.org.uk
 
-Don't change DNS until you're ready. When you are:
-
-1. In Lovable, open the project → **Settings → Domains → Connect domain**, and
-   enter `westminster-cpi.org`. Add `www.westminster-cpi.org` as well: the
-   site redirects it to the bare domain.
-2. Lovable will show the DNS records to add at your domain registrar. These
-   are typically an **A record** for the root domain (`@`) pointing to
-   Lovable's IP address, an A record or CNAME for `www`, and a **TXT record**
-   to prove you own the domain. Copy the exact values from Lovable; don't use
-   values from anywhere else.
-3. Add those records at your registrar and wait for Lovable to show the domain
-   as verified. This can take from a few minutes to 48 hours.
-4. Switch the site's official address to the domain: in `src/data/site.ts`,
-   set `siteUrl` to `https://westminster-cpi.org` and update the files its
-   comment lists (or ask your developer or Lovable to), then publish. Until
-   then the site uses its Lovable address, `https://westminster-civic.lovable.app`.
-5. Follow `docs/SEO.md` → "What's left for you" to register with Google Search
-   Console and Bing, and submit the sitemap.
+The site's address is `https://www.civicpulse.org.uk`, and
+`civicpulse.org.uk` redirects to it. The domain is registered with GoDaddy,
+which holds its DNS. If you change DNS, keep the email records (MX and the
+Microsoft TXT record) as they are, or contact@civicpulse.org.uk stops
+receiving mail. Lovable's own address, `https://westminster-civic.lovable.app`,
+also serves the site; its canonical tags point search engines to
+www.civicpulse.org.uk. Keep www as the primary address: with a bare `siteUrl`,
+the site's own www redirect would loop with the host's. Follow `docs/SEO.md` →
+"What's left for you" to register with Google Search Console and Bing, and
+submit the sitemap.
 
 ---
 
@@ -253,7 +245,7 @@ Don't change DNS until you're ready. When you are:
 | Republish in Lovable, then test the sign-up, contact form and /admin live       | Developer             |
 | Social links, if any                                                            | Sophia                |
 | Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                 | Sophia / developer    |
-| Connect westminster-cpi.org in Lovable (DNS), then Google Search Console        | Sophia / developer    |
+| Google Search Console for civicpulse.org.uk (Domain property, TXT record in GoDaddy)        | Sophia / developer    |
 | Live-site privacy check (see 9)                                                 | Developer             |
 
 **Flagged items, all currently OFF:** the local-election turnout figure, the
@@ -281,11 +273,9 @@ General Election turnout figure, and the partner-benefit line.
   can't read, change or delete messages, and only published partners and
   updates are visible.
 
-- **The domain.** `westminster-cpi.org` wasn't registered when we checked on
-  21 October 2026, so the site uses its published Lovable address,
-  `https://westminster-civic.lovable.app`, for canonical addresses, the
-  sitemap and social previews. Once you register and connect the domain,
-  follow section 6.
+- **The domain.** The site's address is now `https://www.civicpulse.org.uk`.
+  Search engines list the Lovable address until they recrawl; the canonical
+  tags and the sitemap move them over.
 - **The nightly clean-up job.** Whether Lovable Cloud allows it (`pg_cron`) is
   unknown. If it doesn't, the inbox still deletes messages over 12 months old
   every time it opens, and `docs/ADMIN.md` has the SQL to run by hand.
