@@ -28,7 +28,7 @@ const html = `<!doctype html>
   .rule { width: 120px; height: 6px; background: #D9633B; margin-top: 36px; }
 </style></head>
 <body><div class="wrap"><div class="mark">${mark}</div>
-<div><h1>Westminster<br>Civic<br>Participation<br>Index</h1><div class="rule"></div></div></div></body></html>`;
+<div><h1>Westminster<br>Civic<br>Pulse</h1><div class="rule"></div></div></div></body></html>`;
 
 const candidates = [
   process.env.CHROME_PATH,

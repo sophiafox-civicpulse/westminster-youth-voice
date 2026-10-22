@@ -13,16 +13,16 @@ Google Search Console and Bing (the last sections of this file).
 
 **Every page has:**
 
-- its own title, in the pattern "Page — WCPI Westminster youth research",
+- its own title, in the pattern "Page — WCP Westminster youth research",
   short enough to fit search results (60 characters). Home's title is
-  "Westminster Civic Participation Index — independent youth research";
+  "Westminster Civic Pulse — independent youth research";
 - a short description of the page. Titles and descriptions are in
   `src/content/seo.ts`;
 - a canonical address on the official address (`siteUrl`), so search engines
   treat that as the one true URL. This holds even if the site is also
   reachable on a Lovable address;
 - a social preview card (Open Graph and Twitter/X) using `public/og.png`, a
-  1200×630 image with the WCPI mark and name. To regenerate it, run
+  1200×630 image with the WCP mark and name. To regenerate it, run
   `node scripts/generate-og.mjs`;
 - structured data (JSON-LD) using only facts already on the site:
   - every page: a `WebPage` (or `AboutPage` / `ContactPage`) linked to the
@@ -59,7 +59,7 @@ Google Search Console and Bing (the last sections of this file).
 **Being quoted correctly by AI assistants:**
 
 - `/methodology` has a plain section, "What this index measures, and what it
-  doesn't". It covers what WCPI measures, who, where, how, the current stage
+  doesn't". It covers what WCP measures, who, where, how, the current stage
   (no findings yet; data collection begins when the survey opens) and what it is not. It's
   written so an assistant can quote it directly.
 - `llms.txt` is a short summary for AI tools, following the llmstxt.org

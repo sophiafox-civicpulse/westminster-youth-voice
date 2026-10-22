@@ -7,9 +7,9 @@ export const home = {
    * Sophia's headline, exactly as supplied. The design shows the part before
    * the colon as a small label and the part after it as the display headline.
    */
-  headline: "Westminster Civic Participation Index: mapping youth engagement across 18 wards.",
+  headline: "Westminster Civic Pulse: mapping youth engagement across 18 wards.",
   subheading:
-    "The Westminster Civic Participation Index (WCPI) is building the first ward-by-ward measure of how young people aged 16-18 experience local democracy. Across the borough, we aim to help schools, youth organisations, and the council understand where youth engagement is operating effectively, and where more support is needed.",
+    "The Westminster Civic Pulse (WCP) is building the first ward-by-ward measure of how young people aged 16-18 experience local democracy. Across the borough, we aim to help schools, youth organisations, and the council understand where youth engagement is operating effectively, and where more support is needed.",
   actions: {
     primary: { label: "Take the survey", to: "/survey" },
     secondary: { label: "About the project", to: "/about" },

@@ -31,7 +31,7 @@ export const generalElectionTurnout: SourcedFigure & { constituency: string } = 
 const opening = "Despite Westminster operating as the heart of political activity in Britain";
 
 const rest =
-  "The WCPI is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
+  "The WCP is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
 
 export type IntroPart = { text: string; source?: { name: string; url: string } };
 

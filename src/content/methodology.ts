@@ -45,11 +45,11 @@ export const methodology = {
      * published.
      */
     paragraphs: [
-      "The Westminster Civic Participation Index (WCPI) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
+      "The Westminster Civic Pulse (WCP) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
       "It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.",
       "The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.",
       `${dataCollectionStage} No findings have been published yet.`,
-      "The WCPI is not an official statistic. It is an independent research project and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
+      "The WCP is not an official statistic. It is an independent research project and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
     ] as string[],
     comingSoon: "A plain summary of what the index covers is coming soon.",
   },

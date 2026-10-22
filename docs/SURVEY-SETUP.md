@@ -1,4 +1,4 @@
-# Setting up the WCPI survey
+# Setting up the WCP survey
 
 The survey is **not** built into the website. It runs as a Google Form that
 you own and control. The website only links to it.
