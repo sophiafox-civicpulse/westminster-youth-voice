@@ -24,7 +24,7 @@ export const seo = {
   methodology: {
     page: "Methodology",
     description:
-      "How the index is built, the four survey sections, ethics and safeguarding, and what the index does and doesn't measure.",
+      "How the WCP is built, the four survey sections, ethics and safeguarding, and what the WCP does and doesn't measure.",
   },
   findings: {
     page: "Findings",
@@ -33,7 +33,7 @@ export const seo = {
   partners: {
     page: "Partners",
     description:
-      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council could work with the index.",
+      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council could work with the WCP.",
   },
   contact: {
     page: "Contact",

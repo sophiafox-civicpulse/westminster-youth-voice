@@ -94,8 +94,8 @@ marked "Coming soon" on /methodology, and only you can answer them:
 - **Who can see survey responses.**
 - **How results will be reported**, for example the minimum group size and
   whether schools are ever named.
-- **Limitations of the index.**
-- **How the index is built** (how answers become ward scores).
+- **Limitations of the WCP.**
+- **How the WCP is built** (how answers become ward scores).
 - **Your short bio** on /about, so schools know who is running this.
 - **The survey itself**, set up as described in `docs/SURVEY-SETUP.md`: first
   half of the postcode only; no names, emails, schools or dates of birth;
@@ -108,14 +108,14 @@ contact@civicpulse.org.uk.
 
 ## 2. What the site does
 
-- **Home:** introduces the index, shows the 18 wards awaiting data, lists the
+- **Home:** introduces the WCP, shows the 18 wards awaiting data, lists the
   five dimensions and asks schools, youth organisations and councillors to get
   involved.
 - **About the project:** your explanation of the project, the core question,
   the five dimensions, who's behind it and the independence statement.
 - **Take the survey:** who the survey is for, what it covers, how answers are
   handled, and the link to the Google Form.
-- **Methodology:** how the index works, the survey's four sections, ethics and
+- **Methodology:** how the WCP works, the survey's four sections, ethics and
   safeguarding, and a plain summary of what it measures and doesn't.
 - **Findings:** where ward-by-ward results will appear. It says clearly that
   data collection begins when the survey opens (it switches to "under way"
@@ -241,7 +241,7 @@ Don't change DNS until you're ready. When you are:
 | Survey link (Google Form, set up per `docs/SURVEY-SETUP.md`)                    | Sophia                |
 | Five dimension descriptions                                                     | Sophia                |
 | Short bio for /about                                                            | Sophia                |
-| Methodology: how the index is built                                             | Sophia                |
+| Methodology: how the WCP is built                                               | Sophia                |
 | Methodology: data retention, who can access responses, how results are reported | Sophia                |
 | Methodology: limitations                                                        | Sophia                |
 | Sources for both turnout figures (+ General Election constituency)              | Sophia                |

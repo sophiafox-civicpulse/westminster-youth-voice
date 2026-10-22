@@ -80,7 +80,7 @@ simply shows "no data yet" for that dimension.
 - The Home grid shows the first dimension that has data.
 - The switcher stays hidden until there is at least one valid row.
 
-Before publishing real figures, also update /methodology ("How the index is
+Before publishing real figures, also update /methodology ("How the WCP is
 built", "Limitations") and the findings page text.
 
 ## Maps later
