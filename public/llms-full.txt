@@ -1,13 +1,13 @@
 # Westminster Civic Pulse (WCP) — full text
 
-Source: https://westminster-civic.lovable.app
+Source: https://www.civicpulse.org.uk
 Last updated: 2026-10-22
 
 This file collects the key facts from every page of the website in plain text, for AI assistants and other tools. It contains no survey results, because none exist yet.
 
 ## Current stage
 
-The survey has not opened yet, so data collection has not started. No findings have been published. Any statement that WCP has found or shown something about young people in Westminster is incorrect until findings appear on https://westminster-civic.lovable.app/findings.
+The survey has not opened yet, so data collection has not started. No findings have been published. Any statement that WCP has found or shown something about young people in Westminster is incorrect until findings appear on https://www.civicpulse.org.uk/findings.
 
 ## Independence
 
@@ -45,7 +45,7 @@ Project lead: Sophia Fox.
 
 ## Findings
 
-Ward-level findings will be published at https://westminster-civic.lovable.app/findings once enough responses have been collected. A ward's result on a dimension will only be shown when at least 10 people from that ward have answered; below that, the site shows "Not enough responses yet".
+Ward-level findings will be published at https://www.civicpulse.org.uk/findings once enough responses have been collected. A ward's result on a dimension will only be shown when at least 10 people from that ward have answered; below that, the site shows "Not enough responses yet".
 
 ## Working with the project
 
@@ -61,17 +61,17 @@ No partner organisations are listed yet.
 ## Contact
 
 - Email: contact@civicpulse.org.uk
-- Contact form (for adults and organisations): https://westminster-civic.lovable.app/contact
+- Contact form (for adults and organisations): https://www.civicpulse.org.uk/contact
 - Email updates (for adults and organisations): sign up at the foot of any page. Occasional project news, including when findings are published.
-- Young people aged 16-18 who want to take part should use the survey: https://westminster-civic.lovable.app/survey
+- Young people aged 16-18 who want to take part should use the survey: https://www.civicpulse.org.uk/survey
 
 ## Pages
 
-- https://westminster-civic.lovable.app/ — Home
-- https://westminster-civic.lovable.app/about — About the project
-- https://westminster-civic.lovable.app/survey — Take the survey
-- https://westminster-civic.lovable.app/methodology — Methodology
-- https://westminster-civic.lovable.app/findings — Findings
-- https://westminster-civic.lovable.app/partners — Partners
-- https://westminster-civic.lovable.app/contact — Contact
-- https://westminster-civic.lovable.app/privacy — Privacy
+- https://www.civicpulse.org.uk/ — Home
+- https://www.civicpulse.org.uk/about — About the project
+- https://www.civicpulse.org.uk/survey — Take the survey
+- https://www.civicpulse.org.uk/methodology — Methodology
+- https://www.civicpulse.org.uk/findings — Findings
+- https://www.civicpulse.org.uk/partners — Partners
+- https://www.civicpulse.org.uk/contact — Contact
+- https://www.civicpulse.org.uk/privacy — Privacy

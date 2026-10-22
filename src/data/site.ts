@@ -10,12 +10,14 @@ export const site = {
   siteName: "Westminster Civic Pulse",
   shortName: "WCP",
   // The one public address of the site. Canonical URLs, social previews and
-  // structured data all follow this value, and its www. variant redirects
-  // here. It is the published Lovable address until westminster-cpi.org is
-  // registered and connected (docs/HANDOVER.md §6). If it ever changes, also
-  // update public/robots.txt, public/sitemap.xml, public/llms.txt,
-  // public/llms-full.txt and the redirect check in scripts/smoke-test.mjs.
-  siteUrl: "https://westminster-civic.lovable.app",
+  // structured data all follow this value. It is on www.: the host sends
+  // civicpulse.org.uk to www.civicpulse.org.uk. Keep www as the primary
+  // address wherever the domain is connected. If siteUrl were the bare
+  // domain, src/server.ts would send www back to it and the two redirects
+  // would loop. If it ever changes, also update public/robots.txt,
+  // public/sitemap.xml, public/llms.txt, public/llms-full.txt and the
+  // address check in scripts/smoke-test.mjs.
+  siteUrl: "https://www.civicpulse.org.uk",
   contactEmail: "contact@civicpulse.org.uk",
   // Paste the Google Form share link here when the survey is ready. Pages then
   // say "Data collection is under way"; also update the "Current stage" lines
