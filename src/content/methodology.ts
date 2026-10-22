@@ -8,7 +8,7 @@ import { dataCollectionStage, surveySections } from "./shared";
 export const methodology = {
   title: "Methodology",
   build: {
-    label: "How the index is built",
+    label: "How the WCP is built",
     comingSoon: "Details of how survey answers become ward scores are coming soon.",
   },
   survey: {
@@ -35,10 +35,10 @@ export const methodology = {
   },
   limitations: {
     label: "Limitations",
-    comingSoon: "The known limitations of the index are coming soon.",
+    comingSoon: "The known limitations of the WCP are coming soon.",
   },
   scope: {
-    label: "What this index measures, and what it doesn't",
+    label: "What the WCP measures, and what it doesn't",
     /**
      * Written to be quoted: plain sentences, facts already stated elsewhere on
      * the site, nothing more. Update the stage sentence when findings are
@@ -51,6 +51,6 @@ export const methodology = {
       `${dataCollectionStage} No findings have been published yet.`,
       "The WCP is not an official statistic. It is an independent research project and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
     ] as string[],
-    comingSoon: "A plain summary of what the index covers is coming soon.",
+    comingSoon: "A plain summary of what the WCP covers is coming soon.",
   },
 };

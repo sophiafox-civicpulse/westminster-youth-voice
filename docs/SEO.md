@@ -58,7 +58,7 @@ Google Search Console and Bing (the last sections of this file).
 
 **Being quoted correctly by AI assistants:**
 
-- `/methodology` has a plain section, "What this index measures, and what it
+- `/methodology` has a plain section, "What the WCP measures, and what it
   doesn't". It covers what WCP measures, who, where, how, the current stage
   (no findings yet; data collection begins when the survey opens) and what it is not. It's
   written so an assistant can quote it directly.

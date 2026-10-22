@@ -1,7 +1,7 @@
 # Westminster Civic Pulse (WCP) — full text
 
 Source: https://westminster-civic.lovable.app
-Last updated: 2026-10-21
+Last updated: 2026-10-22
 
 This file collects the key facts from every page of the website in plain text, for AI assistants and other tools. It contains no survey results, because none exist yet.
 
@@ -13,7 +13,7 @@ The survey has not opened yet, so data collection has not started. No findings h
 
 The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
-## What the index measures, and what it doesn't
+## What the WCP measures, and what it doesn't
 
 The Westminster Civic Pulse (WCP) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
 
