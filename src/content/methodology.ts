@@ -9,6 +9,7 @@ export const methodology = {
   title: "Methodology",
   build: {
     label: "How the WCP is built",
+    text: "The Westminster Civic Pulse is built from a short anonymous survey of young people (aged 16-18) in Westminster. Each dimension is measured by a set of questions and respondents are converted into a score from 0 to 100.\n\nScoring: agreement/trust questions use a five-point scale. Knowledge questions are marked correct or incorrect. Any negatively worded questions are reverse-scored so that a higher number means stronger civic engagement on that dimension.\n\nDimension scores: each respondent’s answers are averaged within each dimension, then rescaled from 0 to 100.\n\nOverall index: the overall score given to each respondent is the equal-weighted average of the dimension scores. Equal weighting is deliberately implemented so there is no way to rank which dimension matters the most.\n\nWard-level results: respondent scores are grouped by ward and averaged. Wards with fewer than 10 responses are not published individually to ensure anonymity and avoid unreliability.\n\nThe methodology (including question wording and scoring rules) is published so that it can be scrutinised by anybody.",
     comingSoon: "Details of how survey answers become ward scores are coming soon.",
   },
   survey: {
@@ -25,16 +26,26 @@ export const methodology = {
       "The survey is for 16-18 year olds.",
     ],
     pending: [
-      { label: "Data retention", comingSoon: "How long responses are kept is coming soon." },
-      { label: "Access to responses", comingSoon: "Who can access responses is coming soon." },
+      {
+        label: "Data retention",
+        text: "",
+        comingSoon: "How long responses are kept is coming soon.",
+      },
+      {
+        label: "Access to responses",
+        text: "Who sees individual responses?\nOnly the project lead – responses are anonymous and never linked to a name or address.\n\nWhat are my rights?\nUnder UK data protection law, you have rights over your personal data, including to ask what we hold and request deletion. Because the survey is anonymous, we are usually unable to identify which responses are yours so we cannot withdraw them after submission. You are able to stop at any point before submitting and nothing is saved.\n\nWhat does the involvement of partner organisations look like?\nStakeholders such as youth organisations and WCC receive only published, aggregated findings, rather than raw data.\n\nWho do I contact about questions or concerns?\nContact contact@civicpulse.org.uk . If you are unhappy with how your data has been handled, you can complain to the Information Commissioner’s Office (ico.org.uk).",
+        comingSoon: "Who can access responses is coming soon.",
+      },
       {
         label: "Reporting results",
+        text: "Results are reported at ward level and for Westminster overall, always as aggregated figures.\n\nNo individual or group small enough to risk identification is ever singled out. Results for small groups/wards are suppressed or combined.\n\nFindings are published on this website, with the full methodology and number of responses behind each figure.\n\nResults are presented as a snapshot of the young people who responded, not as definitive facts about all young people in Westminster. Differences between wards are reported with appropriate caution.\n\nAny corrections to published results will be noted openly.",
         comingSoon: "How results will be reported is coming soon.",
       },
     ],
   },
   limitations: {
     label: "Limitations",
+    text: "We think it is important to be transparent about what this index does and does not show.\n\nIt is not a representative sample: respondents choose tot take part, so those who answer are likely to be more interested in politics than those who do not.\n\nSmall numbers at ward level: some wards will have few responses due to sample constraints, making ward comparisons less reliable than the borough-wide picture.\n\nSelf-reported data: people may overstate participation of knowledge, or answer in a way they feel looks best.\n\nSimplified measurement: civic life is highly complex. A short survey cannot capture every form of participation, particularly informal or online activism.\n\nChoices in design: question wording, equal weighting and choice of dimensions all shape results. Other reasonable choices would produce somewhat different scores.\n\nA snapshot in time: the index shows engagement at one point in time, and cannot show causes/effects until repeated over time.",
     comingSoon: "The known limitations of the WCP are coming soon.",
   },
   scope: {

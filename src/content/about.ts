@@ -88,7 +88,7 @@ export const about = {
     name: "Sophia Fox",
     role: "Project lead",
     /** Empty until Sophia supplies a bio. Renders "Coming soon". */
-    bio: "",
+    bio: "I’m Sophia, a sixth-form student living in Westminster studying Politics, Economics, History, and Maths at A-level. I captain my school’s debating team, run the debate club, and the Politics society, so I have seen how much young people have to say when they are given a platform for engagement.\n\nThe Westminster Civic Pulse was born out of frustration. In my Politics curriculum, young people are often described in broad terms, such as apathetic or disengaged. However, I found that there is very little local, evidence-based data about how younger citizens actually relate to politics. With this in mind, I am looking to measure it properly, and analyse it ward by ward in the borough where I live and study (and also the borough at the heart of British politics). This is an independent, student-led project.",
     bioComingSoon: "A short biography is coming soon.",
   },
   independence: {
