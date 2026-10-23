@@ -80,7 +80,13 @@ function AboutPage() {
             <p className="label mt-2 text-orange-deep">{about.team.role}</p>
             <div className="mt-6">
               {about.team.bio ? (
-                <p className="measure">{about.team.bio}</p>
+                <div className="flex flex-col gap-4">
+                  {about.team.bio.split("\n\n").map((para) => (
+                    <p key={para} className="measure">
+                      {para}
+                    </p>
+                  ))}
+                </div>
               ) : (
                 <ComingSoon>{about.team.bioComingSoon}</ComingSoon>
               )}

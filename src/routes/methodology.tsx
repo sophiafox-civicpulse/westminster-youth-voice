@@ -21,7 +21,7 @@ function MethodologyPage() {
 
       <Section labelledBy="build-title">
         <SectionIntro label={m.build.label} headingId="build-title" />
-        <ComingSoon>{m.build.comingSoon}</ComingSoon>
+        <Paras text={m.build.text} />
       </Section>
 
       <Section tone="white" className="border-y border-navy" labelledBy="survey-title">
@@ -49,7 +49,11 @@ function MethodologyPage() {
             {m.ethics.pending.map((p) => (
               <div key={p.label}>
                 <h3 className="font-sans text-lg font-semibold text-navy">{p.label}</h3>
-                <ComingSoon className="mt-3">{p.comingSoon}</ComingSoon>
+                {p.text ? (
+                  <Paras text={p.text} className="mt-3" />
+                ) : (
+                  <ComingSoon className="mt-3">{p.comingSoon}</ComingSoon>
+                )}
               </div>
             ))}
           </div>
@@ -58,7 +62,7 @@ function MethodologyPage() {
 
       <Section className="border-t border-navy" labelledBy="limitations-title">
         <SectionIntro label={m.limitations.label} headingId="limitations-title" />
-        <ComingSoon>{m.limitations.comingSoon}</ComingSoon>
+        <Paras text={m.limitations.text} />
       </Section>
 
       <Section tone="white" className="border-t border-navy" labelledBy="scope-title">
@@ -74,5 +78,17 @@ function MethodologyPage() {
         )}
       </Section>
     </main>
+  );
+}
+
+function Paras({ text, className }: { text: string; className?: string }) {
+  return (
+    <div className={`flex max-w-[66ch] flex-col gap-4 text-lg leading-relaxed ${className ?? ""}`}>
+      {text.split("\n\n").map((para) => (
+        <p key={para} className="whitespace-pre-line">
+          {para}
+        </p>
+      ))}
+    </div>
   );
 }
