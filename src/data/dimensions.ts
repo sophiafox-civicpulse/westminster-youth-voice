@@ -51,7 +51,7 @@ export const dimensions: readonly Dimension[] = [
     number: "05",
     name: "Access to opportunity",
     description:
-      "This measures how much confidence young people have in decision-making bodies. We ask respondents to rate their trust in Parliament, Westminster City Council, political parties, police, the courts, and the media. Trust and distrust are not interpreted as good and bad; instead, we feel that scepticism (if informed) can be healthy.",
+      "This dimension examines whether young people have real, practical routes into civic life rather than just a desire for engagement. We ask whether respondents know about local youth councils, volunteering schemes, community groups, and campaigns, and whether they feel as if these groups are accessible. We also ask about barriers such as time, not hearing about opportunities, or feeling unwelcome. Higher scores mean young people see more accessible routes into local decision-making. This dimension is especially useful for comparing words as opportunity can differ dramatically across neighbourhoods.",
   },
 ];
 
