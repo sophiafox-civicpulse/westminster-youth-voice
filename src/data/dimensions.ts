@@ -51,7 +51,7 @@ export const dimensions: readonly Dimension[] = [
     number: "05",
     name: "Access to opportunity",
     description:
-      "This dimension examines whether young people have real, practical routes into civic life rather than just a desire for engagement. We ask whether respondents know about local youth councils, volunteering schemes, community groups, and campaigns, and whether they feel as if these groups are accessible. We also ask about barriers such as time, not hearing about opportunities, or feeling unwelcome. Higher scores mean young people see more accessible routes into local decision-making. This dimension is especially useful for comparing words as opportunity can differ dramatically across neighbourhoods.",
+      "This dimension examines whether young people have real, practical routes into civic life rather than just a desire for engagement. We ask whether respondents know about local youth councils, volunteering schemes, community groups, and campaigns, and whether they feel as if these groups are accessible. We also ask about barriers such as time, not hearing about opportunities, or feeling unwelcome. Higher scores mean young people see more accessible routes into local decision-making. This dimension is especially useful for comparing wards as opportunity can differ dramatically across neighbourhoods.",
   },
 ];
 
