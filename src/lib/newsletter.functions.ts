@@ -10,6 +10,7 @@ import {
   issueFormToken,
   recordHit,
 } from "./security.server";
+import { addUpdatesContact } from "./email.server";
 import { getServiceClient } from "./supabase.server";
 
 // The "Project updates" sign-up at the foot of every page. The same
@@ -82,5 +83,7 @@ export const subscribeToUpdates = createServerFn({ method: "POST" })
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("newsletter", key);
+    // New on the list (not a repeat): add it to Resend too. Logged if it fails.
+    if (!error) await addUpdatesContact(parsed.data.email);
     return { ok: true };
   });

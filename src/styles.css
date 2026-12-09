@@ -572,7 +572,8 @@
     transform-origin: left;
   }
 
-  .nav-link[aria-current="page"]::after {
+  .nav-link[aria-current="page"]::after,
+  .nav-link.nav-group-active::after {
     transform: scaleX(1);
     background: var(--orange);
   }

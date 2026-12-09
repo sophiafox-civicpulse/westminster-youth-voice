@@ -27,6 +27,7 @@ export function WardGrid({
   columns = "responsive",
   cascade = false,
   interactive = true,
+  muted = false,
   className,
   label,
 }: {
@@ -48,6 +49,11 @@ export function WardGrid({
    * between the visitor and the page's main actions.
    */
   interactive?: boolean;
+  /**
+   * Names only, greyed out, no scores or "no data" marks: the Impact page,
+   * where ward data is shared with partners on request.
+   */
+  muted?: boolean;
   className?: string;
   /** Accessible name for the list. */
   label: string;
@@ -61,11 +67,14 @@ export function WardGrid({
         columns === "responsive" && "md:grid-cols-6",
         columns === "four" && "md:grid-cols-4",
         cascade && "hero-cascade",
+        muted && "opacity-40",
         className,
       )}
     >
       {wards.map((ward, index) => {
-        const state = states?.[ward.id] ?? { kind: "empty" };
+        const state: WardTileState = muted
+          ? { kind: "empty" }
+          : (states?.[ward.id] ?? { kind: "empty" });
         const hasData = state.kind === "score";
         const step = hasData ? scoreStep(state.score) : 0;
         return (
@@ -75,8 +84,9 @@ export function WardGrid({
             tabIndex={hasData && interactive ? 0 : undefined}
             className={cn(
               "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-[background-color,color,box-shadow] duration-300 ease-[var(--ease-out-soft)] md:min-h-[96px] md:p-3",
-              "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
-              hasData ? STEP_CLASSES[step] : "hatch text-navy",
+              !muted &&
+                "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
+              hasData ? STEP_CLASSES[step] : muted ? "text-navy" : "hatch text-navy",
             )}
           >
             <span className="ward-name font-display text-[0.8125rem] font-semibold uppercase leading-[1.1] tracking-[0.06em] hyphens-auto [overflow-wrap:anywhere]">
@@ -95,7 +105,7 @@ export function WardGrid({
                 <span className="sr-only">: </span>
                 {state.label}
               </span>
-            ) : (
+            ) : muted ? null : (
               <span className="font-display text-xl leading-none">
                 <span aria-hidden="true">—</span>
                 <span className="sr-only">: no data yet</span>

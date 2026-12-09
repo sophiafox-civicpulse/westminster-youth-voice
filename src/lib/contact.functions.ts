@@ -9,6 +9,7 @@ import {
   issueFormToken,
   recordHit,
 } from "./security.server";
+import { emailContactMessage } from "./email.server";
 import { getServiceClient } from "./supabase.server";
 
 const FORM = "contact-form";
@@ -75,5 +76,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("contact", key);
+    // Saved; now also email it to the inbox. A failure here is logged only.
+    await emailContactMessage(v);
     return { ok: true };
   });

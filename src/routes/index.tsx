@@ -96,7 +96,22 @@ function HomePage() {
         </section>
       )}
 
-      <Section labelledBy="measure-title">
+      <Section labelledBy="what-we-do-title">
+        <SectionIntro label={home.whatWeDo.label} headingId="what-we-do-title" />
+        <ol role="list" className="grid gap-6 md:grid-cols-3">
+          {home.whatWeDo.items.map((item, i) => (
+            <li key={item.name} className="flex flex-col gap-4 border-t-4 border-navy pt-6">
+              <span className="display tabular text-4xl text-orange-deep" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-sans text-2xl font-semibold text-navy">{item.name}</h3>
+              <p className="text-lg leading-relaxed text-ink">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section tone="white" className="border-y border-navy" labelledBy="measure-title">
         <SectionIntro
           label={home.measure.label}
           heading={home.measure.heading}

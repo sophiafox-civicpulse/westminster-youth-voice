@@ -120,6 +120,22 @@ function wwwRedirect(request: Request): Response | null {
   return Response.redirect(url.toString(), 301);
 }
 
+// Pages renamed in December 2026 (Civic Pulse repositioning). Old links keep
+// working: each old path, with or without a trailing slash, moves
+// permanently to its new one, query string kept.
+const movedPaths: Record<string, string> = {
+  "/survey": "/get-involved",
+  "/findings": "/impact",
+};
+
+function movedPathRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const target = movedPaths[url.pathname.replace(/\/+$/, "") || "/"];
+  if (!target) return null;
+  url.pathname = target;
+  return Response.redirect(url.toString(), 301);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const startedAt = Date.now();
@@ -130,6 +146,8 @@ export default {
     const url = new URL(request.url);
     const redirect = wwwRedirect(request);
     if (redirect) return finish(redirect);
+    const moved = movedPathRedirect(request);
+    if (moved) return finish(moved);
     if (url.pathname === "/healthz") return finish(healthResponse());
 
     try {

@@ -62,9 +62,9 @@ async function verify() {
   const routes = [
     "/",
     "/about",
-    "/survey",
+    "/get-involved",
     "/methodology",
-    "/findings",
+    "/impact",
     "/partners",
     "/contact",
     "/privacy",

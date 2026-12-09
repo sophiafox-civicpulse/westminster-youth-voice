@@ -277,7 +277,7 @@ export function NewsletterSignup() {
                 </label>
                 <p id="updates-adult-hint" className="text-sm text-navy">
                   {copy.audience}{" "}
-                  <Link to="/findings" className="text-link">
+                  <Link to="/get-involved" className="text-link">
                     {copy.audienceLink}
                   </Link>
                   .

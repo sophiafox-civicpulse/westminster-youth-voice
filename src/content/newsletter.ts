@@ -6,16 +6,16 @@
 // contact address, using the list in /admin → Subscribers.
 
 export const newsletter = {
-  label: "Project updates",
+  label: "Get updates from Civic Pulse",
   lead: "Occasional emails with project news, including when ward-level findings are published.",
   fields: {
     email: "Email address",
     adult: "I'm 18 or over",
   },
-  /** Followed by a link to the Findings page. */
+  /** Followed by a link to the engagement platform (/get-involved). */
   audience:
-    "This list is for adults and organisations. If you're under 18, the findings will be published on our",
-  audienceLink: "Findings page",
+    "This list is for adults and organisations. If you're 16–18, the best way to get involved is through our",
+  audienceLink: "engagement platform",
   submit: "Sign up",
   submitting: "Signing up…",
   /** Followed by a link to the privacy page. */

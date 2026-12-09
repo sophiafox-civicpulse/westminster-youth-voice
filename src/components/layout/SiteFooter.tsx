@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
-import { buttons, footer, navigation, nonAffiliation } from "@/content/shared";
+import { buttons, footer, navigationLinks, nonAffiliation } from "@/content/shared";
 import { hasValue, site, type SocialLinks } from "@/data/site";
 import { ICON_STROKE } from "../icons";
 import { NewsletterSignup } from "../NewsletterSignup";
@@ -99,7 +99,7 @@ export function SiteFooter() {
             </Link>
             <nav aria-label="Footer">
               <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:flex lg:gap-x-6">
-                {navigation.map((item) => (
+                {navigationLinks.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
@@ -120,12 +120,13 @@ export function SiteFooter() {
               </ul>
             </nav>
           </div>
-          <p className="mt-10 max-w-[72ch] border-t border-navy pt-6 text-sm leading-relaxed text-ink">
-            {nonAffiliation}
-          </p>
-          <p className="mt-4 text-sm text-ink tabular">
-            © {new Date().getFullYear()} {site.siteName}
-          </p>
+          {/* Divider, statement and copyright run the full content width. */}
+          <div className="mt-10 border-t border-navy pt-6">
+            <p className="text-sm leading-relaxed text-ink">{nonAffiliation}</p>
+            <p className="mt-4 text-sm text-ink tabular">
+              © {new Date().getFullYear()} {site.siteName}. {footer.rights}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
