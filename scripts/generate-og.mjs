@@ -13,7 +13,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = resolve(import.meta.dirname, "..");
-const mark = readFileSync(join(root, "public/brand/wcpi-mark-reversed.svg"), "utf8");
+const mark = readFileSync(join(root, "public/brand/civic-pulse-mark-reversed.svg"), "utf8");
 const out = join(root, "public/og.png");
 
 const html = `<!doctype html>
@@ -41,7 +41,7 @@ const candidates = [
 const chrome = candidates.find((p) => existsSync(p));
 if (!chrome) throw new Error("No Chrome found. Set CHROME_PATH.");
 
-const dir = mkdtempSync(join(tmpdir(), "wcpi-og-"));
+const dir = mkdtempSync(join(tmpdir(), "civic-pulse-og-"));
 const file = join(dir, "og.html");
 writeFileSync(file, html);
 execFileSync(chrome, [

@@ -79,7 +79,7 @@ export const subscribeToUpdates = createServerFn({ method: "POST" })
       if (error.message?.includes("newsletter_rate_limited")) {
         return fail(429, { ok: false, code: "rate-limited" });
       }
-      console.error("[wcpi] newsletter insert failed:", error.code, error.message);
+      console.error("[civic-pulse] newsletter insert failed:", error.code, error.message);
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("newsletter", key);

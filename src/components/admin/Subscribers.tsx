@@ -55,7 +55,7 @@ export function Subscribers() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `wcpi-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `civic-pulse-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setStatus("CSV downloaded.");

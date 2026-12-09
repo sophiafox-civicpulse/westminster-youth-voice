@@ -129,7 +129,7 @@ export function SiteHeader() {
         <div className="container-site flex h-[68px] items-center justify-between gap-4">
           <Link to="/" className="flex min-h-11 shrink-0 items-center gap-3 no-underline">
             <img
-              src="/brand/wcpi-mark.svg"
+              src="/brand/civic-pulse-mark.svg"
               alt=""
               width={38}
               height={38}

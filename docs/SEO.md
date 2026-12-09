@@ -139,7 +139,7 @@ Then:
 1. **Sitemaps** → submit `sitemap.xml`. The full address is
    `https://www.civicpulse.org.uk/sitemap.xml`.
 2. **URL inspection** → paste `https://www.civicpulse.org.uk/` → **Request
-   indexing**. Do the same for `/about` and `/survey`.
+   indexing**. Do the same for `/about` and `/get-involved`.
 3. After a few days, check **Pages** (indexing) for errors.
 
 ### 3. Bing Webmaster Tools (optional, 2 minutes)
@@ -162,4 +162,4 @@ through **links**, not search:
 
 Every one of those links also helps search engines trust the site sooner. When
 someone agrees to partner, ask them to link to `www.civicpulse.org.uk`, or
-to `/survey` for schools.
+to `/get-involved` for schools.

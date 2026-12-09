@@ -93,7 +93,7 @@ export function SiteFooter() {
         <div className="container-site py-12 lg:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <Link to="/" className="inline-flex shrink-0 items-center gap-3 self-start">
-              <img src="/brand/wcpi-mark.svg" alt="" width={48} height={48} />
+              <img src="/brand/civic-pulse-mark.svg" alt="" width={48} height={48} />
               <span className="display text-[2rem] text-navy">{site.shortName}</span>
               <span className="sr-only">home</span>
             </Link>

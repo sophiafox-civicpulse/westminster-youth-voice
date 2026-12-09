@@ -21,7 +21,7 @@ export const getPublishedPartners = createServerFn({ method: "GET" }).handler(
       .order("sort_order")
       .order("name");
     if (error) {
-      console.error("[wcpi] partners read failed:", error.message);
+      console.error("[civic-pulse] partners read failed:", error.message);
       return [];
     }
     return (data ?? []).map((p) => ({
@@ -44,7 +44,7 @@ export const getLatestUpdate = createServerFn({ method: "GET" }).handler(
       .eq("published", true)
       .maybeSingle();
     if (error) {
-      console.error("[wcpi] latest update read failed:", error.message);
+      console.error("[civic-pulse] latest update read failed:", error.message);
       return null;
     }
     return (data as LatestUpdate | null) ?? null;

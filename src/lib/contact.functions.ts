@@ -72,7 +72,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       message: v.message,
     });
     if (error) {
-      console.error("[wcpi] contact insert failed:", error.code, error.message);
+      console.error("[civic-pulse] contact insert failed:", error.code, error.message);
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("contact", key);

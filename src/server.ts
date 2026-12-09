@@ -105,7 +105,7 @@ function healthResponse(): Response {
   return Response.json(
     {
       status: "ok",
-      service: "wcpi-web",
+      service: "civic-pulse-web",
       checkedAt: new Date().toISOString(),
     },
     { headers: { "cache-control": "no-store" } },
@@ -156,7 +156,7 @@ export default {
       return finish(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(
-        "[wcpi] request failed",
+        "[civic-pulse] request failed",
         JSON.stringify({ requestId, method: request.method, pathname: url.pathname }),
         error,
       );

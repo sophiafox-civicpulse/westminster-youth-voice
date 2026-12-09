@@ -56,7 +56,7 @@ async function withAdmin<T>(
   const valid =
     Boolean(expected) && given.length > 0 && (await constantTimeEqual(given, expected!));
   if (!valid) {
-    if (!expected) console.warn("[wcpi] ADMIN_PASSKEY is not set; /admin is locked.");
+    if (!expected) console.warn("[civic-pulse] ADMIN_PASSKEY is not set; /admin is locked.");
     await recordHit("admin-fail", key);
     await sleep(FAIL_DELAY_MS);
     return fail(401, "unauthorised");
@@ -67,7 +67,10 @@ async function withAdmin<T>(
   try {
     return await action(db);
   } catch (error) {
-    console.error("[wcpi] admin action failed:", error instanceof Error ? error.message : error);
+    console.error(
+      "[civic-pulse] admin action failed:",
+      error instanceof Error ? error.message : error,
+    );
     return fail(500, "error");
   }
 }
@@ -85,7 +88,7 @@ const asObject = (d: unknown) =>
 
 function dbError<T>(error: { message: string } | null): AdminResult<T> | null {
   if (!error) return null;
-  console.error("[wcpi] admin query failed:", error.message);
+  console.error("[civic-pulse] admin query failed:", error.message);
   return fail(500, "error");
 }
 
@@ -279,7 +282,7 @@ function toPartner(row: Omit<Partner, "logoUrl">): Partner {
 
 async function removeLogo(db: SupabaseClient, path: string, context: string): Promise<void> {
   const { error } = await db.storage.from(LOGO_BUCKET).remove([path]);
-  if (error) console.error(`[wcpi] ${context}:`, error.message);
+  if (error) console.error(`[civic-pulse] ${context}:`, error.message);
 }
 
 export const adminListPartners = createServerFn({ method: "POST" })
@@ -403,7 +406,7 @@ export const adminUploadLogo = createServerFn({ method: "POST" })
         .from(LOGO_BUCKET)
         .upload(path, bytes, { contentType: type, upsert: false, cacheControl: "31536000" });
       if (uploadError) {
-        console.error("[wcpi] logo upload failed:", uploadError.message);
+        console.error("[civic-pulse] logo upload failed:", uploadError.message);
         return fail(500, "error");
       }
       const { data: saved, error } = await db

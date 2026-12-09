@@ -86,7 +86,7 @@ export function parseFindings(text: string): {
 
     const drop = (reason: string) => {
       dropped.push({ line: lineNo, reason });
-      warn(`[wcpi] findings.csv line ${lineNo} dropped: ${reason}`);
+      warn(`[civic-pulse] findings.csv line ${lineNo} dropped: ${reason}`);
     };
 
     const [wardId = "", dimensionId = "", scoreText = "", nText = "", period = ""] = cells;
@@ -105,7 +105,7 @@ export function parseFindings(text: string): {
     seen.add(key);
     if (n < MIN_RESPONDENTS) {
       warn(
-        `[wcpi] findings.csv line ${lineNo}: ${wardId} / ${dimensionId} has n=${n}, below ${MIN_RESPONDENTS}; showing "${NOT_ENOUGH_RESPONSES}".`,
+        `[civic-pulse] findings.csv line ${lineNo}: ${wardId} / ${dimensionId} has n=${n}, below ${MIN_RESPONDENTS}; showing "${NOT_ENOUGH_RESPONSES}".`,
       );
     }
     rows.push({ wardId, dimensionId, score, n, period });

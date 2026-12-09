@@ -38,12 +38,12 @@ async function resend(path: string, body: unknown): Promise<boolean> {
     });
     if (!res.ok) {
       // Never log the body we sent: it holds the visitor's details.
-      console.error(`[wcpi] resend ${path} failed: ${res.status}`);
+      console.error(`[civic-pulse] resend ${path} failed: ${res.status}`);
       return false;
     }
     return true;
   } catch (error) {
-    console.error(`[wcpi] resend ${path} failed:`, (error as Error).name);
+    console.error(`[civic-pulse] resend ${path} failed:`, (error as Error).name);
     return false;
   }
 }

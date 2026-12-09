@@ -93,7 +93,7 @@ function AboutPage() {
             </div>
           </div>
           <img
-            src="/brand/wcpi-mark-detailed.svg"
+            src="/brand/civic-pulse-mark-detailed.svg"
             alt=""
             width={200}
             height={200}
