@@ -35,3 +35,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Herdy's private notes, briefs and patches: never in git
+_internal/
