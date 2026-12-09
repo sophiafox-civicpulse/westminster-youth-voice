@@ -57,7 +57,7 @@ function AboutPage() {
         <span className="section-rule mt-3" aria-hidden="true" />
         <h2
           id="question-title"
-          className="display-sentence mt-6 max-w-[20ch] text-[2.25rem] text-paper md:text-[3rem]"
+          className="display-sentence mt-6 text-[2.25rem] text-paper md:text-[3rem]"
         >
           {about.question.text}
         </h2>

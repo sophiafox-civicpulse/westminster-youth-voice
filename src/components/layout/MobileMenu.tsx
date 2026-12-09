@@ -115,7 +115,7 @@ export function MobileMenu({
         <div className="menu-stagger shrink-0 px-4 pb-10 md:px-8">
           <div style={order(navigation.length + 1)}>
             <PillLink to="/survey" onClick={onNavigate} className="w-full">
-              {buttons.takeSurvey}
+              {buttons.getInvolved}
             </PillLink>
           </div>
         </div>

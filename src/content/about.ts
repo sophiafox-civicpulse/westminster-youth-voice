@@ -31,7 +31,7 @@ export const generalElectionTurnout: SourcedFigure & { constituency: string } = 
 const opening = "Despite Westminster operating as the heart of political activity in Britain";
 
 const rest =
-  "Civic Pulse is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
+  "Civic Pulse is an independent youth platform built for Westminster, working with 16–18 year olds across the borough's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
 
 export type IntroPart = { text: string; source?: { name: string; url: string } };
 
@@ -75,11 +75,11 @@ export function aboutIntro(): IntroPart[] {
 }
 
 export const about = {
-  title: "About the project",
-  subtitle: "An independent research project",
+  title: "About us",
+  subtitle: "An independent youth platform, built for Westminster.",
   question: { label: "The question", text: coreQuestion },
   dimensions: {
-    label: "What we measure",
+    label: "What we focus on",
     heading: "Five dimensions",
     comingSoon: "Descriptions of each dimension are coming soon.",
   },
@@ -96,7 +96,7 @@ export const about = {
     text: nonAffiliation,
   },
   brief: {
-    label: "Project brief",
-    comingSoon: "A one-page project brief will be available to download here.",
+    label: "One-pager",
+    comingSoon: "Our one-pager will be available to download here.",
   },
 };

@@ -18,7 +18,7 @@ export const dataCollectionStage = hasValue(site.surveyUrl)
  * description. Do not shorten or soften it.
  */
 export const nonAffiliation =
-  "Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
+  "Civic Pulse is an independent youth platform built for Westminster. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
 
 /** Sophia's core question, in her framing. */
 export const coreQuestion =
@@ -46,7 +46,7 @@ export const surveySections = [
 ] as const;
 
 export const navigation = [
-  { label: "About", to: "/about" },
+  { label: "About us", to: "/about" },
   { label: "Survey", to: "/survey" },
   { label: "Methodology", to: "/methodology" },
   { label: "Findings", to: "/findings" },
@@ -56,10 +56,12 @@ export const navigation = [
 
 export const buttons = {
   takeSurvey: "Take the survey",
+  getInvolved: "Get involved",
+  makeDifference: "Make a difference",
   surveyOpeningSoon: "Survey opening soon",
   surveyLinkNote: "The survey link will be published here.",
-  downloadBrief: "Download the project brief",
-  briefComingSoon: "Project brief coming soon",
+  downloadBrief: "Download our one-pager",
+  briefComingSoon: "One-pager coming soon",
   getInTouch: "Get in touch",
   contactForm: "Contact form",
 };
@@ -71,6 +73,7 @@ export const footer = {
     "Civic Pulse would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
   workWithUsAction: "Partner with us",
   privacyLink: "Privacy",
+  rights: "All rights reserved.",
   followLabel: "Follow",
 };
 

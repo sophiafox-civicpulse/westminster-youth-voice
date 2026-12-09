@@ -30,7 +30,7 @@ function FindingsPage() {
 
   return (
     <main id="main" tabIndex={-1}>
-      <PageHeader title={findings.title} subtitle={findings.subtitle} />
+      <PageHeader title={findings.title} />
 
       <Section labelledBy="wards-title">
         <p className="mb-12 max-w-[60ch] text-lg leading-relaxed md:text-xl">{findings.status}</p>

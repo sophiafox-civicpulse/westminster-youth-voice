@@ -7,19 +7,19 @@ export const home = {
    * Sophia's headline, exactly as supplied. The design shows the part before
    * the colon as a small label and the part after it as the display headline.
    */
-  headline: "Civic Pulse: mapping youth engagement across 18 wards.",
+  headline: "Civic Pulse: Connecting young people with the people who make policy",
   subheading:
-    "Civic Pulse is building the first ward-by-ward measure of how young people aged 16-18 experience local democracy. Across the borough, we aim to help schools, youth organisations, and the council understand where youth engagement is operating effectively, and where more support is needed.",
+    "Civic Pulse is a youth-led platform built for Westminster. We make sure 16–18 year olds' views reach councillors, council officers and policymakers.",
   actions: {
-    primary: { label: "Take the survey", to: "/survey" },
-    secondary: { label: "About the project", to: "/about" },
+    primary: { label: "Get involved", to: "/survey" },
+    secondary: { label: "About us", to: "/about" },
   },
 
   measure: {
-    label: "What we measure",
+    label: "What we focus on",
     heading: "Five dimensions",
     comingSoon: "Descriptions of each dimension are coming soon.",
-    linkLabel: "About the project",
+    linkLabel: "About us",
   },
 
   question: {

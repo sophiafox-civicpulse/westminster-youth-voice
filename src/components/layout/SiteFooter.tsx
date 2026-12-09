@@ -120,12 +120,13 @@ export function SiteFooter() {
               </ul>
             </nav>
           </div>
-          <p className="mt-10 max-w-[72ch] border-t border-navy pt-6 text-sm leading-relaxed text-ink">
-            {nonAffiliation}
-          </p>
-          <p className="mt-4 text-sm text-ink tabular">
-            © {new Date().getFullYear()} {site.siteName}
-          </p>
+          {/* Divider, statement and copyright run the full content width. */}
+          <div className="mt-10 border-t border-navy pt-6">
+            <p className="text-sm leading-relaxed text-ink">{nonAffiliation}</p>
+            <p className="mt-4 text-sm text-ink tabular">
+              © {new Date().getFullYear()} {site.siteName}. {footer.rights}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

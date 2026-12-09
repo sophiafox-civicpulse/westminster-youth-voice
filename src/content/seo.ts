@@ -2,33 +2,34 @@
 // under 160 characters except Home's, which carries the full non-affiliation
 // statement (see docs/SEO.md).
 
-import { dataCollectionStage, nonAffiliation } from "./shared";
+import { nonAffiliation } from "./shared";
 
 export const seo = {
   home: {
-    title: "Civic Pulse — independent youth research",
+    title: "Civic Pulse — independent youth platform for Westminster",
     description: nonAffiliation,
     ogDescription:
-      "Independent research on how 16-18 year olds across Westminster's 18 wards engage with local democracy. Not affiliated with the council or Parliament.",
+      "A youth-led platform built for Westminster, making sure 16–18 year olds' views reach councillors, council officers and policymakers.",
   },
   about: {
-    page: "About the project",
+    page: "About us",
     description:
-      "An independent research project measuring how 16-18 year olds across Westminster's 18 wards engage with local democracy, and who is behind it.",
+      "Civic Pulse is an independent youth platform built for Westminster, working with 16–18 year olds across the borough's 18 wards. Who is behind it.",
   },
   survey: {
-    page: "Take the survey",
+    page: "Engagement platform",
     description:
-      "A five-minute anonymous survey for 16-18 year olds who live in Westminster, about local politics, taking action, your voice and getting involved.",
+      "A direct line to decision-makers for 16–18 year olds who live in Westminster. Contributions are anonymous and taking part is voluntary.",
   },
   methodology: {
     page: "Methodology",
     description:
-      "How Civic Pulse is built, the four survey sections, ethics and safeguarding, and what Civic Pulse does and doesn't measure.",
+      "How Civic Pulse works, the four areas of the engagement platform, ethics and safeguarding, and what Civic Pulse focuses on.",
   },
   findings: {
     page: "Findings",
-    description: `Ward-level findings for Westminster's 18 wards will appear here once enough survey responses are in. ${dataCollectionStage}`,
+    description:
+      "Ward-level findings for Westminster's 18 wards will appear here once enough survey responses are in.",
   },
   partners: {
     page: "Partners",

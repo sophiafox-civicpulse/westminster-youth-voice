@@ -76,7 +76,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <PillLink to="/survey" className="hidden lg:inline-flex">
-              {buttons.takeSurvey}
+              {buttons.getInvolved}
             </PillLink>
             <button
               ref={menuButton}

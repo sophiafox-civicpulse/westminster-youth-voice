@@ -15,12 +15,12 @@ export const Route = createFileRoute("/survey")({
   component: SurveyPage,
 });
 
-function SurveyAction() {
+function SurveyAction({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-start gap-3">
       <ExternalAction
         href={site.surveyUrl}
-        label={buttons.takeSurvey}
+        label={label}
         disabledLabel={buttons.surveyOpeningSoon}
       />
       {!hasValue(site.surveyUrl) && <p className="text-navy">{buttons.surveyLinkNote}</p>}
@@ -37,7 +37,7 @@ function SurveyPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <p className="text-lg leading-relaxed md:text-xl lg:col-span-7">{survey.intro}</p>
           <div className="lg:col-span-4 lg:col-start-9">
-            <SurveyAction />
+            <SurveyAction label={buttons.makeDifference} />
           </div>
         </div>
       </Section>
@@ -85,7 +85,7 @@ function SurveyPage() {
 
       <Section className="border-t border-navy" labelledBy="start-title">
         <SectionIntro label={survey.start.label} headingId="start-title" />
-        <SurveyAction />
+        <SurveyAction label={buttons.getInvolved} />
       </Section>
     </main>
   );
