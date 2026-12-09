@@ -6,7 +6,7 @@ import { dataCollectionStage, nonAffiliation } from "./shared";
 
 export const seo = {
   home: {
-    title: "Westminster Civic Pulse — independent youth research",
+    title: "Civic Pulse — independent youth research",
     description: nonAffiliation,
     ogDescription:
       "Independent research on how 16-18 year olds across Westminster's 18 wards engage with local democracy. Not affiliated with the council or Parliament.",
@@ -24,7 +24,7 @@ export const seo = {
   methodology: {
     page: "Methodology",
     description:
-      "How the WCP is built, the four survey sections, ethics and safeguarding, and what the WCP does and doesn't measure.",
+      "How Civic Pulse is built, the four survey sections, ethics and safeguarding, and what Civic Pulse does and doesn't measure.",
   },
   findings: {
     page: "Findings",
@@ -33,12 +33,12 @@ export const seo = {
   partners: {
     page: "Partners",
     description:
-      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council could work with the WCP.",
+      "How schools, youth organisations, councillors, council officers and the Westminster Youth Council could work with Civic Pulse.",
   },
   contact: {
     page: "Contact",
     description:
-      "Contact the Westminster Civic Pulse: for councillors, council officers, schools, youth organisations and the press.",
+      "Contact Civic Pulse: for councillors, council officers, schools, youth organisations and the press.",
   },
   privacy: {
     page: "Privacy",

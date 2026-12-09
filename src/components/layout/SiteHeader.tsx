@@ -56,9 +56,6 @@ export function SiteHeader() {
             />
             <span className="h-9 w-px bg-navy" aria-hidden="true" />
             <span className="display text-[1.875rem] leading-none text-navy">{site.shortName}</span>
-            <span className="label hidden max-w-[24ch] text-[0.6875rem] leading-[1.25] text-navy min-[480px]:block lg:hidden xl:block">
-              {site.siteName}
-            </span>
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

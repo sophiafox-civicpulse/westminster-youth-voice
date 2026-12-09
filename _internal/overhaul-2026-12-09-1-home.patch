@@ -1,0 +1,116 @@
+diff --git a/src/content/home.ts b/src/content/home.ts
+index efd231e..acc9952 100644
+--- a/src/content/home.ts
++++ b/src/content/home.ts
+@@ -14,7 +14,6 @@ export const home = {
+     primary: { label: "Take the survey", to: "/survey" },
+     secondary: { label: "About the project", to: "/about" },
+   },
+-  wardLegend: "18 wards · Awaiting data",
+ 
+   measure: {
+     label: "What we measure",
+diff --git a/src/routes/index.tsx b/src/routes/index.tsx
+index 5823a78..2e58327 100644
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -6,12 +6,9 @@ import { home } from "@/content/home";
+ import { buttons } from "@/content/shared";
+ import { isLineShown } from "@/content/types";
+ import { DimensionTiles } from "@/components/DimensionTiles";
+-import { ICON_STROKE, LocationPin } from "@/components/icons";
++import { ICON_STROKE } from "@/components/icons";
+ import { PillLink } from "@/components/Pill";
+ import { Section, SectionIntro } from "@/components/Section";
+-import { WardGrid, WardScaleLegend } from "@/components/WardGrid";
+-import { dimensions } from "@/data/dimensions";
+-import { findingsData, tileStates } from "@/lib/findings";
+ import { getLatestUpdate } from "@/lib/public.functions";
+ 
+ export const Route = createFileRoute("/")({
+@@ -33,9 +30,6 @@ function HomePage() {
+   // Sophia's headline, split at the colon: the label above, the display line below.
+   const [label = "", headline = ""] = home.headline.split(": ");
+   const update = Route.useLoaderData();
+-  // When findings exist, the hero grid becomes the heatmap for the first
+-  // dimension with data. Nothing about the layout changes.
+-  const heroDimension = dimensions.find((d) => d.id === findingsData.dimensionsWithData[0]);
+ 
+   return (
+     <main id="main" tabIndex={-1}>
+@@ -45,7 +39,7 @@ function HomePage() {
+       >
+         <div className="grid lg:flex-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto]">
+           {/* Navy block: label, display headline, orange rule. */}
+-          <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-6 lg:row-start-1 lg:pt-6 lg:pb-10">
++          <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-12 lg:row-start-1 lg:pt-6 lg:pb-10">
+             <h1 id="hero-title" className="hero-intro flex flex-col">
+               <span className="label text-paper">
+                 {label}
+@@ -56,9 +50,7 @@ function HomePage() {
+             </h1>
+           </div>
+ 
+-          {/* Subheading and actions. They come before the wards in the page so
+-              keyboard and screen-reader order matches phones, where they show
+-              first; from 1024px the grid places them full width below. */}
++          {/* Subheading and actions, full width below the navy block. */}
+           <div className="bg-paper lg:col-span-12 lg:row-start-2 lg:border-t lg:border-navy">
+             <div className="container-site py-10 md:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-6">
+               <p className="max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl lg:max-w-[68ch] lg:text-base">
+@@ -81,46 +73,6 @@ function HomePage() {
+               </div>
+             </div>
+           </div>
+-
+-          {/* The 18 wards, not yet measured. When scores arrive, these tiles fill. */}
+-          <div className="hero-pad-right bg-paper py-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:py-6">
+-            {/* Mobile only: from 768px the pin sits in the grid's last row. */}
+-            <div
+-              className="grid grid-cols-3 border-t border-l border-navy md:hidden"
+-              aria-hidden="true"
+-            >
+-              <div className="flex min-h-[84px] items-center justify-center border-r border-b border-navy text-navy">
+-                <LocationPin />
+-              </div>
+-              <div className="col-span-2 border-r border-b border-navy" />
+-            </div>
+-            <WardGrid
+-              wards={findingsData.wards}
+-              columns="four"
+-              cascade
+-              interactive={false}
+-              label={
+-                heroDimension
+-                  ? `Westminster's 18 wards: ${heroDimension.name}`
+-                  : "Westminster's 18 wards"
+-              }
+-              className="hero-wards border-t-0 md:border-t"
+-              {...(heroDimension
+-                ? {
+-                    states: tileStates(findingsData, heroDimension.id),
+-                    dimensionName: heroDimension.name,
+-                  }
+-                : {})}
+-            />
+-            {heroDimension ? (
+-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+-                <p className="label text-navy">{heroDimension.name}</p>
+-                <WardScaleLegend />
+-              </div>
+-            ) : (
+-              <p className="label mt-4 text-navy">{home.wardLegend}</p>
+-            )}
+-          </div>
+         </div>
+       </section>
+ 
+@@ -159,7 +111,7 @@ function HomePage() {
+         <span className="section-rule mt-3 bg-ink" aria-hidden="true" />
+         <h2
+           id="question-title"
+-          className="display-sentence mt-6 max-w-[20ch] text-[2.5rem] text-ink md:text-[3rem] lg:text-[3.5rem]"
++          className="display-sentence mt-6 text-[2.5rem] text-ink md:text-[3rem] lg:text-[3.5rem]"
+         >
+           {home.question.text}
+         </h2>
