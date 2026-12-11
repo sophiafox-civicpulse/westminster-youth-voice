@@ -46,7 +46,7 @@ function ContactEmailLink() {
 }
 
 /**
- * "Project updates": the email sign-up in the footer's navy band. Like the
+ * "Get updates from Civic Pulse": the email sign-up in the footer's navy band. Like the
  * contact form, everything is re-checked on the server and nothing typed is
  * lost on failure. The form's token is requested only when the form comes
  * near the screen, so a page view that never reaches the footer costs no

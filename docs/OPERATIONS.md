@@ -16,7 +16,7 @@ Use test records and remove them when finished.
 
 - Submit the contact form after waiting at least three seconds. Confirm the success message and that the message appears in `/admin`.
 - Mark that message handled, export it, mark it new, then delete it.
-- In the footer's **Project updates**, sign up a test address after waiting at least two seconds, with "I'm 18 or over" ticked. Confirm the success message and that the address appears in `/admin` → **Subscribers**. Sign up the same address again in capitals: the same message appears and it is still listed once. Try once without the tick: the form refuses. Copy all addresses, export the CSV, then remove the test address.
+- In the footer's **Get updates from Civic Pulse**, sign up a test address after waiting at least two seconds, with "I'm 18 or over" ticked. Confirm the success message and that the address appears in `/admin` → **Subscribers**. Sign up the same address again in capitals: the same message appears and it is still listed once. Try once without the tick: the form refuses. Copy all addresses, export the CSV, then remove the test address.
 - Add an unpublished test partner. Upload a PNG, JPEG or WebP logo below 1MB, publish it and confirm it appears on `/partners`. Replace the logo, then delete the partner.
 - Publish a test latest update and confirm it appears on Home. Unpublish it when finished.
 - Try five incorrect admin passkeys from one connection and confirm the temporary lockout.

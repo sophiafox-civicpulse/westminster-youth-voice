@@ -157,10 +157,10 @@ redirect permanently to /get-involved and /impact (`src/server.ts`).
 - **Partners and the latest update:** at /admin (see `docs/ADMIN.md`).
 - **Contact messages:** /admin → **Inbox**. Use **Mark as handled** after you
   reply, and **Export CSV** to download them.
-- **Sending an update:** /admin → **Subscribers** → **Copy all addresses**,
-  then paste them into the **BCC** field of an email from your project address
-  (never To or Cc). End it with "To stop getting these updates, reply to this
-  email", and **Remove** anyone who asks. Details in `docs/ADMIN.md`.
+- **Sending an update:** write it in Resend → **Broadcasts** and keep the
+  unsubscribe link in the footer. People who unsubscribe are removed from
+  /admin → **Subscribers** when you next open it. If someone asks you instead,
+  click **Remove** there. Details in `docs/ADMIN.md`.
 
 ---
 
@@ -249,7 +249,7 @@ domain). Never paste the key into chat, a prompt or a file in the repo.
 
 The domain must be verified in Resend (Domains → add civicpulse.org.uk, then
 add the DNS records it shows) before `RESEND_FROM` can send. Updates are sent
-from Resend's Broadcasts page, which adds an unsubscribe link to each one.
+from Resend's Broadcasts page; keep the unsubscribe link in the footer.
 
 ---
 
