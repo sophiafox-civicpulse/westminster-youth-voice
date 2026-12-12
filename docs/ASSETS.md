@@ -2,6 +2,19 @@
 
 Commit these into the repo BEFORE sending Agent Prompt A.
 
+
+## Civic Pulse logo (Sophia, 12 Dec 2026) — in use
+
+| File | Use |
+| --- | --- |
+| `brand/civic-pulse-logo.png` | Her primary logo (icon \| CP \| Civic Pulse) on paper. Header (44px tall) and footer (48px). Her artwork, cropped; background #F7F5F1 matches the paper. |
+| `brand/civic-pulse-logo-reversed.png` | Her reversed logo on her navy #23395A. Used by `scripts/generate-og.mjs` for `og.png`. |
+| `brand/civic-pulse-icon.svg` | Her icon only. About page ("Who's behind it") and `favicon.svg`. |
+| `brand/civic-pulse-icon-512.png` | Icon as PNG: the logo in search results (JSON-LD). |
+| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Made from her icon. |
+
+The `civic-pulse-mark*` files below are the previous mark and are no longer used on the site.
+
 ## Logo → `public/brand/`
 
 | File                     | Use                                                                                                                              |

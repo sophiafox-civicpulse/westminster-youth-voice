@@ -47,7 +47,7 @@ export function researchProjectLd(): JsonLd {
     url: absoluteUrl("/"),
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/brand/civic-pulse-mark-512.png"),
+      url: absoluteUrl("/brand/civic-pulse-icon-512.png"),
       width: 512,
       height: 512,
     },

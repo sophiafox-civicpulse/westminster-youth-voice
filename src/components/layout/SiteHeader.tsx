@@ -127,16 +127,15 @@ export function SiteHeader() {
         onFocusCapture={() => setHidden(false)}
       >
         <div className="container-site flex h-[68px] items-center justify-between gap-4">
-          <Link to="/" className="flex min-h-11 shrink-0 items-center gap-3 no-underline">
+          <Link to="/" className="flex min-h-11 shrink-0 items-center no-underline">
+            {/* Sophia's primary logo (icon | CP | Civic Pulse), Dec 2026. */}
             <img
-              src="/brand/civic-pulse-mark.svg"
-              alt=""
-              width={38}
-              height={38}
-              className="h-[38px] w-[38px]"
+              src="/brand/civic-pulse-logo.png"
+              alt={site.shortName}
+              width={582}
+              height={144}
+              className="h-11 w-auto"
             />
-            <span className="h-9 w-px bg-navy" aria-hidden="true" />
-            <span className="display text-[1.875rem] leading-none text-navy">{site.shortName}</span>
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
