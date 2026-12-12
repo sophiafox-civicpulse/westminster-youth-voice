@@ -14,8 +14,8 @@ export const contact = {
     /** Shown until the real contact form is connected. */
     comingSoon: "Our contact form is opening soon — email us in the meantime.",
     audienceLead:
-      "This form is for organisations and adults. If you're 16–18 and want to take part, use our",
-    audienceLink: "engagement platform",
+      "This form is for organisations and adults. If you're 16-18 and want to take part, please use the",
+    audienceLink: "survey",
     fields: {
       name: "Name",
       organisation: "Organisation",

@@ -1,29 +1,16 @@
-# Civic Pulse assets — where each file goes
+# WCP assets — where each file goes
 
 Commit these into the repo BEFORE sending Agent Prompt A.
-
-
-## Civic Pulse logo (Sophia, 12 Dec 2026) — in use
-
-| File | Use |
-| --- | --- |
-| `brand/civic-pulse-logo.png` | Her primary logo (icon \| CP \| Civic Pulse) on paper. Header (44px tall) and footer (48px). Her artwork, cropped; background #F7F5F1 matches the paper. |
-| `brand/civic-pulse-logo-reversed.png` | Her reversed logo on her navy #23395A. Used by `scripts/generate-og.mjs` for `og.png`. |
-| `brand/civic-pulse-icon.svg` | Her icon only. About page ("Who's behind it") and `favicon.svg`. |
-| `brand/civic-pulse-icon-512.png` | Icon as PNG: the logo in search results (JSON-LD). |
-| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Made from her icon. |
-
-The `civic-pulse-mark*` files below are the previous mark and are no longer used on the site.
 
 ## Logo → `public/brand/`
 
 | File                     | Use                                                                                                                              |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `civic-pulse-mark.svg`          | Header and anywhere under ~120px on light backgrounds. Same geometry as her logo, heavier strokes so it survives at small sizes. |
-| `civic-pulse-mark-reversed.svg` | On navy or orange fields (footer band, page headers).                                                                            |
-| `civic-pulse-mark-detailed.svg` | Her fine-line drawing recoloured to the site palette. Use at 120px and up only (About page, OG image).                           |
-| `civic-pulse-mark-original.svg` | Her logo traced in its original colours. Reference only — not used on the site.                                                  |
-| `civic-pulse-mark-512.png`      | Raster of the compact mark, for anywhere that needs PNG.                                                                         |
+| `wcpi-mark.svg`          | Header and anywhere under ~120px on light backgrounds. Same geometry as her logo, heavier strokes so it survives at small sizes. |
+| `wcpi-mark-reversed.svg` | On navy or orange fields (footer band, page headers).                                                                            |
+| `wcpi-mark-detailed.svg` | Her fine-line drawing recoloured to the site palette. Use at 120px and up only (About page, OG image).                           |
+| `wcpi-mark-original.svg` | Her logo traced in its original colours. Reference only — not used on the site.                                                  |
+| `wcpi-mark-512.png`      | Raster of the compact mark, for anywhere that needs PNG.                                                                         |
 
 ## Icons → `public/` (root)
 

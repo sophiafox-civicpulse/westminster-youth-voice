@@ -55,7 +55,7 @@ function secretMaterial(): string {
 function getSigningKey(): Promise<CryptoKey> {
   signingKey ??= crypto.subtle.importKey(
     "raw",
-    encoder.encode(`civic-pulse-signing:${secretMaterial()}`),
+    encoder.encode(`wcpi-signing:${secretMaterial()}`),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],

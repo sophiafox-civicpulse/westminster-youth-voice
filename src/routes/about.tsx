@@ -57,7 +57,7 @@ function AboutPage() {
         <span className="section-rule mt-3" aria-hidden="true" />
         <h2
           id="question-title"
-          className="display-sentence mt-6 text-[2.25rem] text-paper md:text-[3rem]"
+          className="display-sentence mt-6 max-w-[20ch] text-[2.25rem] text-paper md:text-[3rem]"
         >
           {about.question.text}
         </h2>
@@ -93,7 +93,7 @@ function AboutPage() {
             </div>
           </div>
           <img
-            src="/brand/civic-pulse-icon.svg"
+            src="/brand/wcpi-mark-detailed.svg"
             alt=""
             width={200}
             height={200}
@@ -110,19 +110,17 @@ function AboutPage() {
         </p>
       </Section>
 
-      {/* Shown once Sophia's one-pager is in public/ and site.briefUrl points to it. */}
-      {hasValue(site.briefUrl) && (
-        <Section labelledBy="brief-title" className="border-t border-navy">
-          <SectionIntro label={about.brief.label} headingId="brief-title" />
-          <div className="mt-6">
-            <ExternalAction
-              href={site.briefUrl}
-              label={buttons.downloadBrief}
-              disabledLabel={buttons.briefComingSoon}
-            />
-          </div>
-        </Section>
-      )}
+      <Section labelledBy="brief-title" className="border-t border-navy">
+        <SectionIntro label={about.brief.label} headingId="brief-title" />
+        {!hasValue(site.briefUrl) && <ComingSoon>{about.brief.comingSoon}</ComingSoon>}
+        <div className="mt-6">
+          <ExternalAction
+            href={site.briefUrl}
+            label={buttons.downloadBrief}
+            disabledLabel={buttons.briefComingSoon}
+          />
+        </div>
+      </Section>
     </main>
   );
 }

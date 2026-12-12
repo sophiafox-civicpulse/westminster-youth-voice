@@ -10,8 +10,11 @@ export const partners = {
   lookingFor: {
     label: "Who we're looking for",
     heading: "Work with us",
+    /** Keeps the list below from reading as existing partnerships. */
+    intro:
+      "These are the groups we would like to work with. None of them is a partner yet: organisations are listed as partners only once they have agreed in writing.",
     groups: [
-      "Schools and teachers, to share our engagement platform",
+      "Schools and teachers, to distribute the survey",
       "Youth organisations",
       "Councillors and council officers",
       "The Westminster Youth Council",
@@ -24,5 +27,6 @@ export const partners = {
   },
   listed: {
     label: "Partners",
+    empty: "Partners will be listed here.",
   },
 };

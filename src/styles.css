@@ -8,7 +8,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Civic Pulse design system.
+ * WCP design system.
  *
  * Brand tokens are defined in hex on :root, because the contrast ratios in
  * the design brief were measured against these exact values. Do not add new
@@ -572,8 +572,7 @@
     transform-origin: left;
   }
 
-  .nav-link[aria-current="page"]::after,
-  .nav-link.nav-group-active::after {
+  .nav-link[aria-current="page"]::after {
     transform: scaleX(1);
     background: var(--orange);
   }

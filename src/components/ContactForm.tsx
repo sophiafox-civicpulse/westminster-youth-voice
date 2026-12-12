@@ -168,7 +168,7 @@ export function ContactForm() {
     <div>
       <p className="mb-8 max-w-[560px] border-l-4 border-orange pl-4 text-ink">
         {copy.audienceLead}{" "}
-        <Link to="/get-involved" className="text-link">
+        <Link to="/survey" className="text-link">
           {copy.audienceLink}
         </Link>
         .

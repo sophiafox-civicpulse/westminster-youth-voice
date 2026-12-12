@@ -31,7 +31,7 @@ export const generalElectionTurnout: SourcedFigure & { constituency: string } = 
 const opening = "Despite Westminster operating as the heart of political activity in Britain";
 
 const rest =
-  "Civic Pulse is an independent youth platform built for Westminster, working with 16–18 year olds across the borough's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
+  "The WCP is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the Westminster Council.";
 
 export type IntroPart = { text: string; source?: { name: string; url: string } };
 
@@ -75,11 +75,11 @@ export function aboutIntro(): IntroPart[] {
 }
 
 export const about = {
-  title: "About us",
-  subtitle: "An independent youth platform, built for Westminster.",
+  title: "About the project",
+  subtitle: "An independent research project",
   question: { label: "The question", text: coreQuestion },
   dimensions: {
-    label: "What we focus on",
+    label: "What we measure",
     heading: "Five dimensions",
     comingSoon: "Descriptions of each dimension are coming soon.",
   },
@@ -88,7 +88,7 @@ export const about = {
     name: "Sophia Fox",
     role: "Project lead",
     /** Empty until Sophia supplies a bio. Renders "Coming soon". */
-    bio: "I’m Sophia, a sixth-form student living in Westminster studying Politics, Economics, History, and Maths at A-level. I captain my school’s debating team, run the debate club, and the Politics society, so I have seen how much young people have to say when they are given a platform for engagement.\n\nCivic Pulse was born out of frustration. In my Politics curriculum, young people are often described in broad terms, such as apathetic or disengaged. However, I found that there is very little local, evidence-based data about how younger citizens actually relate to politics. With this in mind, I am looking to measure it properly, and analyse it ward by ward in the borough where I live and study (and also the borough at the heart of British politics). This is an independent, student-led project.",
+    bio: "I’m Sophia, a sixth-form student living in Westminster studying Politics, Economics, History, and Maths at A-level. I captain my school’s debating team, run the debate club, and the Politics society, so I have seen how much young people have to say when they are given a platform for engagement.\n\nThe Westminster Civic Pulse was born out of frustration. In my Politics curriculum, young people are often described in broad terms, such as apathetic or disengaged. However, I found that there is very little local, evidence-based data about how younger citizens actually relate to politics. With this in mind, I am looking to measure it properly, and analyse it ward by ward in the borough where I live and study (and also the borough at the heart of British politics). This is an independent, student-led project.",
     bioComingSoon: "A short biography is coming soon.",
   },
   independence: {
@@ -96,7 +96,7 @@ export const about = {
     text: nonAffiliation,
   },
   brief: {
-    label: "One-pager",
-    comingSoon: "Our one-pager will be available to download here.",
+    label: "Project brief",
+    comingSoon: "A one-page project brief will be available to download here.",
   },
 };

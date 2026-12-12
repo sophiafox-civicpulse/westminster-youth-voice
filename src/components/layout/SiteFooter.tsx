@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
-import { buttons, footer, navigationLinks, nonAffiliation } from "@/content/shared";
+import { buttons, footer, navigation, nonAffiliation } from "@/content/shared";
 import { hasValue, site, type SocialLinks } from "@/data/site";
 import { ICON_STROKE } from "../icons";
 import { NewsletterSignup } from "../NewsletterSignup";
@@ -93,18 +93,13 @@ export function SiteFooter() {
         <div className="container-site py-12 lg:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <Link to="/" className="inline-flex shrink-0 items-center gap-3 self-start">
-              <img
-                src="/brand/civic-pulse-logo.png"
-                alt={`${site.shortName} home`}
-                width={582}
-                height={144}
-                loading="lazy"
-                className="h-12 w-auto"
-              />
+              <img src="/brand/wcpi-mark.svg" alt="" width={48} height={48} />
+              <span className="display text-[2rem] text-navy">{site.shortName}</span>
+              <span className="sr-only">home</span>
             </Link>
             <nav aria-label="Footer">
               <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:flex lg:gap-x-6">
-                {navigationLinks.map((item) => (
+                {navigation.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
@@ -125,13 +120,12 @@ export function SiteFooter() {
               </ul>
             </nav>
           </div>
-          {/* Divider, statement and copyright run the full content width. */}
-          <div className="mt-10 border-t border-navy pt-6">
-            <p className="text-sm leading-relaxed text-ink">{nonAffiliation}</p>
-            <p className="mt-4 text-sm text-ink tabular">
-              © {new Date().getFullYear()} {site.siteName}. {footer.rights}
-            </p>
-          </div>
+          <p className="mt-10 max-w-[72ch] border-t border-navy pt-6 text-sm leading-relaxed text-ink">
+            {nonAffiliation}
+          </p>
+          <p className="mt-4 text-sm text-ink tabular">
+            © {new Date().getFullYear()} {site.siteName}
+          </p>
         </div>
       </div>
     </footer>

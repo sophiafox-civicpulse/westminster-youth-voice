@@ -10,17 +10,17 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section, SectionIntro } from "@/components/Section";
 import { SurveySections } from "@/components/SurveySections";
 
-export const Route = createFileRoute("/get-involved")({
-  head: () => innerPageHead(seo.survey.page, seo.survey.description, "/get-involved"),
+export const Route = createFileRoute("/survey")({
+  head: () => innerPageHead(seo.survey.page, seo.survey.description, "/survey"),
   component: SurveyPage,
 });
 
-function SurveyAction({ label }: { label: string }) {
+function SurveyAction() {
   return (
     <div className="flex flex-col items-start gap-3">
       <ExternalAction
         href={site.surveyUrl}
-        label={label}
+        label={buttons.takeSurvey}
         disabledLabel={buttons.surveyOpeningSoon}
       />
       {!hasValue(site.surveyUrl) && <p className="text-navy">{buttons.surveyLinkNote}</p>}
@@ -37,7 +37,7 @@ function SurveyPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <p className="text-lg leading-relaxed md:text-xl lg:col-span-7">{survey.intro}</p>
           <div className="lg:col-span-4 lg:col-start-9">
-            <SurveyAction label={buttons.makeDifference} />
+            <SurveyAction />
           </div>
         </div>
       </Section>
@@ -85,7 +85,7 @@ function SurveyPage() {
 
       <Section className="border-t border-navy" labelledBy="start-title">
         <SectionIntro label={survey.start.label} headingId="start-title" />
-        <SurveyAction label={buttons.getInvolved} />
+        <SurveyAction />
       </Section>
     </main>
   );

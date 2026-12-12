@@ -1,14 +1,17 @@
 import { pageHead, researchProjectLd, webSiteLd } from "@/lib/seo";
 import { seo } from "@/content/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, Landmark, School, Users } from "lucide-react";
+import { ArrowRight, Building2, School, Users } from "lucide-react";
 import { home } from "@/content/home";
 import { buttons } from "@/content/shared";
 import { isLineShown } from "@/content/types";
 import { DimensionTiles } from "@/components/DimensionTiles";
-import { ICON_STROKE } from "@/components/icons";
+import { ICON_STROKE, LocationPin } from "@/components/icons";
 import { PillLink } from "@/components/Pill";
 import { Section, SectionIntro } from "@/components/Section";
+import { WardGrid, WardScaleLegend } from "@/components/WardGrid";
+import { dimensions } from "@/data/dimensions";
+import { findingsData, tileStates } from "@/lib/findings";
 import { getLatestUpdate } from "@/lib/public.functions";
 
 export const Route = createFileRoute("/")({
@@ -24,17 +27,15 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const audienceIcons = {
-  schools: School,
-  "youth-organisations": Users,
-  councillors: Building2,
-  "youth-council": Landmark,
-};
+const audienceIcons = { schools: School, "youth-organisations": Users, councillors: Building2 };
 
 function HomePage() {
   // Sophia's headline, split at the colon: the label above, the display line below.
   const [label = "", headline = ""] = home.headline.split(": ");
   const update = Route.useLoaderData();
+  // When findings exist, the hero grid becomes the heatmap for the first
+  // dimension with data. Nothing about the layout changes.
+  const heroDimension = dimensions.find((d) => d.id === findingsData.dimensionsWithData[0]);
 
   return (
     <main id="main" tabIndex={-1}>
@@ -44,7 +45,7 @@ function HomePage() {
       >
         <div className="grid lg:flex-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto]">
           {/* Navy block: label, display headline, orange rule. */}
-          <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-12 lg:row-start-1 lg:pt-6 lg:pb-10">
+          <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-6 lg:row-start-1 lg:pt-6 lg:pb-10">
             <h1 id="hero-title" className="hero-intro flex flex-col">
               <span className="label text-paper">
                 {label}
@@ -55,7 +56,9 @@ function HomePage() {
             </h1>
           </div>
 
-          {/* Subheading and actions, full width below the navy block. */}
+          {/* Subheading and actions. They come before the wards in the page so
+              keyboard and screen-reader order matches phones, where they show
+              first; from 1024px the grid places them full width below. */}
           <div className="bg-paper lg:col-span-12 lg:row-start-2 lg:border-t lg:border-navy">
             <div className="container-site py-10 md:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-6">
               <p className="max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl lg:max-w-[68ch] lg:text-base">
@@ -77,6 +80,46 @@ function HomePage() {
                 </Link>
               </div>
             </div>
+          </div>
+
+          {/* The 18 wards, not yet measured. When scores arrive, these tiles fill. */}
+          <div className="hero-pad-right bg-paper py-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:py-6">
+            {/* Mobile only: from 768px the pin sits in the grid's last row. */}
+            <div
+              className="grid grid-cols-3 border-t border-l border-navy md:hidden"
+              aria-hidden="true"
+            >
+              <div className="flex min-h-[84px] items-center justify-center border-r border-b border-navy text-navy">
+                <LocationPin />
+              </div>
+              <div className="col-span-2 border-r border-b border-navy" />
+            </div>
+            <WardGrid
+              wards={findingsData.wards}
+              columns="four"
+              cascade
+              interactive={false}
+              label={
+                heroDimension
+                  ? `Westminster's 18 wards: ${heroDimension.name}`
+                  : "Westminster's 18 wards"
+              }
+              className="hero-wards border-t-0 md:border-t"
+              {...(heroDimension
+                ? {
+                    states: tileStates(findingsData, heroDimension.id),
+                    dimensionName: heroDimension.name,
+                  }
+                : {})}
+            />
+            {heroDimension ? (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="label text-navy">{heroDimension.name}</p>
+                <WardScaleLegend />
+              </div>
+            ) : (
+              <p className="label mt-4 text-navy">{home.wardLegend}</p>
+            )}
           </div>
         </div>
       </section>
@@ -101,22 +144,7 @@ function HomePage() {
         </section>
       )}
 
-      <Section labelledBy="what-we-do-title">
-        <SectionIntro label={home.whatWeDo.label} headingId="what-we-do-title" />
-        <ol role="list" className="grid gap-6 md:grid-cols-3">
-          {home.whatWeDo.items.map((item, i) => (
-            <li key={item.name} className="flex flex-col gap-4 border-t-4 border-navy pt-6">
-              <span className="display tabular text-4xl text-orange-deep" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-sans text-2xl font-semibold text-navy">{item.name}</h3>
-              <p className="text-lg leading-relaxed text-ink">{item.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="white" className="border-y border-navy" labelledBy="measure-title">
+      <Section labelledBy="measure-title">
         <SectionIntro
           label={home.measure.label}
           heading={home.measure.heading}
@@ -131,7 +159,7 @@ function HomePage() {
         <span className="section-rule mt-3 bg-ink" aria-hidden="true" />
         <h2
           id="question-title"
-          className="display-sentence mt-6 text-[2.5rem] text-ink md:text-[3rem] lg:text-[3.5rem]"
+          className="display-sentence mt-6 max-w-[20ch] text-[2.5rem] text-ink md:text-[3rem] lg:text-[3.5rem]"
         >
           {home.question.text}
         </h2>
@@ -143,7 +171,7 @@ function HomePage() {
           heading={home.workWithUs.heading}
           headingId="work-title"
         />
-        <ul role="list" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <ul role="list" className="grid gap-6 md:grid-cols-3">
           {home.workWithUs.audiences.map((a, i) => {
             const Icon = audienceIcons[a.id as keyof typeof audienceIcons] ?? Users;
             return (

@@ -68,7 +68,7 @@ export function Inbox() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `civic-pulse-messages-${filter}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `wcpi-messages-${filter}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setStatus("CSV downloaded.");

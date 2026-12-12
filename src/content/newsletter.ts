@@ -1,21 +1,21 @@
-// "Get updates from Civic Pulse": the email sign-up at the foot of every page.
+// "Project updates": the email sign-up at the foot of every page.
 //
 // Drafted wording for Sophia to approve (docs/HANDOVER.md → Still
 // outstanding). Promise only what the project does: there is no schedule,
-// and nothing is emailed automatically. Sophia writes and sends each update
-// in Resend → Broadcasts, which carries the unsubscribe link.
+// and nothing is emailed automatically. Updates are sent by hand from the
+// contact address, using the list in /admin → Subscribers.
 
 export const newsletter = {
-  label: "Get updates from Civic Pulse",
+  label: "Project updates",
   lead: "Occasional emails with project news, including when ward-level findings are published.",
   fields: {
     email: "Email address",
     adult: "I'm 18 or over",
   },
-  /** Followed by a link to the engagement platform (/get-involved). */
+  /** Followed by a link to the Findings page. */
   audience:
-    "This list is for adults and organisations. If you're 16–18, the best way to get involved is through our",
-  audienceLink: "engagement platform",
+    "This list is for adults and organisations. If you're under 18, the findings will be published on our",
+  audienceLink: "Findings page",
   submit: "Sign up",
   submitting: "Signing up…",
   /** Followed by a link to the privacy page. */
@@ -23,7 +23,7 @@ export const newsletter = {
   noteLink: "privacy page",
   successHeading: "You're on the list",
   /** {email} is replaced with the address the person entered; the contact email follows. */
-  success: "We'll send updates to {email}. To unsubscribe, use the link in any of them or email",
+  success: "We'll send updates to {email}. To unsubscribe, reply to any of them or email",
   errorHeading: "You're not signed up yet",
   errors: {
     invalid: "Please check the fields marked below.",

@@ -9,7 +9,6 @@ import {
   issueFormToken,
   recordHit,
 } from "./security.server";
-import { emailContactMessage } from "./email.server";
 import { getServiceClient } from "./supabase.server";
 
 const FORM = "contact-form";
@@ -72,11 +71,9 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       message: v.message,
     });
     if (error) {
-      console.error("[civic-pulse] contact insert failed:", error.code, error.message);
+      console.error("[wcpi] contact insert failed:", error.code, error.message);
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("contact", key);
-    // Saved; now also email it to the inbox. A failure here is logged only.
-    await emailContactMessage(v);
     return { ok: true };
   });

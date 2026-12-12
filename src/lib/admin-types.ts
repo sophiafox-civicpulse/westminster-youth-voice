@@ -22,21 +22,6 @@ export type Subscriber = {
   email: string;
 };
 
-/**
- * How the list compares with Resend, which sends the updates:
- *  - "off": Resend isn't connected, so updates go out by hand, in BCC.
- *  - "synced": people who unsubscribed in Resend have been removed here.
- *  - "failed": Resend couldn't be read; the list may include people who left.
- */
-export type SubscriberList = {
-  subscribers: Subscriber[];
-  mailingList: "off" | "synced" | "failed";
-  /** Unsubscribed in Resend, and removed here just now. */
-  removed: number;
-  /** On this list but not in Resend yet. */
-  missing: number;
-};
-
 export type Partner = {
   id: string;
   name: string;

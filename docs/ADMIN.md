@@ -56,31 +56,23 @@ Messages older than 12 months are deleted automatically.
 
 ## Subscribers (email updates)
 
-The "Get updates from Civic Pulse" sign-up at the foot of every page adds people
-to this list. It is for adults and organisations: everyone on it confirmed they
-are 18 or over, and under-18s are pointed to the engagement platform instead.
-Signing up is not linked to any survey answers.
+The "Project updates" sign-up at the foot of every page adds people to this
+list. It is for adults and organisations: everyone on it confirmed they are 18
+or over, and under-18s are pointed to the Findings page instead. Signing up is
+not linked to the survey in any way.
 
-Each sign-up is also added to Resend, which sends the updates:
+The site never sends email. Each update is an ordinary email you write and send
+from contact@civicpulse.org.uk:
 
-- **Send an update** in Resend → **Broadcasts**, never from your own inbox.
-  Keep the unsubscribe link in the footer: the privacy page promises it.
-- **When someone uses that link,** Resend stops emailing them at once. They are
-  deleted from this list the next time you open it or export it.
-- **When someone asks you to unsubscribe them,** click **Remove**. It deletes
-  them here and in Resend. If Resend couldn't be reached, the page says so:
-  delete them in Resend → **Contacts** too.
-- **"Not in Resend yet"** means those people signed up before Resend was
-  connected. Export the CSV and import it in Resend → **Contacts** once.
-- **"Resend couldn't be checked"** usually means the key is "Sending access"
-  only. It needs **Full access**.
-- **Find an address** filters the list as you type.
-
-If Resend isn't connected (no `RESEND_API_KEY`), the page shows **Copy all
-addresses** instead: paste them into **BCC**, never To or Cc, and remove anyone
-who replies asking to stop.
-
-- **Export CSV** downloads the list as a spreadsheet. Keep that file private and delete it when
+- **Copy all addresses** puts every address on your clipboard, separated by
+  commas. Paste them into the **BCC** field, never To or Cc: those would show
+  every subscriber's address to everyone on the list.
+- End every update with a line such as "To stop getting these updates, reply to
+  this email." The privacy page promises that replying unsubscribes people.
+- **Remove** deletes an address permanently. Do it as soon as someone asks to
+  unsubscribe. **Find an address** filters the list as you type.
+- **Export CSV** downloads the list as a spreadsheet, for example to move it to
+  a mailing-list service later. Keep that file private and delete it when
   you're done with it.
 
 Addresses are kept until the person unsubscribes. An address that signs up

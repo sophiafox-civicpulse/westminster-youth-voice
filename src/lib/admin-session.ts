@@ -2,7 +2,7 @@
 // localStorage, never in a cookie. It is cleared after two hours without any
 // admin activity, when the tab closes, and on "Sign out".
 
-const KEY = "civic-pulse-admin-session";
+const KEY = "wcpi-admin-session";
 export const ADMIN_IDLE_MS = 2 * 60 * 60 * 1000;
 
 type Session = { passkey: string; lastActive: number };

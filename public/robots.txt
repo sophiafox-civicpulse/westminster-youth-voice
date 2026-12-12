@@ -1,4 +1,4 @@
-# Civic Pulse
+# Westminster Civic Pulse
 # Everything is open to crawlers except the private admin page.
 
 User-agent: *

@@ -15,7 +15,7 @@ export const OG_IMAGE = {
   path: "/og.png",
   width: 1200,
   height: 630,
-  alt: "The Civic Pulse mark on a navy background",
+  alt: "Westminster Civic Pulse: the WCP mark on a navy background",
 };
 
 export function absoluteUrl(path: string): string {
@@ -23,12 +23,12 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
- * "[Page] — Civic Pulse", short enough to fit search
+ * "[Page] — WCP Westminster youth research", short enough to fit search
  * results (60 characters). The full name is carried by og:site_name and the
  * structured data, and independence by the descriptions and the footer.
  */
 export function pageTitle(page: string): string {
-  return `${page} — ${site.siteName}`;
+  return `${page} — ${site.shortName} Westminster youth research`;
 }
 
 type JsonLd = Record<string, unknown>;
@@ -47,7 +47,7 @@ export function researchProjectLd(): JsonLd {
     url: absoluteUrl("/"),
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/brand/civic-pulse-icon-512.png"),
+      url: absoluteUrl("/brand/wcpi-mark-512.png"),
       width: 512,
       height: 512,
     },

@@ -1,21 +1,22 @@
-// Impact (/impact).
+// Findings (/findings).
 //
 // No data exists yet. Do not add sample numbers, example charts or an
 // illustrative heatmap.
 
+import { dataCollectionStage } from "./shared";
+
 export const findings = {
-  title: "Impact",
-  access: {
-    text: "Ward-level data is available to partners and decision-makers on request.",
-    action: "Get in contact for access",
-  },
+  title: "Findings",
+  subtitle: dataCollectionStage,
+  status: `${dataCollectionStage} Ward-level findings will be published here once enough responses have been collected.`,
   wards: {
     label: "The 18 wards",
     heading: "Ward by ward",
+    legend: "18 wards · Awaiting data",
   },
   dimensions: {
     label: "The reporting frame",
-    heading: "What we focus on",
+    heading: "Five dimensions",
     comingSoon: "Descriptions of each dimension are coming soon.",
   },
 };
