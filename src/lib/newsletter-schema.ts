@@ -9,7 +9,7 @@ export const newsletterSchema = z.object({
   // The list is for adults and organisations. Under-18s are pointed to the
   // Findings page instead, so no minor's address is stored.
   adult: z.literal(true, {
-    errorMap: () => ({ message: "Please confirm you're 18 or over." }),
+    error: "Please confirm you're 18 or over.",
   }),
 });
 

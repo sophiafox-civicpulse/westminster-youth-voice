@@ -48,7 +48,7 @@ export const contactSchema = z.object({
   role: optionalText(100, "Role"),
   email: emailField,
   senderType: z.enum(senderValues, {
-    errorMap: () => ({ message: "Please choose who you're getting in touch as." }),
+    error: "Please choose who you're getting in touch as.",
   }),
   message: z
     .string()

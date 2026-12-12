@@ -22,7 +22,8 @@ export const site = {
   // Paste the Google Form share link here when the survey is ready. Pages then
   // say "Data collection is under way"; also update the "Current stage" lines
   // in public/llms.txt and public/llms-full.txt to match.
-  surveyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc8GODN1HlUCkdWcge5wwSyFoGHbmyWarYaG2Y5uhGmvw9UMw/viewform?usp=dialog",
+  surveyUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSc8GODN1HlUCkdWcge5wwSyFoGHbmyWarYaG2Y5uhGmvw9UMw/viewform?usp=dialog",
   // Link to the one-page project brief (PDF). A file placed in public/ can be
   // referenced as "/wcpi-brief.pdf".
   briefUrl: "/wcpi-brief.pdf",
