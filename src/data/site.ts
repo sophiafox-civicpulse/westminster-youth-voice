@@ -25,8 +25,8 @@ export const site = {
   surveyUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSc8GODN1HlUCkdWcge5wwSyFoGHbmyWarYaG2Y5uhGmvw9UMw/viewform?usp=dialog",
   // Link to the one-page project brief (PDF). A file placed in public/ can be
-  // referenced as "/wcpi-brief.pdf".
-  briefUrl: "/wcpi-brief.pdf",
+  // referenced as "/civic-pulse-one-pager.pdf".
+  briefUrl: "",
   socialLinks: {} as SocialLinks,
   // Search engine ownership codes. Paste only the code (the part inside
   // content="…"), not the whole tag. Leave empty if you verify by DNS instead.

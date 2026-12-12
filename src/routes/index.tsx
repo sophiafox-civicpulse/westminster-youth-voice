@@ -1,7 +1,7 @@
 import { pageHead, researchProjectLd, webSiteLd } from "@/lib/seo";
 import { seo } from "@/content/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, School, Users } from "lucide-react";
+import { ArrowRight, Building2, Landmark, School, Users } from "lucide-react";
 import { home } from "@/content/home";
 import { buttons } from "@/content/shared";
 import { isLineShown } from "@/content/types";
@@ -24,7 +24,12 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const audienceIcons = { schools: School, "youth-organisations": Users, councillors: Building2 };
+const audienceIcons = {
+  schools: School,
+  "youth-organisations": Users,
+  councillors: Building2,
+  "youth-council": Landmark,
+};
 
 function HomePage() {
   // Sophia's headline, split at the colon: the label above, the display line below.
@@ -138,7 +143,7 @@ function HomePage() {
           heading={home.workWithUs.heading}
           headingId="work-title"
         />
-        <ul role="list" className="grid gap-6 md:grid-cols-3">
+        <ul role="list" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {home.workWithUs.audiences.map((a, i) => {
             const Icon = audienceIcons[a.id as keyof typeof audienceIcons] ?? Users;
             return (

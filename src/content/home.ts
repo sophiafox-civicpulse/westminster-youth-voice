@@ -47,22 +47,28 @@ export const home = {
 
   workWithUs: {
     label: "Work with us",
-    heading: "Schools, youth organisations and councillors",
+    heading: "Schools, youth organisations, councillors and the Youth Council",
     audiences: [
       {
         id: "schools",
         name: "Schools and teachers",
-        ask: "Help us share the survey with students aged 16-18.",
+        ask: "Help us share our engagement platform with students aged 16–⁠18.",
       },
       {
         id: "youth-organisations",
         name: "Youth organisations",
-        ask: "Share the survey with the young people you work with.",
+        ask: "Share our engagement platform with the young people you work with.",
       },
       {
         id: "councillors",
         name: "Councillors and council officers",
         ask: "Talk to us about the project and how its findings could inform local policy.",
+      },
+      {
+        id: "youth-council",
+        name: "Westminster Youth Council",
+        // Drafted from Sophia's "Connect" line; Sophia to confirm.
+        ask: "Work with us to bring young people's views to the council.",
       },
     ],
     /** needsConfirmation — see src/content/shared.ts. Off by default. */

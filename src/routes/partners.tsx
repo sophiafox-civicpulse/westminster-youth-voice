@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { partners } from "@/content/partners";
 import { isLineShown } from "@/content/types";
 import { buttons } from "@/content/shared";
-import { site } from "@/data/site";
+import { hasValue, site } from "@/data/site";
 import { ExternalAction } from "@/components/ExternalAction";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PillLink } from "@/components/Pill";
@@ -54,12 +54,14 @@ function PartnersPage() {
           <PillLink to={partners.actions.getInTouch.to}>
             {partners.actions.getInTouch.label}
           </PillLink>
-          <ExternalAction
-            href={site.briefUrl}
-            label={buttons.downloadBrief}
-            disabledLabel={buttons.briefComingSoon}
-            variant="secondary"
-          />
+          {hasValue(site.briefUrl) && (
+            <ExternalAction
+              href={site.briefUrl}
+              label={buttons.downloadBrief}
+              disabledLabel={buttons.briefComingSoon}
+              variant="secondary"
+            />
+          )}
         </div>
       </Section>
 

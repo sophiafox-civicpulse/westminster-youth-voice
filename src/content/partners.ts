@@ -11,7 +11,7 @@ export const partners = {
     label: "Who we're looking for",
     heading: "Work with us",
     groups: [
-      "Schools and teachers, to distribute the survey",
+      "Schools and teachers, to share our engagement platform",
       "Youth organisations",
       "Councillors and council officers",
       "The Westminster Youth Council",

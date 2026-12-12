@@ -8,7 +8,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * WCP design system.
+ * Civic Pulse design system.
  *
  * Brand tokens are defined in hex on :root, because the contrast ratios in
  * the design brief were measured against these exact values. Do not add new

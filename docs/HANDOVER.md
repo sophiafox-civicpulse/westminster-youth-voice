@@ -1,4 +1,4 @@
-# WCP website: audit and handover
+# Civic Pulse website: audit and handover
 
 _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
 
@@ -28,7 +28,7 @@ _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
   structured data, and `llms.txt`.
 - **Nothing says or implies official status.** The words "official",
   "endorsed", "commissioned", "in partnership with", "on behalf of" and "the
-  council's" appear only inside the statements saying WCP is _not_ those
+  council's" appear only inside the statements saying Civic Pulse is _not_ those
   things. This covers titles, descriptions, social previews, image text,
   structured data and `llms.txt`.
 - **Both turnout figures are hidden.** Their switches are off, and the
@@ -94,8 +94,8 @@ marked "Coming soon" on /methodology, and only you can answer them:
 - **Who can see survey responses.**
 - **How results will be reported**, for example the minimum group size and
   whether schools are ever named.
-- **Limitations of the WCP.**
-- **How the WCP is built** (how answers become ward scores).
+- **Limitations of Civic Pulse.**
+- **How Civic Pulse works** (how answers become ward scores).
 - **Your short bio** on /about, so schools know who is running this.
 - **The survey itself**, set up as described in `docs/SURVEY-SETUP.md`: first
   half of the postcode only; no names, emails, schools or dates of birth;
@@ -260,7 +260,7 @@ from Resend's Broadcasts page; keep the unsubscribe link in the footer.
 | Survey link (Google Form, set up per `docs/SURVEY-SETUP.md`)                         | Sophia                |
 | Five dimension descriptions                                                          | Sophia                |
 | Short bio for /about                                                                 | Sophia                |
-| Methodology: how the WCP is built                                                    | Sophia                |
+| Methodology: how Civic Pulse works                                                    | Sophia                |
 | Methodology: data retention, who can access responses, how results are reported      | Sophia                |
 | Methodology: limitations                                                             | Sophia                |
 | Sources for both turnout figures (+ General Election constituency)                   | Sophia                |

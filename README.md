@@ -4,7 +4,7 @@ CONTEXT
 
 You are working in a clone of the GitHub repo behind a Lovable project:
 
-the Westminster Civic Pulse (WCP), an independent student
+the Civic Pulse, an independent student
 
 research project on how 16-18 year olds across Westminster's 18 wards
 

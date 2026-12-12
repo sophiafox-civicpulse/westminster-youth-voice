@@ -126,6 +126,8 @@ function wwwRedirect(request: Request): Response | null {
 const movedPaths: Record<string, string> = {
   "/survey": "/get-involved",
   "/findings": "/impact",
+  // The old project brief. Point it at the new one-pager once Sophia supplies it.
+  "/wcpi-brief.pdf": "/about",
 };
 
 function movedPathRedirect(request: Request): Response | null {

@@ -1,4 +1,4 @@
-# WCP assets — where each file goes
+# Civic Pulse assets — where each file goes
 
 Commit these into the repo BEFORE sending Agent Prompt A.
 
@@ -6,11 +6,11 @@ Commit these into the repo BEFORE sending Agent Prompt A.
 
 | File                     | Use                                                                                                                              |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `wcpi-mark.svg`          | Header and anywhere under ~120px on light backgrounds. Same geometry as her logo, heavier strokes so it survives at small sizes. |
-| `wcpi-mark-reversed.svg` | On navy or orange fields (footer band, page headers).                                                                            |
-| `wcpi-mark-detailed.svg` | Her fine-line drawing recoloured to the site palette. Use at 120px and up only (About page, OG image).                           |
-| `wcpi-mark-original.svg` | Her logo traced in its original colours. Reference only — not used on the site.                                                  |
-| `wcpi-mark-512.png`      | Raster of the compact mark, for anywhere that needs PNG.                                                                         |
+| `civic-pulse-mark.svg`          | Header and anywhere under ~120px on light backgrounds. Same geometry as her logo, heavier strokes so it survives at small sizes. |
+| `civic-pulse-mark-reversed.svg` | On navy or orange fields (footer band, page headers).                                                                            |
+| `civic-pulse-mark-detailed.svg` | Her fine-line drawing recoloured to the site palette. Use at 120px and up only (About page, OG image).                           |
+| `civic-pulse-mark-original.svg` | Her logo traced in its original colours. Reference only — not used on the site.                                                  |
+| `civic-pulse-mark-512.png`      | Raster of the compact mark, for anywhere that needs PNG.                                                                         |
 
 ## Icons → `public/` (root)
 

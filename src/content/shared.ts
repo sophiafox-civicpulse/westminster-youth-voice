@@ -22,7 +22,7 @@ export const nonAffiliation =
 
 /** Sophia's core question, in her framing. */
 export const coreQuestion =
-  "Does living at the heart of political activity in the UK actually translate into a voice for young residents?";
+  "Does living at the centre of UK political life give young people in Westminster a real voice?";
 
 /**
  * needsConfirmation: a promise Sophia has not made yet. Shown on Home

@@ -1,6 +1,6 @@
 # Production operations
 
-This is the short launch and maintenance checklist for the WCP website.
+This is the short launch and maintenance checklist for Civic Pulse website.
 
 ## Before launch
 
