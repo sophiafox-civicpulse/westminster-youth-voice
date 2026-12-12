@@ -27,6 +27,7 @@ export type Database = {
           sender_type: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -60,6 +61,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_adult: boolean
           created_at?: string
@@ -86,6 +88,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -117,6 +120,7 @@ export type Database = {
           id: number
           key_hash: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           created_at?: string
@@ -139,6 +143,7 @@ export type Database = {
           update_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           id?: number
