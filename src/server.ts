@@ -101,12 +101,24 @@ function withResponseHeaders(
   });
 }
 
+// Whether each server setting is present on this host: true or false only,
+// never a value. Lets the host's environment variables be checked after a
+// deploy (Vercel and Lovable Cloud each need their own copies).
+function configured(...names: string[]): boolean {
+  return names.every((name) => Boolean(process.env[name]?.trim()));
+}
+
 function healthResponse(): Response {
   return Response.json(
     {
       status: "ok",
       service: "civic-pulse-web",
       checkedAt: new Date().toISOString(),
+      config: {
+        database: configured("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"),
+        adminPasskey: configured("ADMIN_PASSKEY"),
+        email: configured("RESEND_API_KEY", "RESEND_FROM"),
+      },
     },
     { headers: { "cache-control": "no-store" } },
   );

@@ -38,7 +38,7 @@ export const site = {
   },
   // ISO date of the last content update. Shown on /privacy and used as the
   // "last modified" date in structured data.
-  lastUpdated: "2026-12-09",
+  lastUpdated: "2026-12-13",
 } as const;
 
 export function hasValue(value: string | undefined | null): value is string {

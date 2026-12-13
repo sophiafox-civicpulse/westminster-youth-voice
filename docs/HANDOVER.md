@@ -186,22 +186,44 @@ Full guide: `docs/FINDINGS-UPDATE.md`.
 
 ## 5. The admin passkey
 
-- To change it: in **Lovable → Cloud → Secrets**, edit **ADMIN_PASSKEY** and
-  save a new passphrase. Use at least 20 characters and keep it in a password
-  manager.
-- The old passkey stops working as soon as the new one is saved.
+- To change it: edit **ADMIN_PASSKEY** in **Vercel → Settings → Environment
+  Variables** (the live site), then **redeploy**. Change it in **Lovable →
+  Cloud → Secrets** too, so the Lovable address matches. Use at least 20
+  characters and keep it in a password manager.
+- The old passkey stops working once the new deploy is live.
 - **Never send the /admin address and the passkey in the same message.**
 
 ---
 
-## 6. The domain: civicpulse.org.uk
+## 6. Hosting and the domain: civicpulse.org.uk
 
-The site's address is `https://www.civicpulse.org.uk`, and
-`civicpulse.org.uk` redirects to it. The domain is registered with GoDaddy,
-which holds its DNS. If you change DNS, keep the email records (MX and the
+**Vercel hosts the live site.** Vercel builds every commit on `main` and
+serves it at `https://www.civicpulse.org.uk`; `civicpulse.org.uk` redirects
+to it. Lovable is where the site is edited, and its database (Lovable Cloud)
+stores form entries. Lovable's own address,
+`https://westminster-civic.lovable.app`, is a second copy that only changes
+when someone presses Publish in Lovable.
+
+Vercel needs these environment variables (**Settings → Environment
+Variables**, Production), then a redeploy. Never paste a value into chat, a
+prompt or a file in the repo.
+
+| Variable                                                                       | What it is                                             |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `SUPABASE_URL`                                                                 | The Lovable Cloud database address                     |
+| `SUPABASE_SERVICE_ROLE_KEY`                                                    | The database's server key (secret): forms save with it |
+| `SUPABASE_PUBLISHABLE_KEY`                                                     | The database's public key                              |
+| `ADMIN_PASSKEY`                                                                | The /admin passkey (section 5)                         |
+| `RESEND_API_KEY`, `RESEND_FROM`, optional `CONTACT_INBOX`, `RESEND_SEGMENT_ID` | Email (see "Email (Resend)")                           |
+
+To check them after a deploy, open `https://www.civicpulse.org.uk/healthz`:
+`config` shows `true` or `false` for `database`, `adminPasskey` and `email`
+(never the values). All three should be `true`.
+
+The domain is registered with GoDaddy, which holds its DNS: an A record for
+`@` and a CNAME for `www`, both pointing to Vercel. Leave those as they are. If you change DNS, keep the email records (MX and the
 Microsoft TXT record) as they are, or contact@civicpulse.org.uk stops
-receiving mail. Lovable's own address, `https://westminster-civic.lovable.app`,
-also serves the site; its canonical tags point search engines to
+receiving mail. The Lovable address's canonical tags point search engines to
 www.civicpulse.org.uk. Keep www as the primary address: with a bare `siteUrl`,
 the site's own www redirect would loop with the host's. Follow `docs/SEO.md` →
 "What's left for you" to register with Google Search Console and Bing, and
@@ -213,6 +235,8 @@ submit the sitemap.
 
 - **Lovable:** Project → **Settings → Collaborators** (or the workspace's
   **People** page). Remove the developer, and check you are the owner.
+- **Vercel:** the project → **Settings → Members** (or the team's
+  **Members** page). Remove the developer, and check you are the owner.
 - **GitHub** (`sophiafox-civicpulse/westminster-youth-voice`): repository →
   **Settings → Collaborators and teams** → Remove. If the repo is in an
   organisation, also check **Organisation → People**.
@@ -226,8 +250,8 @@ submit the sitemap.
 
   Keep the Google account's recovery details as your own.
 
-- **Lovable Cloud secrets:** after removing access, change `ADMIN_PASSKEY`
-  (section 5).
+- **Secrets:** after removing access, change `ADMIN_PASSKEY` in Vercel and
+  Lovable Cloud (section 5).
 
 ---
 
@@ -237,18 +261,22 @@ Contact messages are emailed to the inbox, and new sign-ups are added to the
 Resend mailing list (`src/lib/email.server.ts`). Both happen after the entry is
 saved, so if Resend is down or not set up, nothing is lost: it's all in /admin.
 
-Set these as secrets in Lovable Cloud (and in Vercel, if Vercel serves the
-domain). Never paste the key into chat, a prompt or a file in the repo.
+Set these in Vercel (the live site, then redeploy) and as secrets in
+Lovable Cloud (the Lovable address). Never paste the key into chat, a prompt
+or a file in the repo. The key needs full access: the site adds and reads
+contacts as well as sending emails.
 
-| Secret              | What it is                                                                       |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`    | The API key from resend.com → API Keys (sending + contacts access)               |
-| `RESEND_FROM`       | The sender, on the verified domain, e.g. `Civic Pulse <hello@civicpulse.org.uk>` |
-| `CONTACT_INBOX`     | Optional. Where contact messages go; defaults to the site's contact email        |
-| `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                           |
+| Secret              | What it is                                                                         |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`    | The API key from resend.com → API Keys (full access)                               |
+| `RESEND_FROM`       | The sender, on the verified domain, e.g. `Civic Pulse <website@civicpulse.org.uk>` |
+| `CONTACT_INBOX`     | Optional. Where contact messages go; defaults to the site's contact email          |
+| `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                             |
 
-The domain must be verified in Resend (Domains → add civicpulse.org.uk, then
-add the DNS records it shows) before `RESEND_FROM` can send. Updates are sent
+The domain must be verified in Resend before `RESEND_FROM` can send:
+Domains → add civicpulse.org.uk (region Ireland), then add the records it
+shows at GoDaddy (a TXT for `resend._domainkey`, an MX and a TXT for `send`).
+They don't touch the website or Microsoft 365 email records. Updates are sent
 from Resend's Broadcasts page; keep the unsubscribe link in the footer.
 
 ---
@@ -260,7 +288,7 @@ from Resend's Broadcasts page; keep the unsubscribe link in the footer.
 | Survey link (Google Form, set up per `docs/SURVEY-SETUP.md`)                         | Sophia                |
 | Five dimension descriptions                                                          | Sophia                |
 | Short bio for /about                                                                 | Sophia                |
-| Methodology: how Civic Pulse works                                                    | Sophia                |
+| Methodology: how Civic Pulse works                                                   | Sophia                |
 | Methodology: data retention, who can access responses, how results are reported      | Sophia                |
 | Methodology: limitations                                                             | Sophia                |
 | Sources for both turnout figures (+ General Election constituency)                   | Sophia                |
@@ -269,8 +297,8 @@ from Resend's Broadcasts page; keep the unsubscribe link in the footer.
 | Decision on the partner-benefit line                                                 | Sophia                |
 | Approval of the drafted "Work with us" lines and the logo recolour                   | Sophia                |
 | Approval of the drafted email-updates wording (`src/content/newsletter.ts`)          | Sophia                |
-| Republish in Lovable, then test the sign-up, contact form and /admin live            | Developer             |
-| Resend account, domain verification (DNS) and the four secrets above                 | Sophia / Developer    |
+| Add the Vercel variables (section 6), redeploy, then test both forms and /admin live | Sophia / Developer    |
+| Resend account, domain verification (DNS), secrets in Vercel and Lovable Cloud       | Sophia / Developer    |
 | Social links, if any                                                                 | Sophia                |
 | Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                      | Sophia / developer    |
 | Google Search Console for civicpulse.org.uk (Domain property, TXT record in GoDaddy) | Sophia / developer    |
@@ -283,17 +311,15 @@ General Election turnout figure, and the partner-benefit line.
 
 ## 9. What could not be verified
 
-- **The live site.** No live preview address was provided, and the Lovable
-  preview requires sign-in. So I could not check what the hosting platform
-  itself adds (for example an "Edit with Lovable" badge, analytics or
-  cookies), or response headers and content types as served by Lovable. The
-  privacy page describes what the site's own code does. **Before outreach,
-  load the published site, check for any cookies or scripts that aren't Google
-  Fonts, and tell me if any appear.** If the platform sets a tracking cookie,
-  it must be disclosed on /privacy.
-- **The database in real use.** Lovable Cloud isn't turned on for this project
-  yet, so these still need checking once it's live:
-  - a contact message saving and appearing in the inbox;
+- **The live site (checked 13 Dec 2026).** On www.civicpulse.org.uk (Vercel)
+  the site sets no cookies and loads no scripts other than its own and Google
+  Fonts; the privacy page says so. The Lovable address adds Lovable's visit
+  statistics and Cloudflare's bot check, which the privacy page also lists.
+
+- **The database in real use.** On 13 Dec 2026 a test contact message and a
+  test sign-up saved through the Lovable address. Still to check:
+  - both forms on www.civicpulse.org.uk, once Vercel has its variables;
+  - a contact message arriving in the inbox, once Resend is set up;
   - publishing a partner or update and seeing it appear;
   - logo uploads.
 

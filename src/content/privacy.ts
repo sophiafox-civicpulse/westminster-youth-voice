@@ -41,16 +41,16 @@ export const privacy = {
     cookies: {
       heading: "Cookies and analytics",
       paragraphs: [
-        "This website's own code sets no cookies and uses no advertising trackers. Lovable, which hosts the site, adds its own visit statistics, and Cloudflare, which delivers it, adds a bot check.",
-        "Lovable's analytics script (/~flock.js) records which pages are viewed, the site you came from and your browser type, using a session-id cookie that expires after 30 minutes. A second Lovable script (/__l5e/events.js) reports how quickly pages load, any errors, and moves between pages. Lovable also sets a __dpl cookie for one day so you keep seeing the same version of the site. These statistics appear as totals, such as visitors per page and country, in the project's Lovable account.",
-        "Cloudflare may set a short-lived __cf_bm cookie to tell people from bots.",
+        "This website sets no cookies and uses no advertising or analytics trackers. Vercel, which hosts www.civicpulse.org.uk, sets no cookies either.",
+        "A copy of the site at westminster-civic.lovable.app is hosted by Lovable, which adds its own visit statistics there: a session-id cookie that expires after 30 minutes, page-load and error reports, and a one-day __dpl cookie. Cloudflare, which delivers that copy, may set a short-lived __cf_bm cookie to tell people from bots. None of this applies on www.civicpulse.org.uk.",
         "Your browser's session storage is used to remember your scroll position as you move between pages. It stays on your device, is not sent to us, and is cleared when you close the tab.",
       ],
     },
     providers: {
       heading: "Who provides the website",
       paragraphs: [
-        "The website is built and hosted with Lovable (lovable.dev). Like any web host, it processes technical information such as your IP address and the pages you request in order to deliver the site.",
+        "The website is hosted by Vercel (vercel.com) and built with Lovable (lovable.dev). Like any web host, Vercel processes technical information such as your IP address and the pages you request in order to deliver the site.",
+        "Form entries are stored in the project's database on Lovable Cloud (built on Supabase), as described above.",
         "Emails from the contact form and the email updates are sent through Resend (resend.com), which receives the details needed to deliver them, as described above.",
         "Fonts are loaded from Google Fonts. When a page loads, your browser requests the font files from Google's servers, which receive your IP address.",
         "When partner organisations are listed, their logos are loaded from the project's file storage on Lovable Cloud (built on Supabase), which also receives your IP address when your browser fetches them.",

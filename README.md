@@ -8,9 +8,9 @@ Civic Pulse, an independent youth platform built for Westminster,
 
 on how 16–18 year olds across Westminster's 18 wards
 
-engage with local democracy. Lovable syncs from main. Live preview:
+engage with local democracy. Lovable syncs from main; Vercel builds main
 
-https://www.civicpulse.org.uk.
+for the live site, https://www.civicpulse.org.uk.
 
 REPO RULES
 
