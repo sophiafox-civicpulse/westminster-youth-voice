@@ -13,7 +13,9 @@ import {
   type LatestUpdate,
   type Partner,
   type Subscriber,
+  type SubscriberList,
 } from "./admin-types";
+import { listUpdatesContacts, removeUpdatesContact, resendConfigured } from "./email.server";
 import {
   clientKey,
   constantTimeEqual,
@@ -56,7 +58,7 @@ async function withAdmin<T>(
   const valid =
     Boolean(expected) && given.length > 0 && (await constantTimeEqual(given, expected!));
   if (!valid) {
-    if (!expected) console.warn("[wcpi] ADMIN_PASSKEY is not set; /admin is locked.");
+    if (!expected) console.warn("[civic-pulse] ADMIN_PASSKEY is not set; /admin is locked.");
     await recordHit("admin-fail", key);
     await sleep(FAIL_DELAY_MS);
     return fail(401, "unauthorised");
@@ -67,7 +69,10 @@ async function withAdmin<T>(
   try {
     return await action(db);
   } catch (error) {
-    console.error("[wcpi] admin action failed:", error instanceof Error ? error.message : error);
+    console.error(
+      "[civic-pulse] admin action failed:",
+      error instanceof Error ? error.message : error,
+    );
     return fail(500, "error");
   }
 }
@@ -85,7 +90,7 @@ const asObject = (d: unknown) =>
 
 function dbError<T>(error: { message: string } | null): AdminResult<T> | null {
   if (!error) return null;
-  console.error("[wcpi] admin query failed:", error.message);
+  console.error("[civic-pulse] admin query failed:", error.message);
   return fail(500, "error");
 }
 
@@ -237,23 +242,63 @@ async function fetchSubscribers(
   return { rows, error: null };
 }
 
+const DELETE_BATCH = 100;
+
+/**
+ * The list, after removing anyone who unsubscribed through the link in an
+ * update. Resend records that; without this they would stay in our database.
+ */
+async function currentSubscribers(
+  db: SupabaseClient,
+): Promise<{ list: SubscriberList; error: { message: string } | null }> {
+  const { rows, error } = await fetchSubscribers(db);
+  const list: SubscriberList = { subscribers: rows, mailingList: "off", removed: 0, missing: 0 };
+  if (error || !resendConfigured()) return { list, error };
+
+  const contacts = await listUpdatesContacts();
+  if (!contacts) return { list: { ...list, mailingList: "failed" }, error: null };
+
+  const gone = rows.filter((r) => contacts.get(r.email.toLowerCase()) === true);
+  for (let i = 0; i < gone.length; i += DELETE_BATCH) {
+    const ids = gone.slice(i, i + DELETE_BATCH).map((r) => r.id);
+    const { error: deleteError } = await db.from("newsletter_subscribers").delete().in("id", ids);
+    if (deleteError) return { list, error: deleteError };
+  }
+  const subscribers = rows.filter((r) => contacts.get(r.email.toLowerCase()) !== true);
+  const missing = subscribers.filter((r) => !contacts.has(r.email.toLowerCase())).length;
+  return {
+    list: { subscribers, mailingList: "synced", removed: gone.length, missing },
+    error: null,
+  };
+}
+
 export const adminListSubscribers = createServerFn({ method: "POST" })
   .validator(asObject)
   .handler(async ({ data }) =>
-    withAdmin<Subscriber[]>(data, async (db) => {
-      const { rows, error } = await fetchSubscribers(db);
-      return dbError<Subscriber[]>(error) ?? { ok: true, data: rows };
+    withAdmin<SubscriberList>(data, async (db) => {
+      const { list, error } = await currentSubscribers(db);
+      return dbError<SubscriberList>(error) ?? { ok: true, data: list };
     }),
   );
 
 export const adminDeleteSubscriber = createServerFn({ method: "POST" })
   .validator(asObject)
   .handler(async ({ data }) =>
-    withAdmin<true>(data, async (db) => {
+    withAdmin<{ resendFailed: boolean }>(data, async (db) => {
       const id = idSchema.safeParse(data.id);
       if (!id.success) return fail(400, "invalid");
-      const { error } = await db.from("newsletter_subscribers").delete().eq("id", id.data);
-      return dbError<true>(error) ?? { ok: true, data: true };
+      const { data: row, error } = await db
+        .from("newsletter_subscribers")
+        .delete()
+        .eq("id", id.data)
+        .select("email")
+        .maybeSingle();
+      const failed = dbError<{ resendFailed: boolean }>(error);
+      if (failed) return failed;
+      // Off our list either way. If Resend still has them, the admin is told.
+      const resendFailed =
+        row !== null && resendConfigured() && !(await removeUpdatesContact(row.email));
+      return { ok: true, data: { resendFailed } };
     }),
   );
 
@@ -261,10 +306,10 @@ export const adminExportSubscribers = createServerFn({ method: "POST" })
   .validator(asObject)
   .handler(async ({ data }) =>
     withAdmin<string>(data, async (db) => {
-      const { rows, error } = await fetchSubscribers(db);
+      const { list, error } = await currentSubscribers(db);
       const failed = dbError<string>(error);
       if (failed) return failed;
-      const lines = rows.map((r) => [r.email, r.created_at].map(csvCell).join(","));
+      const lines = list.subscribers.map((r) => [r.email, r.created_at].map(csvCell).join(","));
       return { ok: true, data: [["email", "signed_up_at"].join(","), ...lines].join("\r\n") };
     }),
   );
@@ -279,7 +324,7 @@ function toPartner(row: Omit<Partner, "logoUrl">): Partner {
 
 async function removeLogo(db: SupabaseClient, path: string, context: string): Promise<void> {
   const { error } = await db.storage.from(LOGO_BUCKET).remove([path]);
-  if (error) console.error(`[wcpi] ${context}:`, error.message);
+  if (error) console.error(`[civic-pulse] ${context}:`, error.message);
 }
 
 export const adminListPartners = createServerFn({ method: "POST" })
@@ -403,7 +448,7 @@ export const adminUploadLogo = createServerFn({ method: "POST" })
         .from(LOGO_BUCKET)
         .upload(path, bytes, { contentType: type, upsert: false, cacheControl: "31536000" });
       if (uploadError) {
-        console.error("[wcpi] logo upload failed:", uploadError.message);
+        console.error("[civic-pulse] logo upload failed:", uploadError.message);
         return fail(500, "error");
       }
       const { data: saved, error } = await db

@@ -1,10 +1,10 @@
-# Westminster Civic Pulse (WCP)
+# Civic Pulse
 
-> The Westminster Civic Pulse (WCP) is an independent research project measuring how young people aged 16-18 who live in Westminster, London, experience local democracy. It is building a ward-by-ward measure across Westminster's 18 wards, using an anonymous youth survey.
+> Civic Pulse is an independent research project measuring how young people aged 16-18 who live in Westminster, London, experience local democracy. It is building a ward-by-ward measure across Westminster's 18 wards, using an anonymous youth survey.
 
 Current stage: the survey is open and data collection is under way. No findings have been published, and the site contains no survey results.
 
-The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
 ## What it measures
 
@@ -28,11 +28,11 @@ Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde 
 
 ## Pages
 
-- [Home](https://www.civicpulse.org.uk/): What the WCP is, the five dimensions, and how schools, youth organisations and councillors can work with the project.
+- [Home](https://www.civicpulse.org.uk/): What Civic Pulse is, the five dimensions, and how schools, youth organisations and councillors can work with the project.
 - [About the project](https://www.civicpulse.org.uk/about): The project's aims, its core question, the five dimensions, who is behind it, and its independence.
-- [Take the survey](https://www.civicpulse.org.uk/survey): Who the anonymous survey is for (16-18 year olds living in Westminster), what it covers, and how answers are handled.
-- [Methodology](https://www.civicpulse.org.uk/methodology): The four survey sections, ethics and safeguarding, and a plain statement of what the WCP measures and what it doesn't.
-- [Findings](https://www.civicpulse.org.uk/findings): Where ward-level findings will be published. None have been published yet.
+- [Engagement platform](https://www.civicpulse.org.uk/get-involved): Who the anonymous survey is for (16-18 year olds living in Westminster), what it covers, and how answers are handled.
+- [Methodology](https://www.civicpulse.org.uk/methodology): The four survey sections, ethics and safeguarding, and a plain statement of what Civic Pulse measures and what it doesn't.
+- [Impact](https://www.civicpulse.org.uk/impact): Where ward-level findings will be published. None have been published yet.
 - [Partners](https://www.civicpulse.org.uk/partners): Who the project is looking to work with. No partners are listed yet.
 - [Contact](https://www.civicpulse.org.uk/contact): The contact email and a contact form for adults and organisations.
 - [Privacy](https://www.civicpulse.org.uk/privacy): How the website handles data.

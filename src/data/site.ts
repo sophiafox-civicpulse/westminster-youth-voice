@@ -7,8 +7,8 @@
 export type SocialLinks = Partial<Record<"instagram" | "linkedin" | "x" | "tiktok", string>>;
 
 export const site = {
-  siteName: "Westminster Civic Pulse",
-  shortName: "WCP",
+  siteName: "Civic Pulse",
+  shortName: "Civic Pulse",
   // The one public address of the site. Canonical URLs, social previews and
   // structured data all follow this value. It is on www.: the host sends
   // civicpulse.org.uk to www.civicpulse.org.uk. Keep www as the primary
@@ -25,8 +25,8 @@ export const site = {
   surveyUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSc8GODN1HlUCkdWcge5wwSyFoGHbmyWarYaG2Y5uhGmvw9UMw/viewform?usp=dialog",
   // Link to the one-page project brief (PDF). A file placed in public/ can be
-  // referenced as "/wcpi-brief.pdf".
-  briefUrl: "/wcpi-brief.pdf",
+  // referenced as "/civic-pulse-one-pager.pdf".
+  briefUrl: "",
   socialLinks: {} as SocialLinks,
   // Search engine ownership codes. Paste only the code (the part inside
   // content="…"), not the whole tag. Leave empty if you verify by DNS instead.
@@ -38,7 +38,7 @@ export const site = {
   },
   // ISO date of the last content update. Shown on /privacy and used as the
   // "last modified" date in structured data.
-  lastUpdated: "2026-10-21",
+  lastUpdated: "2026-12-09",
 } as const;
 
 export function hasValue(value: string | undefined | null): value is string {

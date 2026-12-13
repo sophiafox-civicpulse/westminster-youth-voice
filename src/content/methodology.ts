@@ -3,17 +3,17 @@
 // Sections marked `comingSoon` are decisions Sophia has to make. Do not write
 // them on her behalf.
 
-import { dataCollectionStage, surveySections } from "./shared";
+import { surveySections } from "./shared";
 
 export const methodology = {
   title: "Methodology",
   build: {
-    label: "How the WCP is built",
-    text: "The Westminster Civic Pulse is built from a short anonymous survey of young people (aged 16-18) in Westminster. Each dimension is measured by a set of questions and respondents are converted into a score from 0 to 100.\n\nScoring: agreement/trust questions use a five-point scale. Knowledge questions are marked correct or incorrect. Any negatively worded questions are reverse-scored so that a higher number means stronger civic engagement on that dimension.\n\nDimension scores: each respondent’s answers are averaged within each dimension, then rescaled from 0 to 100.\n\nOverall index: the overall score given to each respondent is the equal-weighted average of the dimension scores. Equal weighting is deliberately implemented so there is no way to rank which dimension matters the most.\n\nWard-level results: respondent scores are grouped by ward and averaged. Wards with fewer than 10 responses are not published individually to ensure anonymity and avoid unreliability.\n\nThe methodology (including question wording and scoring rules) is published so that it can be scrutinised by anybody.",
+    label: "How Civic Pulse works",
+    text: "Civic Pulse is built for Westminster. It gathers the views of 16–18 year olds across the borough's 18 wards through a short anonymous survey. Each dimension is measured by a set of questions and respondents are converted into a score from 0 to 100.\n\nScoring: agreement/trust questions use a five-point scale. Knowledge questions are marked correct or incorrect. Any negatively worded questions are reverse-scored so that a higher number means stronger civic engagement on that dimension.\n\nDimension scores: each respondent’s answers are averaged within each dimension, then rescaled from 0 to 100.\n\nOverall index: the overall score given to each respondent is the equal-weighted average of the dimension scores. Equal weighting is deliberately implemented so there is no way to rank which dimension matters the most.\n\nWard-level results: respondent scores are grouped by ward and averaged. Wards with fewer than 10 responses are not published individually to ensure anonymity and avoid unreliability.\n\nThe methodology (including question wording and scoring rules) is published so that it can be scrutinised by anybody.",
     comingSoon: "Details of how survey answers become ward scores are coming soon.",
   },
   survey: {
-    label: "The survey",
+    label: "The engagement platform",
     heading: "Four sections",
     sections: surveySections,
   },
@@ -46,22 +46,22 @@ export const methodology = {
   limitations: {
     label: "Limitations",
     text: "We think it is important to be transparent about what this index does and does not show.\n\nIt is not a representative sample: respondents choose to take part, so those who answer are likely to be more interested in politics than those who do not.\n\nSmall numbers at ward level: some wards will have few responses due to sample constraints, making ward comparisons less reliable than the borough-wide picture.\n\nSelf-reported data: people may overstate participation or knowledge, or answer in a way they feel looks best.\n\nSimplified measurement: civic life is highly complex. A short survey cannot capture every form of participation, particularly informal or online activism.\n\nChoices in design: question wording, equal weighting and choice of dimensions all shape results. Other reasonable choices would produce somewhat different scores.\n\nA snapshot in time: the index shows engagement at one point in time, and cannot show causes/effects until repeated over time.",
-    comingSoon: "The known limitations of the WCP are coming soon.",
+    comingSoon: "The known limitations of Civic Pulse are coming soon.",
   },
   scope: {
-    label: "What the WCP measures, and what it doesn't",
+    label: "What Civic Pulse focuses on, and what it doesn't",
     /**
      * Written to be quoted: plain sentences, facts already stated elsewhere on
      * the site, nothing more. Update the stage sentence when findings are
      * published.
      */
     paragraphs: [
-      "The Westminster Civic Pulse (WCP) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
+      "Civic Pulse measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
       "It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.",
       "The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.",
-      `${dataCollectionStage} No findings have been published yet.`,
-      "The WCP is not an official statistic. It is an independent research project and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
+      "Ward-level data is available to partners on request.",
+      "Civic Pulse data is not an official statistic. Civic Pulse is an independent youth platform and is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body. It does not measure the engagement of adults.",
     ] as string[],
-    comingSoon: "A plain summary of what the WCP covers is coming soon.",
+    comingSoon: "A plain summary of what Civic Pulse covers is coming soon.",
   },
 };

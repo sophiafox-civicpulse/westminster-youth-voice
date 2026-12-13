@@ -1,13 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { buttons, navigation } from "@/content/shared";
+import { buttons, isNavGroup, navigation, type NavLink } from "@/content/shared";
 import { cn } from "@/lib/utils";
 import { PillLink } from "../Pill";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
+/** The menu as one list: a group shows as a small label above its links. */
+const rows: ({ kind: "group"; label: string } | ({ kind: "link" } & NavLink))[] =
+  navigation.flatMap((item) =>
+    isNavGroup(item)
+      ? [
+          { kind: "group" as const, label: item.label },
+          ...item.children.map((c) => ({ kind: "link" as const, ...c })),
+        ]
+      : [{ kind: "link" as const, ...item }],
+  );
 
 /**
  * The orange menu below 1024px. On phones it fills the screen; from 640px it
@@ -89,33 +100,43 @@ export function MobileMenu({
         </div>
         <nav aria-label="Menu" className="flex-1 px-4 py-8 md:px-8">
           <ul className="menu-stagger flex flex-col">
-            {navigation.map((item, i) => (
-              <li key={item.to} style={order(i)}>
-                <Link
-                  to={item.to}
-                  onClick={onNavigate}
-                  className="menu-link display flex min-h-11 items-center justify-between py-3 text-[2.5rem] text-ink no-underline"
-                  activeProps={{
-                    "aria-current": "page",
-                    className: "underline decoration-2 underline-offset-8",
-                  }}
+            {rows.map((row, i) =>
+              row.kind === "group" ? (
+                <li
+                  key={`group-${row.label}`}
+                  style={order(i)}
+                  className="label pt-6 pb-1 text-ink/80"
                 >
-                  <span>{item.label}</span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={28}
-                    strokeWidth={1.25}
-                    className="menu-arrow"
-                  />
-                </Link>
-              </li>
-            ))}
+                  {row.label}
+                </li>
+              ) : (
+                <li key={row.to} style={order(i)}>
+                  <Link
+                    to={row.to}
+                    onClick={onNavigate}
+                    className="menu-link display flex min-h-11 items-center justify-between py-3 text-[2.5rem] text-ink no-underline"
+                    activeProps={{
+                      "aria-current": "page",
+                      className: "underline decoration-2 underline-offset-8",
+                    }}
+                  >
+                    <span>{row.label}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={28}
+                      strokeWidth={1.25}
+                      className="menu-arrow"
+                    />
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
         <div className="menu-stagger shrink-0 px-4 pb-10 md:px-8">
-          <div style={order(navigation.length + 1)}>
-            <PillLink to="/survey" onClick={onNavigate} className="w-full">
-              {buttons.takeSurvey}
+          <div style={order(rows.length + 1)}>
+            <PillLink to="/get-involved" onClick={onNavigate} className="w-full">
+              {buttons.getInvolved}
             </PillLink>
           </div>
         </div>

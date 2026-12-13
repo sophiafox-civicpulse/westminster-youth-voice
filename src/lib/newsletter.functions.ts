@@ -10,9 +10,10 @@ import {
   issueFormToken,
   recordHit,
 } from "./security.server";
+import { addUpdatesContact } from "./email.server";
 import { getServiceClient } from "./supabase.server";
 
-// The "Project updates" sign-up at the foot of every page. The same
+// The "Get updates from Civic Pulse" sign-up at the foot of every page. The same
 // protections as the contact form: same-origin only, a honeypot, a signed
 // timestamp, a limit per connection, and the table's own hourly brake (see
 // supabase/migrations/20261020120000_newsletter_subscribers.sql).
@@ -78,9 +79,12 @@ export const subscribeToUpdates = createServerFn({ method: "POST" })
       if (error.message?.includes("newsletter_rate_limited")) {
         return fail(429, { ok: false, code: "rate-limited" });
       }
-      console.error("[wcpi] newsletter insert failed:", error.code, error.message);
+      console.error("[civic-pulse] newsletter insert failed:", error.code, error.message);
       return fail(500, { ok: false, code: "error" });
     }
     await recordHit("newsletter", key);
+    // Repeats go to Resend too: they may have unsubscribed there since, and a
+    // repeat then takes as long as a new sign-up. Logged if it fails.
+    await addUpdatesContact(parsed.data.email);
     return { ok: true };
   });

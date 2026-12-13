@@ -1,6 +1,6 @@
 # Publishing findings
 
-The ward grid on Home and on /findings is already wired for results. Right now
+The ward grid on Home and on /impact is already wired for results. Right now
 every tile shows the hatched "no data yet" state. When you add data, the same
 tiles fill with colour and the grid becomes a heatmap. Nothing about the
 layout changes.
@@ -73,15 +73,15 @@ simply shows "no data yet" for that dimension.
 
 - Each tile is shaded on a five-step scale from pale grey-blue (low) to navy
   (high), with the score printed in the tile.
-- On /findings, a row of five buttons appears above the grid so visitors can
+- On /impact, a row of five buttons appears above the grid so visitors can
   switch between dimensions. Dimensions with no data can't be selected. The
   chosen dimension is kept in the page address (for example
-  `/findings?dimension=efficacy`), so you can link straight to one.
+  `/impact?dimension=efficacy`), so you can link straight to one.
 - The Home grid shows the first dimension that has data.
 - The switcher stays hidden until there is at least one valid row.
 
-Before publishing real figures, also update /methodology ("How the WCP is
-built", "Limitations") and the findings page text.
+Before publishing real figures, also update /methodology ("How Civic Pulse
+works", "Limitations") and the findings page text.
 
 ## Maps later
 

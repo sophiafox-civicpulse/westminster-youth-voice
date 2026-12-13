@@ -25,7 +25,7 @@ function warnOnce() {
   if (warned) return;
   warned = true;
   console.warn(
-    "[wcpi] Database is not configured (SUPABASE_URL / keys missing). Contact form, admin, partners and latest update are unavailable.",
+    "[civic-pulse] Database is not configured (SUPABASE_URL / keys missing). Contact form, admin, partners and latest update are unavailable.",
   );
 }
 

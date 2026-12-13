@@ -1,4 +1,4 @@
-# WCP website: audit and handover
+# Civic Pulse website: audit and handover
 
 _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
 
@@ -28,7 +28,7 @@ _Prepared 30 September 2026. Plain-language summary for Sophia Fox._
   structured data, and `llms.txt`.
 - **Nothing says or implies official status.** The words "official",
   "endorsed", "commissioned", "in partnership with", "on behalf of" and "the
-  council's" appear only inside the statements saying WCP is _not_ those
+  council's" appear only inside the statements saying Civic Pulse is _not_ those
   things. This covers titles, descriptions, social previews, image text,
   structured data and `llms.txt`.
 - **Both turnout figures are hidden.** Their switches are off, and the
@@ -94,8 +94,8 @@ marked "Coming soon" on /methodology, and only you can answer them:
 - **Who can see survey responses.**
 - **How results will be reported**, for example the minimum group size and
   whether schools are ever named.
-- **Limitations of the WCP.**
-- **How the WCP is built** (how answers become ward scores).
+- **Limitations of Civic Pulse.**
+- **How Civic Pulse works** (how answers become ward scores).
 - **Your short bio** on /about, so schools know who is running this.
 - **The survey itself**, set up as described in `docs/SURVEY-SETUP.md`: first
   half of the postcode only; no names, emails, schools or dates of birth;
@@ -108,25 +108,30 @@ contact@civicpulse.org.uk.
 
 ## 2. What the site does
 
-- **Home:** introduces the WCP, shows the 18 wards awaiting data, lists the
-  five dimensions and asks schools, youth organisations and councillors to get
-  involved.
-- **About the project:** your explanation of the project, the core question,
-  the five dimensions, who's behind it and the independence statement.
-- **Take the survey:** who the survey is for, what it covers, how answers are
-  handled, and the link to the Google Form.
-- **Methodology:** how the WCP works, the survey's four sections, ethics and
-  safeguarding, and a plain summary of what it measures and doesn't.
-- **Findings:** where ward-by-ward results will appear. It says clearly that
-  data collection begins when the survey opens (it switches to "under way"
-  automatically once the survey link is added).
+The menu (changed 9 December 2026, from Sophia's "Website changes Dec 2"):
+About us · Programme (Engagement platform, Methodology, Impact) · Partners ·
+Contact, plus a "Get involved" button. The old addresses /survey and /findings
+redirect permanently to /get-involved and /impact (`src/server.ts`).
+
+- **Home:** the hero ("Connecting young people with the people who make
+  policy"), What we do (Listen, Connect, Act), What we focus on, and the
+  "Work with us" cards.
+- **About us:** your explanation, the core question, the five dimensions,
+  who's behind it and the independence statement.
+- **Engagement platform (/get-involved):** who it's for, what we want to hear
+  about, how contributions are handled, and the link to the Google Form.
+- **Methodology:** how Civic Pulse works, the four areas of the engagement
+  platform, ethics and safeguarding, and what Civic Pulse focuses on.
+- **Impact (/impact):** the 18 wards greyed out, with "Ward-level data is
+  available to partners and decision-makers on request" and a link to Contact.
 - **Partners:** who you want to work with; published partners appear here.
 - **Contact:** your email address and a contact form for adults and
-  organisations.
-- **Privacy:** how the website handles data.
-- **Project updates (foot of every page, added 20 October 2026):** an email
-  sign-up for adults and organisations. People confirm they're 18 or over;
-  under-18s are pointed to the Findings page. It isn't linked to the survey.
+  organisations. Each message is saved to /admin and emailed to the inbox.
+- **Privacy:** how the website handles data, including Resend.
+- **Get updates from Civic Pulse (foot of every page):** an email sign-up for
+  adults and organisations. People confirm they're 18 or over; under-18s are
+  pointed to the engagement platform. New addresses are saved to /admin and
+  added to the Resend mailing list.
 - **/admin (private):** your inbox of contact messages, the email-updates
   list, the partner list and the Home "Latest update".
 
@@ -152,10 +157,10 @@ contact@civicpulse.org.uk.
 - **Partners and the latest update:** at /admin (see `docs/ADMIN.md`).
 - **Contact messages:** /admin → **Inbox**. Use **Mark as handled** after you
   reply, and **Export CSV** to download them.
-- **Sending an update:** /admin → **Subscribers** → **Copy all addresses**,
-  then paste them into the **BCC** field of an email from your project address
-  (never To or Cc). End it with "To stop getting these updates, reply to this
-  email", and **Remove** anyone who asks. Details in `docs/ADMIN.md`.
+- **Sending an update:** write it in Resend → **Broadcasts** and keep the
+  unsubscribe link in the footer. People who unsubscribe are removed from
+  /admin → **Subscribers** when you next open it. If someone asks you instead,
+  click **Remove** there. Details in `docs/ADMIN.md`.
 
 ---
 
@@ -174,7 +179,7 @@ Full guide: `docs/FINDINGS-UPDATE.md`.
 - **Rows that are wrong are left out:** for example an unknown ward, or a
   score above 100. They are never shown as blanks.
 - **What visitors then see:** the ward tiles fill with shades from pale to
-  navy, with the score in each tile. On /findings, a row of five buttons lets
+  navy, with the score in each tile. On /impact, a row of five buttons lets
   visitors switch between dimensions.
 
 ---
@@ -226,27 +231,50 @@ submit the sitemap.
 
 ---
 
+## Email (Resend)
+
+Contact messages are emailed to the inbox, and new sign-ups are added to the
+Resend mailing list (`src/lib/email.server.ts`). Both happen after the entry is
+saved, so if Resend is down or not set up, nothing is lost: it's all in /admin.
+
+Set these as secrets in Lovable Cloud (and in Vercel, if Vercel serves the
+domain). Never paste the key into chat, a prompt or a file in the repo.
+
+| Secret              | What it is                                                                       |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`    | The API key from resend.com → API Keys (sending + contacts access)               |
+| `RESEND_FROM`       | The sender, on the verified domain, e.g. `Civic Pulse <hello@civicpulse.org.uk>` |
+| `CONTACT_INBOX`     | Optional. Where contact messages go; defaults to the site's contact email        |
+| `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                           |
+
+The domain must be verified in Resend (Domains → add civicpulse.org.uk, then
+add the DNS records it shows) before `RESEND_FROM` can send. Updates are sent
+from Resend's Broadcasts page; keep the unsubscribe link in the footer.
+
+---
+
 ## 8. Still outstanding
 
-| Item                                                                            | Who owes it           |
-| ------------------------------------------------------------------------------- | --------------------- |
-| Survey link (Google Form, set up per `docs/SURVEY-SETUP.md`)                    | Sophia                |
-| Five dimension descriptions                                                     | Sophia                |
-| Short bio for /about                                                            | Sophia                |
-| Methodology: how the WCP is built                                               | Sophia                |
-| Methodology: data retention, who can access responses, how results are reported | Sophia                |
-| Methodology: limitations                                                        | Sophia                |
-| Sources for both turnout figures (+ General Election constituency)              | Sophia                |
-| One-page project brief PDF (`briefUrl`)                                         | Sophia                |
-| Written permission from any organisation before listing it as a partner         | Sophia / each partner |
-| Decision on the partner-benefit line                                            | Sophia                |
-| Approval of the drafted "Work with us" lines and the logo recolour              | Sophia                |
-| Approval of the drafted email-updates wording (`src/content/newsletter.ts`)     | Sophia                |
-| Republish in Lovable, then test the sign-up, contact form and /admin live       | Developer             |
-| Social links, if any                                                            | Sophia                |
-| Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                 | Sophia / developer    |
-| Google Search Console for civicpulse.org.uk (Domain property, TXT record in GoDaddy)        | Sophia / developer    |
-| Live-site privacy check (see 9)                                                 | Developer             |
+| Item                                                                                 | Who owes it           |
+| ------------------------------------------------------------------------------------ | --------------------- |
+| Survey link (Google Form, set up per `docs/SURVEY-SETUP.md`)                         | Sophia                |
+| Five dimension descriptions                                                          | Sophia                |
+| Short bio for /about                                                                 | Sophia                |
+| Methodology: how Civic Pulse works                                                    | Sophia                |
+| Methodology: data retention, who can access responses, how results are reported      | Sophia                |
+| Methodology: limitations                                                             | Sophia                |
+| Sources for both turnout figures (+ General Election constituency)                   | Sophia                |
+| One-page project brief PDF (`briefUrl`)                                              | Sophia                |
+| Written permission from any organisation before listing it as a partner              | Sophia / each partner |
+| Decision on the partner-benefit line                                                 | Sophia                |
+| Approval of the drafted "Work with us" lines and the logo recolour                   | Sophia                |
+| Approval of the drafted email-updates wording (`src/content/newsletter.ts`)          | Sophia                |
+| Republish in Lovable, then test the sign-up, contact form and /admin live            | Developer             |
+| Resend account, domain verification (DNS) and the four secrets above                 | Sophia / Developer    |
+| Social links, if any                                                                 | Sophia                |
+| Turn on Lovable Cloud, apply the migration, set `ADMIN_PASSKEY`                      | Sophia / developer    |
+| Google Search Console for civicpulse.org.uk (Domain property, TXT record in GoDaddy) | Sophia / developer    |
+| Live-site privacy check (see 9)                                                      | Developer             |
 
 **Flagged items, all currently OFF:** the local-election turnout figure, the
 General Election turnout figure, and the partner-benefit line.

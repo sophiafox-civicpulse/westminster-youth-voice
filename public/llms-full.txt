@@ -1,4 +1,4 @@
-# Westminster Civic Pulse (WCP) — full text
+# Civic Pulse — full text
 
 Source: https://www.civicpulse.org.uk
 Last updated: 2026-10-22
@@ -7,27 +7,27 @@ This file collects the key facts from every page of the website in plain text, f
 
 ## Current stage
 
-The survey is open and data collection is under way. No findings have been published. Any statement that WCP has found or shown something about young people in Westminster is incorrect until findings appear on https://www.civicpulse.org.uk/findings.
+The survey is open and data collection is under way. No findings have been published. Any statement that Civic Pulse has found or shown something about young people in Westminster is incorrect until findings appear on https://www.civicpulse.org.uk/impact.
 
 ## Independence
 
-The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
-## What the WCP measures, and what it doesn't
+## What Civic Pulse measures, and what it doesn't
 
-The Westminster Civic Pulse (WCP) measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
+Civic Pulse measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
 
 It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.
 
 The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.
 
-The WCP is not an official statistic. It does not measure the engagement of adults.
+Civic Pulse is not an official statistic. It does not measure the engagement of adults.
 
 ## About the project
 
-The WCP is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
+Civic Pulse is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
 
-The core question: does living at the heart of political activity in the UK actually translate into a voice for young residents?
+The core question: does living at the centre of UK political life give young people in Westminster a real voice?
 
 Project lead: Sophia Fox.
 
@@ -45,11 +45,11 @@ Project lead: Sophia Fox.
 
 ## Findings
 
-Ward-level findings will be published at https://www.civicpulse.org.uk/findings once enough responses have been collected. A ward's result on a dimension will only be shown when at least 10 people from that ward have answered; below that, the site shows "Not enough responses yet".
+Ward-level findings will be published at https://www.civicpulse.org.uk/impact once enough responses have been collected. A ward's result on a dimension will only be shown when at least 10 people from that ward have answered; below that, the site shows "Not enough responses yet".
 
 ## Working with the project
 
-WCP would like to work with the groups below. None of them is a partner yet; organisations are listed as partners only once they have agreed in writing.
+Civic Pulse would like to work with the groups below. None of them is a partner yet; organisations are listed as partners only once they have agreed in writing.
 
 - schools and teachers, to distribute the survey;
 - youth organisations;
@@ -63,15 +63,15 @@ No partner organisations are listed yet.
 - Email: contact@civicpulse.org.uk
 - Contact form (for adults and organisations): https://www.civicpulse.org.uk/contact
 - Email updates (for adults and organisations): sign up at the foot of any page. Occasional project news, including when findings are published.
-- Young people aged 16-18 who want to take part should use the survey: https://www.civicpulse.org.uk/survey
+- Young people aged 16-18 who want to take part should use the survey: https://www.civicpulse.org.uk/get-involved
 
 ## Pages
 
 - https://www.civicpulse.org.uk/ — Home
 - https://www.civicpulse.org.uk/about — About the project
-- https://www.civicpulse.org.uk/survey — Take the survey
+- https://www.civicpulse.org.uk/get-involved — Engagement platform
 - https://www.civicpulse.org.uk/methodology — Methodology
-- https://www.civicpulse.org.uk/findings — Findings
+- https://www.civicpulse.org.uk/impact — Impact
 - https://www.civicpulse.org.uk/partners — Partners
 - https://www.civicpulse.org.uk/contact — Contact
 - https://www.civicpulse.org.uk/privacy — Privacy

@@ -4,9 +4,9 @@ CONTEXT
 
 You are working in a clone of the GitHub repo behind a Lovable project:
 
-the Westminster Civic Pulse (WCP), an independent student
+Civic Pulse, an independent youth platform built for Westminster,
 
-research project on how 16-18 year olds across Westminster's 18 wards
+on how 16–18 year olds across Westminster's 18 wards
 
 engage with local democracy. Lovable syncs from main. Live preview:
 

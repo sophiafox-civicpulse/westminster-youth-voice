@@ -18,11 +18,11 @@ export const dataCollectionStage = hasValue(site.surveyUrl)
  * description. Do not shorten or soften it.
  */
 export const nonAffiliation =
-  "The Westminster Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
+  "Civic Pulse is an independent youth platform built for Westminster. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.";
 
 /** Sophia's core question, in her framing. */
 export const coreQuestion =
-  "Does living at the heart of political activity in the UK actually translate into a voice for young residents?";
+  "Does living at the centre of UK political life give young people in Westminster a real voice?";
 
 /**
  * needsConfirmation: a promise Sophia has not made yet. Shown on Home
@@ -34,7 +34,7 @@ export const partnerBenefit: ConfirmableLine = {
   text: "Partners receive early access to the ward-level findings for their area.",
 };
 
-/** The four sections of the survey, used on /survey and /methodology. */
+/** The four sections of the survey, used on /get-involved and /methodology. */
 export const surveySections = [
   { name: "About local government", summary: "Your knowledge of local politics." },
   { name: "Taking action", summary: "Your past engagement in civic activity." },
@@ -45,21 +45,43 @@ export const surveySections = [
   },
 ] as const;
 
-export const navigation = [
-  { label: "About", to: "/about" },
-  { label: "Survey", to: "/survey" },
-  { label: "Methodology", to: "/methodology" },
-  { label: "Findings", to: "/findings" },
+export type NavLink = {
+  label: string;
+  to: "/about" | "/get-involved" | "/methodology" | "/impact" | "/partners" | "/contact";
+};
+export type NavGroup = { label: string; children: readonly NavLink[] };
+export type NavItem = NavLink | NavGroup;
+
+export const isNavGroup = (item: NavItem): item is NavGroup => "children" in item;
+
+/** Header and mobile menu. "Programme" opens as a dropdown on desktop. */
+export const navigation: readonly NavItem[] = [
+  { label: "About us", to: "/about" },
+  {
+    label: "Programme",
+    children: [
+      { label: "Engagement platform", to: "/get-involved" },
+      { label: "Methodology", to: "/methodology" },
+      { label: "Impact", to: "/impact" },
+    ],
+  },
   { label: "Partners", to: "/partners" },
   { label: "Contact", to: "/contact" },
-] as const;
+];
+
+/** The same pages as one flat list, for the footer. */
+export const navigationLinks: readonly NavLink[] = navigation.flatMap((item) =>
+  isNavGroup(item) ? item.children : [item],
+);
 
 export const buttons = {
   takeSurvey: "Take the survey",
+  getInvolved: "Get involved",
+  makeDifference: "Make a difference",
   surveyOpeningSoon: "Survey opening soon",
   surveyLinkNote: "The survey link will be published here.",
-  downloadBrief: "Download the project brief",
-  briefComingSoon: "Project brief coming soon",
+  downloadBrief: "Download our one-pager",
+  briefComingSoon: "One-pager coming soon",
   getInTouch: "Get in touch",
   contactForm: "Contact form",
 };
@@ -68,9 +90,10 @@ export const footer = {
   contactLabel: "Get in touch",
   workWithUsLabel: "Work with us",
   workWithUsLine:
-    "WCP would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
+    "Civic Pulse would like to work with schools, youth organisations, councillors and council officers, and the Westminster Youth Council.",
   workWithUsAction: "Partner with us",
   privacyLink: "Privacy",
+  rights: "All rights reserved.",
   followLabel: "Follow",
 };
 

@@ -7,7 +7,7 @@ import { emailField } from "./contact-schema";
 export const newsletterSchema = z.object({
   email: emailField,
   // The list is for adults and organisations. Under-18s are pointed to the
-  // Findings page instead, so no minor's address is stored.
+  // engagement platform instead, so no minor's address is stored.
   adult: z.literal(true, {
     error: "Please confirm you're 18 or over.",
   }),
