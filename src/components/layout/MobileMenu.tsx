@@ -105,7 +105,7 @@ export function MobileMenu({
                 <li
                   key={`group-${row.label}`}
                   style={order(i)}
-                  className="label pt-6 pb-1 text-ink/80"
+                  className="label pt-6 pb-1 text-ink"
                 >
                   {row.label}
                 </li>
