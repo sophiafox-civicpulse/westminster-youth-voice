@@ -37,7 +37,9 @@ function ImpactPage() {
           <div className="absolute inset-0 flex items-center justify-center p-4">
             <div className="flex max-w-md flex-col items-center gap-6 border border-navy bg-paper p-6 text-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] md:p-10">
               <p className="text-lg leading-relaxed text-navy md:text-xl">{findings.access.text}</p>
-              <PillLink to="/contact">{findings.access.action}</PillLink>
+              <PillLink to="/contact" className="whitespace-normal text-center">
+                {findings.access.action}
+              </PillLink>
             </div>
           </div>
         </div>

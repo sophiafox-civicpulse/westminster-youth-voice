@@ -134,6 +134,7 @@ export function SiteHeader() {
               alt={site.shortName}
               width={582}
               height={144}
+              fetchPriority="high"
               className="h-11 w-auto"
             />
           </Link>

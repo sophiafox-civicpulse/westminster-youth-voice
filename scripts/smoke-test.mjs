@@ -108,6 +108,15 @@ async function verify() {
     assert(value != null && value.includes(fragment), `${name} is missing or incomplete.`);
   }
 
+  // Impact page, 320 px: the request-access button must be allowed to wrap, or its
+  // box is wider than the screen and the page scrolls sideways (BUG-Sophia-02).
+  const impactHtml = await (await request("/impact")).text();
+  assert(
+    /<a[^>]*href="\/contact"[^>]*class="[^"]*whitespace-normal[^"]*"/.test(impactHtml) ||
+      /<a[^>]*class="[^"]*whitespace-normal[^"]*"[^>]*href="\/contact"/.test(impactHtml),
+    "The Impact page request-access button must wrap (whitespace-normal).",
+  );
+
   const admin = await request("/admin");
   assert(admin.headers.get("cache-control") === "no-store", "/admin must not be cached.");
   assert(admin.headers.get("x-robots-tag")?.includes("noindex"), "/admin must be noindex.");

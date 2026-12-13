@@ -83,13 +83,13 @@ export function WardGrid({
             style={{ "--tile-index": index } as CSSProperties}
             tabIndex={hasData && interactive ? 0 : undefined}
             className={cn(
-              "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2.5 transition-[background-color,color,box-shadow] duration-300 ease-[var(--ease-out-soft)] md:min-h-[96px] md:p-3",
+              "ward-tile relative flex min-h-[84px] flex-col justify-between gap-2 border-r border-b border-navy p-2 sm:p-2.5 transition-[background-color,color,box-shadow] duration-300 ease-[var(--ease-out-soft)] md:min-h-[96px] md:p-3",
               !muted &&
                 "hover:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:shadow-[inset_0_0_0_2px_var(--orange)] focus-visible:outline-none",
               hasData ? STEP_CLASSES[step] : muted ? "text-navy" : "hatch text-navy",
             )}
           >
-            <span className="ward-name font-display text-[0.8125rem] font-semibold uppercase leading-[1.1] tracking-[0.06em] hyphens-auto [overflow-wrap:anywhere]">
+            <span className="ward-name font-display text-[0.75rem] font-semibold uppercase leading-[1.1] tracking-[0.03em] hyphens-auto sm:text-[0.8125rem] sm:tracking-[0.06em] [overflow-wrap:anywhere]">
               {ward.name}
             </span>
             {state.kind === "score" ? (
