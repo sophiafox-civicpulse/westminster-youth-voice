@@ -76,3 +76,5 @@ See `docs/OPERATIONS.md` for the launch, live-backend, monitoring and backup che
 Live site: https://www.civicpulse.org.uk
 
 Hosting: Vercel builds main for www.civicpulse.org.uk; Lovable publishes westminster-civic.lovable.app.
+
+Settings check: https://www.civicpulse.org.uk/healthz shows true/false for database, admin passkey and email.
