@@ -74,3 +74,5 @@ npm run check:env     # validates required environment variable names
 See `docs/OPERATIONS.md` for the launch, live-backend, monitoring and backup checklist.
 
 Live site: https://www.civicpulse.org.uk
+
+Hosting: Vercel builds main for www.civicpulse.org.uk; Lovable publishes westminster-civic.lovable.app.
