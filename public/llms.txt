@@ -1,10 +1,10 @@
 # Civic Pulse
 
-> Civic Pulse is an independent research project measuring how young people aged 16-18 who live in Westminster, London, experience local democracy. It is building a ward-by-ward measure across Westminster's 18 wards, using an anonymous youth survey.
+> Civic Pulse is an independent youth platform built for Westminster, London. It gathers the views of young people aged 16-18 across Westminster's 18 wards through an anonymous survey, and makes sure those views reach councillors, council officers and policymakers.
 
 Current stage: the survey is open and data collection is under way. No findings have been published, and the site contains no survey results.
 
-Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+Civic Pulse is an independent youth platform built for Westminster. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
 ## What it measures
 

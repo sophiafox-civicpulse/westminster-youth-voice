@@ -11,7 +11,7 @@ The survey is open and data collection is under way. No findings have been publi
 
 ## Independence
 
-Civic Pulse is an independent research project. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
+Civic Pulse is an independent youth platform built for Westminster. It is not affiliated with, endorsed by, or commissioned by Westminster City Council, the UK Parliament, or any government body.
 
 ## What Civic Pulse measures, and what it doesn't
 
@@ -25,7 +25,7 @@ Civic Pulse is not an official statistic. It does not measure the engagement of 
 
 ## About the project
 
-Civic Pulse is an independent research project measuring political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
+Civic Pulse is an independent youth platform built for Westminster. It measures political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
 
 The core question: does living at the centre of UK political life give young people in Westminster a real voice?
 

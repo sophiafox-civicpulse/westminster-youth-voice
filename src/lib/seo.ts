@@ -64,7 +64,7 @@ export function researchProjectLd(): JsonLd {
       name: "City of Westminster, London",
     },
     knowsAbout: ["Youth civic engagement", ...dimensions.map((d) => d.name)],
-    description: `Independent research measuring how 16-18 year olds across Westminster's 18 wards engage with local democracy. ${nonAffiliation}`,
+    description: `A youth-led platform built for Westminster, making sure 16–18 year olds' views reach councillors, council officers and policymakers. ${nonAffiliation}`,
   };
 }
 
