@@ -80,3 +80,5 @@ Hosting: Vercel builds main for www.civicpulse.org.uk; Lovable publishes westmin
 Settings check: https://www.civicpulse.org.uk/healthz shows true/false for database, admin passkey and email.
 
 Accessibility: text on orange uses full ink for at least 4.5:1 contrast.
+
+Positioning: Civic Pulse is an independent youth platform built for Westminster (also in llms.txt, the manifest and structured data).
