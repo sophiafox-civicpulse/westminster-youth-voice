@@ -14,8 +14,8 @@ import { site } from "@/data/site";
 //   RESEND_API_KEY      API key from Resend (starts "re_")
 //   RESEND_FROM         optional; sender on the verified domain
 //                       (default: DEFAULT_FROM below)
-//   CONTACT_INBOX       optional; where contact messages go
-//                       (default: site.contactEmail)
+//   CONTACT_INBOX       optional; where contact messages go. One address or
+//                       several separated by commas (default: site.contactEmail)
 //   RESEND_SEGMENT_ID   optional; Resend segment for email-updates sign-ups
 
 const API = "https://api.resend.com";
@@ -26,6 +26,16 @@ const TIMEOUT_MS = 8_000;
 function env(name: string): string | undefined {
   const value = process.env[name];
   return value && value.trim() ? value.trim() : undefined;
+}
+
+/** Contact-message recipients: CONTACT_INBOX as a comma-separated list. */
+export function contactRecipients(): string[] {
+  const list = (env("CONTACT_INBOX") ?? "")
+    .split(/[,;\s]+/)
+    .map((a) => a.trim())
+    .filter((a) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a));
+  const unique = [...new Set(list.map((a) => a.toLowerCase()))].slice(0, 10);
+  return unique.length > 0 ? unique : [site.contactEmail];
 }
 
 type ResendReply = { ok: boolean; status: number; data: unknown };
@@ -89,7 +99,7 @@ export async function emailContactMessage(m: ContactEmail): Promise<boolean> {
     .join("\n");
   const reply = await call("POST", "/emails", {
     from,
-    to: env("CONTACT_INBOX") ?? site.contactEmail,
+    to: contactRecipients(),
     reply_to: m.email,
     // Line breaks in a name would otherwise end up in the subject header.
     subject: `Contact form: ${m.name.replace(/\s+/g, " ").slice(0, 80)}`,

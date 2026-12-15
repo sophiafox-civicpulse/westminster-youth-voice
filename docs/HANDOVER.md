@@ -266,12 +266,12 @@ Lovable Cloud (the Lovable address). Never paste the key into chat, a prompt
 or a file in the repo. The key needs full access: the site adds and reads
 contacts as well as sending emails.
 
-| Secret              | What it is                                                                  |
-| ------------------- | --------------------------------------------------------------------------- |
-| `RESEND_API_KEY`    | The API key from resend.com → API Keys (full access)                        |
-| `RESEND_FROM`       | Optional. The sender; defaults to `Civic Pulse <noreply@civicpulse.org.uk>` |
-| `CONTACT_INBOX`     | Optional. Where contact messages go; defaults to the site's contact email   |
-| `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                      |
+| Secret              | What it is                                                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`    | The API key from resend.com → API Keys (full access)                                                                   |
+| `RESEND_FROM`       | Optional. The sender; defaults to `Civic Pulse <noreply@civicpulse.org.uk>`                                            |
+| `CONTACT_INBOX`     | Optional. Where contact messages go: one address, or several separated by commas; defaults to the site's contact email |
+| `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                                                                 |
 
 The domain must be verified in Resend before any email can send:
 Domains → add civicpulse.org.uk (region Ireland), then add the records it
