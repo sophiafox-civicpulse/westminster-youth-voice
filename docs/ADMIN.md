@@ -9,7 +9,7 @@ Never send the `/admin` address and the passkey in the same message.
 
 1. **Turn on Lovable Cloud** for the project if it isn't already on. This
    creates the database and provides `SUPABASE_URL`,
-   `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to the server
+   `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` to the server
    automatically.
 2. **Apply the database migrations** in `supabase/migrations/`, in filename
    order:

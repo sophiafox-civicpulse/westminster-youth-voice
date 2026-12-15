@@ -208,13 +208,13 @@ Vercel needs these environment variables (**Settings → Environment
 Variables**, Production), then a redeploy. Never paste a value into chat, a
 prompt or a file in the repo.
 
-| Variable                                                                       | What it is                                             |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `SUPABASE_URL`                                                                 | The Lovable Cloud database address                     |
-| `SUPABASE_SERVICE_ROLE_KEY`                                                    | The database's server key (secret): forms save with it |
-| `SUPABASE_PUBLISHABLE_KEY`                                                     | The database's public key                              |
-| `ADMIN_PASSKEY`                                                                | The /admin passkey (section 5)                         |
-| `RESEND_API_KEY`, optional `RESEND_FROM`, `CONTACT_INBOX`, `RESEND_SEGMENT_ID` | Email (see "Email (Resend)")                           |
+| Variable                                                                       | What it is                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `SUPABASE_URL`                                                                 | The Lovable Cloud database address                            |
+| `SUPABASE_SECRET_KEY`                                                          | The database's secret key (`sb_secret_…`): forms save with it |
+| `SUPABASE_PUBLISHABLE_KEY`                                                     | The database's public key                                     |
+| `ADMIN_PASSKEY`                                                                | The /admin passkey (section 5)                                |
+| `RESEND_API_KEY`, optional `RESEND_FROM`, `CONTACT_INBOX`, `RESEND_SEGMENT_ID` | Email (see "Email (Resend)")                                  |
 
 To check them after a deploy, open `https://www.civicpulse.org.uk/healthz`:
 `config` shows `true` or `false` for `database`, `adminPasskey` and `email`

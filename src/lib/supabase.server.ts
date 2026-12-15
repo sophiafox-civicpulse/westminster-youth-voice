@@ -4,9 +4,11 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 // Server-only database access. These clients are created inside server
 // functions and never reach the browser bundle.
 //
-// Environment (provided by Lovable Cloud):
+// Environment (set on each host: Vercel and Lovable secrets):
 //   SUPABASE_URL                 project URL
-//   SUPABASE_SERVICE_ROLE_KEY    service role key: bypasses RLS, server only
+//   SUPABASE_SECRET_KEY          secret key (sb_secret_...): bypasses RLS,
+//                                server only (SUPABASE_SERVICE_ROLE_KEY, the
+//                                older name, is accepted as a fallback)
 //   SUPABASE_PUBLISHABLE_KEY     public (anon) key: RLS applies
 //                                (SUPABASE_ANON_KEY is accepted as a fallback name)
 
@@ -33,7 +35,7 @@ function warnOnce() {
 export function getServiceClient(): SupabaseClient | null {
   if (service !== undefined) return service;
   const url = env("SUPABASE_URL");
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  const key = env("SUPABASE_SECRET_KEY") ?? env("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) {
     warnOnce();
     service = null;

@@ -108,6 +108,10 @@ function configured(...names: string[]): boolean {
   return names.every((name) => Boolean(process.env[name]?.trim()));
 }
 
+function hasSecretKey(): boolean {
+  return configured("SUPABASE_SECRET_KEY") || configured("SUPABASE_SERVICE_ROLE_KEY");
+}
+
 function healthResponse(): Response {
   return Response.json(
     {
@@ -115,7 +119,7 @@ function healthResponse(): Response {
       service: "civic-pulse-web",
       checkedAt: new Date().toISOString(),
       config: {
-        database: configured("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"),
+        database: configured("SUPABASE_URL") && hasSecretKey(),
         adminPasskey: configured("ADMIN_PASSKEY"),
         email: configured("RESEND_API_KEY"),
       },
