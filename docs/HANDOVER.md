@@ -269,7 +269,7 @@ contacts as well as sending emails.
 | Secret              | What it is                                                                         |
 | ------------------- | ---------------------------------------------------------------------------------- |
 | `RESEND_API_KEY`    | The API key from resend.com → API Keys (full access)                               |
-| `RESEND_FROM`       | The sender, on the verified domain, e.g. `Civic Pulse <website@civicpulse.org.uk>` |
+| `RESEND_FROM`       | The sender, on the verified domain, e.g. `Civic Pulse <noreply@civicpulse.org.uk>` |
 | `CONTACT_INBOX`     | Optional. Where contact messages go; defaults to the site's contact email          |
 | `RESEND_SEGMENT_ID` | Optional. The Resend segment new sign-ups are added to                             |
 

@@ -13,7 +13,7 @@ import { site } from "@/data/site";
 // host that serves the site):
 //   RESEND_API_KEY      API key from Resend (starts "re_")
 //   RESEND_FROM         sender on the verified domain,
-//                       e.g. "Civic Pulse <website@civicpulse.org.uk>"
+//                       e.g. "Civic Pulse <noreply@civicpulse.org.uk>"
 //   CONTACT_INBOX       optional; where contact messages go
 //                       (default: site.contactEmail)
 //   RESEND_SEGMENT_ID   optional; Resend segment for email-updates sign-ups
