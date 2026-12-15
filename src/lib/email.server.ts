@@ -12,13 +12,15 @@ import { site } from "@/data/site";
 // Environment (server only, set as secrets in Lovable Cloud and on any other
 // host that serves the site):
 //   RESEND_API_KEY      API key from Resend (starts "re_")
-//   RESEND_FROM         sender on the verified domain,
-//                       e.g. "Civic Pulse <noreply@civicpulse.org.uk>"
+//   RESEND_FROM         optional; sender on the verified domain
+//                       (default: DEFAULT_FROM below)
 //   CONTACT_INBOX       optional; where contact messages go
 //                       (default: site.contactEmail)
 //   RESEND_SEGMENT_ID   optional; Resend segment for email-updates sign-ups
 
 const API = "https://api.resend.com";
+/** Sender used when RESEND_FROM is not set; the domain must be verified in Resend. */
+export const DEFAULT_FROM = `${site.siteName} <noreply@civicpulse.org.uk>`;
 const TIMEOUT_MS = 8_000;
 
 function env(name: string): string | undefined {
@@ -68,8 +70,7 @@ export type ContactEmail = {
 
 /** Sends a saved contact message to the project inbox, as plain text. */
 export async function emailContactMessage(m: ContactEmail): Promise<boolean> {
-  const from = env("RESEND_FROM");
-  if (!from) return false;
+  const from = env("RESEND_FROM") ?? DEFAULT_FROM;
   const senderLabel = SENDER_TYPES.find((s) => s.value === m.senderType)?.label ?? m.senderType;
   const text = [
     `New message from the ${site.siteName} contact form.`,

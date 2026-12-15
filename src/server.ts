@@ -117,7 +117,7 @@ function healthResponse(): Response {
       config: {
         database: configured("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"),
         adminPasskey: configured("ADMIN_PASSKEY"),
-        email: configured("RESEND_API_KEY", "RESEND_FROM"),
+        email: configured("RESEND_API_KEY"),
       },
     },
     { headers: { "cache-control": "no-store" } },
