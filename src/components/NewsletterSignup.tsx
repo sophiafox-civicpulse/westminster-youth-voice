@@ -288,6 +288,7 @@ export function NewsletterSignup() {
               {/* Honeypot: hidden from people and assistive technology. Bots fill it in. */}
               <div
                 aria-hidden="true"
+                tabIndex={-1}
                 className="absolute -left-[10000px] h-px w-px overflow-hidden"
               >
                 <label htmlFor="updates-website">Leave this field empty</label>

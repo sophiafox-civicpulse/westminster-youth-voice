@@ -7,12 +7,12 @@ import { surveySections } from "./shared";
 
 export const survey = {
   title: "Engagement platform",
-  subtitle: "For 16-18 year olds who live in Westminster",
+  subtitle: "For 16–18 year olds who live in Westminster",
   intro:
     "Civic Pulse's engagement platform gives young people in Westminster a direct line to decision-makers. Every contribution builds a picture of how 16–18 year olds experience local democracy, ward by ward. We take that evidence to councillors, council officers and the Westminster Youth Council.",
   whoFor: {
     label: "Who it's for",
-    text: "16-18 year olds who live in Westminster.",
+    text: "16–18 year olds who live in Westminster.",
   },
   covers: {
     label: "What we want to hear about",

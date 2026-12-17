@@ -14,12 +14,15 @@ import { ComingSoon } from "./ComingSoon";
 export function DimensionTiles({
   comingSoon,
   linkTo,
+  short = false,
   headingLevel = "h3",
 }: {
   /** One line shown under the row while descriptions are missing. */
   comingSoon: string;
-  /** When set, each tile links here. */
-  linkTo?: string;
+  /** When set, each tile links to its own section on this page. */
+  linkTo?: "/methodology";
+  /** Show the two-sentence summary instead of the full description. */
+  short?: boolean;
   headingLevel?: "h3" | "h4";
 }) {
   const Heading = headingLevel;
@@ -61,6 +64,7 @@ export function DimensionTiles({
                 {linkTo ? (
                   <Link
                     to={linkTo}
+                    hash={d.id}
                     className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
                   >
                     {d.name}
@@ -70,7 +74,7 @@ export function DimensionTiles({
                 )}
               </Heading>
               {d.description ? (
-                <p className="text-base text-ink">{d.description}</p>
+                <p className="text-base text-ink">{short ? d.summary : d.description}</p>
               ) : (
                 <p className="label mt-auto border-t border-dashed border-navy pt-3 text-orange-deep">
                   {comingSoonLabel}

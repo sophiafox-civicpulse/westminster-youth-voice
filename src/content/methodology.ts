@@ -12,6 +12,10 @@ export const methodology = {
     text: "Civic Pulse is built for Westminster. It gathers the views of 16–18 year olds across the borough's 18 wards through a short anonymous survey. Each dimension is measured by a set of questions and respondents are converted into a score from 0 to 100.\n\nScoring: agreement/trust questions use a five-point scale. Knowledge questions are marked correct or incorrect. Any negatively worded questions are reverse-scored so that a higher number means stronger civic engagement on that dimension.\n\nDimension scores: each respondent’s answers are averaged within each dimension, then rescaled from 0 to 100.\n\nOverall index: the overall score given to each respondent is the equal-weighted average of the dimension scores. Equal weighting is deliberately implemented so there is no way to rank which dimension matters the most.\n\nWard-level results: respondent scores are grouped by ward and averaged. Wards with fewer than 10 responses are not published individually to ensure anonymity and avoid unreliability.\n\nThe methodology (including question wording and scoring rules) is published so that it can be scrutinised by anybody.",
     comingSoon: "Details of how survey answers become ward scores are coming soon.",
   },
+  dimensions: {
+    label: "What we focus on",
+    heading: "Five dimensions",
+  },
   survey: {
     label: "The engagement platform",
     heading: "Four sections",
@@ -23,7 +27,7 @@ export const methodology = {
       "Responses are anonymous.",
       "Taking part is voluntary.",
       "Participants can stop at any time.",
-      "The survey is for 16-18 year olds.",
+      "The survey is for 16–18 year olds.",
     ],
     pending: [
       {
@@ -56,7 +60,7 @@ export const methodology = {
      * published.
      */
     paragraphs: [
-      "Civic Pulse measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
+      "Civic Pulse measures how young people aged 16–18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.",
       "It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.",
       "The data comes from an anonymous youth survey. Taking part is voluntary, and participants can stop at any time.",
       "Ward-level data is available to partners on request.",

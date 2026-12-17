@@ -3,6 +3,7 @@ import { seo } from "@/content/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { methodology } from "@/content/methodology";
+import { dimensions } from "@/data/dimensions";
 import { ComingSoon } from "@/components/ComingSoon";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section, SectionIntro } from "@/components/Section";
@@ -22,6 +23,28 @@ function MethodologyPage() {
       <Section labelledBy="build-title">
         <SectionIntro label={m.build.label} headingId="build-title" />
         <Paras text={m.build.text} />
+      </Section>
+
+      <Section className="border-t border-navy" labelledBy="dimensions-title">
+        <SectionIntro
+          label={m.dimensions.label}
+          heading={m.dimensions.heading}
+          headingId="dimensions-title"
+        />
+        <ol role="list" className="flex flex-col gap-10">
+          {dimensions.map((d) => (
+            <li key={d.id} id={d.id} className="scroll-mt-24 border-t-4 border-navy pt-6">
+              <h3 className="font-sans text-2xl font-semibold text-navy">
+                <span className="display tabular mr-3 text-orange-deep" aria-hidden="true">
+                  {d.number}
+                </span>
+                <span className="sr-only">{d.number}. </span>
+                {d.name}
+              </h3>
+              <p className="measure mt-3 text-lg leading-relaxed">{d.description}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section tone="white" className="border-y border-navy" labelledBy="survey-title">

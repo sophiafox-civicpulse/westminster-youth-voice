@@ -15,7 +15,7 @@ Civic Pulse is an independent youth platform built for Westminster. It is not af
 
 ## What Civic Pulse measures, and what it doesn't
 
-Civic Pulse measures how young people aged 16-18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
+Civic Pulse measures how young people aged 16–18 who live in Westminster experience local democracy. It covers five dimensions: political knowledge, participation, efficacy, institutional trust, and access to opportunity.
 
 It covers Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde Park, Knightsbridge and Belgravia, Lancaster Gate, Little Venice, Maida Vale, Marylebone, Pimlico North, Pimlico South, Queen's Park, Regent's Park, St James's, Vincent Square, West End and Westbourne.
 
@@ -25,7 +25,7 @@ Civic Pulse is not an official statistic. It does not measure the engagement of 
 
 ## About the project
 
-Civic Pulse is an independent youth platform built for Westminster. It measures political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16-18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
+Civic Pulse is an independent youth platform built for Westminster. It measures political knowledge, participation, efficacy, institutional trust, and access to opportunity amongst 16–18 year olds across Westminster's 18 wards. The project aims to diagnose where and why democratic disengagement occurs, and to turn those findings into concrete policy recommendations for the council.
 
 The core question: does living at the centre of UK political life give young people in Westminster a real voice?
 
@@ -33,7 +33,7 @@ Project lead: Sophia Fox.
 
 ## The survey
 
-- Who it's for: 16-18 year olds who live in Westminster.
+- Who it's for: 16–18 year olds who live in Westminster.
 - Length: around 5 minutes.
 - Answers are anonymous. Taking part is voluntary. Participants can stop at any time.
 - The survey is hosted on a separate form platform. The website does not collect survey responses.
@@ -63,7 +63,7 @@ No partner organisations are listed yet.
 - Email: contact@civicpulse.org.uk
 - Contact form (for adults and organisations): https://www.civicpulse.org.uk/contact
 - Email updates (for adults and organisations): sign up at the foot of any page. Occasional project news, including when findings are published.
-- Young people aged 16-18 who want to take part should use the survey: https://www.civicpulse.org.uk/get-involved
+- Young people aged 16–18 who want to take part should use the survey: https://www.civicpulse.org.uk/get-involved
 
 ## Pages
 

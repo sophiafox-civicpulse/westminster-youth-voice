@@ -46,11 +46,13 @@ function HomePage() {
           {/* Navy block: label, display headline, orange rule. */}
           <div className="hero-block hero-pad on-navy flex flex-col justify-center bg-navy py-12 text-paper md:py-14 lg:col-span-12 lg:row-start-1 lg:pt-6 lg:pb-10">
             <h1 id="hero-title" className="hero-intro flex flex-col">
-              <span className="label text-paper">
+              <span className="sr-only">{home.headline}</span>
+              <span className="label text-paper" aria-hidden="true">
                 {label}
-                <span className="sr-only">:</span>
               </span>
-              <span className="display hero-headline mt-6 text-paper">{headline}</span>
+              <span className="display hero-headline mt-6 text-paper" aria-hidden="true">
+                {headline}
+              </span>
               <span className="mt-8 block h-[6px] w-20 bg-orange lg:mt-6" aria-hidden="true" />
             </h1>
           </div>
@@ -122,7 +124,7 @@ function HomePage() {
           heading={home.measure.heading}
           headingId="measure-title"
         />
-        <DimensionTiles comingSoon={home.measure.comingSoon} linkTo="/about" />
+        <DimensionTiles comingSoon={home.measure.comingSoon} linkTo="/methodology" short />
       </Section>
 
       {/* The one orange block on Home. */}
@@ -161,10 +163,10 @@ function HomePage() {
                 <p className="text-ink">{a.ask}</p>
                 <Link
                   to="/contact"
+                  aria-label={`${buttons.getInTouch}: ${a.name}`}
                   className="text-link mt-auto inline-flex min-h-11 items-center gap-2 self-start"
                 >
                   {buttons.getInTouch}
-                  <span className="sr-only">: {a.name}</span>
                   <ArrowRight
                     aria-hidden="true"
                     size={18}

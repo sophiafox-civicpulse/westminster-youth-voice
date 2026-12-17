@@ -1,6 +1,6 @@
 # Civic Pulse
 
-> Civic Pulse is an independent youth platform built for Westminster, London. It gathers the views of young people aged 16-18 across Westminster's 18 wards through an anonymous survey, and makes sure those views reach councillors, council officers and policymakers.
+> Civic Pulse is an independent youth platform built for Westminster, London. It gathers the views of young people aged 16–18 across Westminster's 18 wards through an anonymous survey, and makes sure those views reach councillors, council officers and policymakers.
 
 Current stage: the survey is open and data collection is under way. No findings have been published, and the site contains no survey results.
 
@@ -30,7 +30,7 @@ Westminster's 18 wards: Abbey Road, Bayswater, Church Street, Harrow Road, Hyde 
 
 - [Home](https://www.civicpulse.org.uk/): What Civic Pulse is, the five dimensions, and how schools, youth organisations and councillors can work with the project.
 - [About the project](https://www.civicpulse.org.uk/about): The project's aims, its core question, the five dimensions, who is behind it, and its independence.
-- [Engagement platform](https://www.civicpulse.org.uk/get-involved): Who the anonymous survey is for (16-18 year olds living in Westminster), what it covers, and how answers are handled.
+- [Engagement platform](https://www.civicpulse.org.uk/get-involved): Who the anonymous survey is for (16–18 year olds living in Westminster), what it covers, and how answers are handled.
 - [Methodology](https://www.civicpulse.org.uk/methodology): The four survey sections, ethics and safeguarding, and a plain statement of what Civic Pulse measures and what it doesn't.
 - [Impact](https://www.civicpulse.org.uk/impact): Where ward-level findings will be published. None have been published yet.
 - [Partners](https://www.civicpulse.org.uk/partners): Who the project is looking to work with. No partners are listed yet.

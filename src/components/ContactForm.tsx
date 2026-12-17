@@ -347,7 +347,11 @@ export function ContactForm() {
         </Field>
 
         {/* Honeypot: hidden from people and assistive technology. Bots fill it in. */}
-        <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <div
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute -left-[10000px] h-px w-px overflow-hidden"
+        >
           <label htmlFor="contact-website">Leave this field empty</label>
           <input
             ref={honeypot}

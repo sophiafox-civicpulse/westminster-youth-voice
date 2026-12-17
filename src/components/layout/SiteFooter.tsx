@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
 import { buttons, footer, navigationLinks, nonAffiliation } from "@/content/shared";
 import { hasValue, site, type SocialLinks } from "@/data/site";
@@ -18,6 +18,8 @@ export function SiteFooter() {
   const socials = (Object.entries(site.socialLinks) as [keyof SocialLinks, string][]).filter(
     ([, url]) => hasValue(url),
   );
+  // /partners already ends with its own "Work with us" block.
+  const onPartners = useLocation({ select: (l) => l.pathname }) === "/partners";
   return (
     <footer>
       {/* Band 1: navy — get in touch, and the email-updates sign-up */}
@@ -47,46 +49,50 @@ export function SiteFooter() {
       </div>
 
       {/* Band 2: orange — work with us */}
-      <div className="on-orange bg-orange text-ink">
-        <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
-          <div className="max-w-[60ch]">
-            <h2 className="display text-[2.5rem] text-ink md:text-[3rem]">
-              {footer.workWithUsLabel}
-            </h2>
-            <p className="mt-3 text-ink">{footer.workWithUsLine}</p>
-          </div>
-          <div className="flex flex-col items-start gap-6">
-            <PillLink to="/partners">{footer.workWithUsAction}</PillLink>
-            {socials.length > 0 && (
-              <div>
-                <p className="label text-ink">{footer.followLabel}</p>
-                <ul className="mt-3 flex gap-2">
-                  {socials.map(([key, url]) => {
-                    const { icon: Icon, name } = socialIcons[key];
-                    return (
-                      <li key={key}>
-                        <a
-                          href={url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="label inline-flex min-h-11 min-w-11 items-center justify-center text-ink"
-                        >
-                          {Icon ? (
-                            <Icon aria-hidden="true" size={32} strokeWidth={ICON_STROKE} />
-                          ) : (
-                            <span aria-hidden="true">{name}</span>
-                          )}
-                          <span className="sr-only">{name} (opens in a new tab)</span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+      {(!onPartners || socials.length > 0) && (
+        <div className="on-orange bg-orange text-ink">
+          <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between lg:py-20">
+            {!onPartners && (
+              <div className="max-w-[60ch]">
+                <h2 className="display text-[2.5rem] text-ink md:text-[3rem]">
+                  {footer.workWithUsLabel}
+                </h2>
+                <p className="mt-3 text-ink">{footer.workWithUsLine}</p>
               </div>
             )}
+            <div className="flex flex-col items-start gap-6">
+              {!onPartners && <PillLink to="/contact">{footer.workWithUsAction}</PillLink>}
+              {socials.length > 0 && (
+                <div>
+                  <p className="label text-ink">{footer.followLabel}</p>
+                  <ul className="mt-3 flex gap-2">
+                    {socials.map(([key, url]) => {
+                      const { icon: Icon, name } = socialIcons[key];
+                      return (
+                        <li key={key}>
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="label inline-flex min-h-11 min-w-11 items-center justify-center text-ink"
+                          >
+                            {Icon ? (
+                              <Icon aria-hidden="true" size={32} strokeWidth={ICON_STROKE} />
+                            ) : (
+                              <span aria-hidden="true">{name}</span>
+                            )}
+                            <span className="sr-only">{name} (opens in a new tab)</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Band 3: paper — mark, links, independence statement */}
       <div className="bg-paper">
